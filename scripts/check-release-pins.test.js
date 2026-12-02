@@ -12,6 +12,9 @@ const {
   EXAMPLE_PEER_PINS,
 } = require('./check-release-pins');
 const manifest = require('../static/intuition-release.json');
+const sdkVersion = manifest.packages.find(
+  (pkg) => pkg.name === '@0xintuition/sdk',
+).version;
 const cases = require('./__fixtures__/check-release-pins/cases.json');
 const page = 'docs/_data/reference/example.md';
 for (const fixture of cases)
@@ -45,7 +48,7 @@ test('accepts full pinned references with or without paths and clone placeholder
     `https://github.com/0xIntuition/intuition-core/blob/${manifest.core.commit}/README.md`,
     `https://github.com/0xIntuition/packages/tree/${manifest.source.commit}`,
     'git clone https://github.com/YOUR_GITHUB_USERNAME/intuition-core.git',
-    '@0xintuition/sdk@4.0.0.',
+    `@0xintuition/sdk@${manifest.packages.find((pkg) => pkg.name === '@0xintuition/sdk').version}.`,
   ].join('\n');
   assert.deepEqual(inspectText(source, page, manifest).errors, []);
 });
@@ -54,7 +57,12 @@ test('write updates package tokens, bare installs and package refs without alter
     'npm install @0xintuition/sdk@latest @0xintuition/primitives\nhttps://github.com/0xIntuition/packages/tree/old\n';
   const result = inspectText(source, page, manifest, { write: true });
   assert.deepEqual(result.errors, []);
-  assert.match(result.text, /sdk@4\.0\.0 @0xintuition\/primitives@0\.1\.0/);
+  for (const name of ['@0xintuition/sdk', '@0xintuition/primitives'])
+    assert.ok(
+      result.text.includes(
+        `${name}@${manifest.packages.find((pkg) => pkg.name === name).version}`,
+      ),
+    );
   assert.ok(result.text.includes(manifest.source.commit));
   const core = inspectText(
     'https://github.com/0xIntuition/intuition-core/tree/old',
@@ -160,9 +168,13 @@ test('rejects caret example dependencies and --write repairs manifest packages',
   const { root } = fixture(t),
     file = path.join(root, 'examples/v2/package.json');
   const pkg = JSON.parse(fs.readFileSync(file));
-  pkg.dependencies['@0xintuition/sdk'] = '^4.0.0';
+  pkg.dependencies['@0xintuition/sdk'] = '^' + sdkVersion;
   fs.writeFileSync(file, JSON.stringify(pkg));
-  assert.match(checkReleasePins({ root }).errors.join('\n'), /exact 4\.0\.0/);
+  assert.ok(
+    checkReleasePins({ root })
+      .errors.join('\n')
+      .includes('exact ' + sdkVersion),
+  );
   assert.deepEqual(checkReleasePins({ root, write: true }).errors, []);
   assert.deepEqual(checkReleasePins({ root }).errors, []);
 });
@@ -182,7 +194,7 @@ test('checks all generated V2 llms heads without scanning cleaned page exception
     path.join(root, 'static/llms-full.txt'),
     'utf8',
   );
-  assert.match(source, /sdk@4\.0\.0/);
+  assert.ok(source.includes('@0xintuition/sdk@' + sdkVersion));
   assert.match(source, /sdk@alpha/);
   assert.deepEqual(checkReleasePins({ root }).errors, []);
 });

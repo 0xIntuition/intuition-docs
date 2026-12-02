@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-affiliate-profile.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-affiliate-profile.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -23,7 +23,7 @@ row (fees, fee recipient, registration time, pause flag), whether it is active, 
 stats, the protocol caps and the registration fee. Uses the chain's Multicall3 (or the canonical
 address); when the batch is unavailable or any leg fails it falls back to individual reads.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-affiliate-profile.ts#L136)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-affiliate-profile.ts#L136)
 
 ```ts
 function feeProxyGetAffiliateProfile(
@@ -44,9 +44,9 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module          | Public import                                              | Definition                                                                                                                                                  |
 | ---------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FeeConfig`                  | `import type { FeeConfig } from '@0xintuition/periphery'`  | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L8)     |
-| `FeeProxyAbi`                | `import { FeeProxyAbi } from '@0xintuition/periphery'`     | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/abis/FeeProxy-abi.ts#L1) |
-| `ReadConfig`                 | `import type { ReadConfig } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/types.ts#L3)               |
+| `FeeConfig`                  | `import type { FeeConfig } from '@0xintuition/periphery'`  | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L8)     |
+| `FeeProxyAbi`                | `import { FeeProxyAbi } from '@0xintuition/periphery'`     | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/abis/FeeProxy-abi.ts#L1) |
+| `ReadConfig`                 | `import type { ReadConfig } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/types.ts#L3)               |
 | `Address`                    | `import type { Address } from 'viem'`                      | Owned by the external package.                                                                                                                              |
 | `ContractFunctionReturnType` | `import type { ContractFunctionReturnType } from 'viem'`   | Owned by the external package.                                                                                                                              |
 
@@ -56,7 +56,7 @@ These declarations retain their owning source links. Internal supporting types d
 
 ### FeeConfig
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L8)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L8)
 
 ```ts
 export type FeeConfig = {
@@ -69,7 +69,7 @@ export type FeeConfig = {
 
 ### ReadConfig
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/types.ts#L3)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/types.ts#L3)
 
 ```ts
 export type ReadConfig = {

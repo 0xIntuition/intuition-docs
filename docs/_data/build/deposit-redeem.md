@@ -86,7 +86,7 @@ Save the original hash and wait for a matching successful receipt. Inspect the s
 
 ## Troubleshooting
 
-A paused contract, insufficient shares, missing approval, minimum deposit, prohibited opposing stake or market movement can stop the operation. Confirm the receipt state, refresh the live quote and inspect the new minimum before signing again. The standalone curve library can illustrate conversion and fees with assumed state. Use the selected deployment’s current state for execution amounts. [Bonding curves](/docs/concepts/bonding-curves) · [SDK quote implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/multivault.ts)
+A paused contract, insufficient shares, missing approval, minimum deposit, prohibited opposing stake or market movement can stop the operation. Confirm the receipt state, refresh the live quote and inspect the new minimum before signing again. The standalone curve library can illustrate conversion and fees with assumed state. Use the selected deployment’s current state for execution amounts. [Bonding curves](/docs/concepts/bonding-curves) · [SDK quote implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts)
 
 ## Related
 

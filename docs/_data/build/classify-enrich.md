@@ -16,7 +16,7 @@ Interpret input, plan provider work, and preserve evidence without silently rewr
 Start with [atom parsing](/docs/concepts/atom-parsing) and [atom classification](/docs/concepts/atom-classification). Use [installation](/docs/build/install) and these direct dependencies:
 
 ```sh
-npm install --save-exact @0xintuition/atom-parser@0.1.0 @0xintuition/atom-classification@0.1.0 @0xintuition/atom-enrichment@0.1.0 @0xintuition/iid-registry@0.1.0 viem@2.31.4
+npm install --save-exact @0xintuition/atom-parser@0.1.1 @0xintuition/atom-classification@0.1.1 @0xintuition/atom-enrichment@0.1.1 @0xintuition/iid-registry@0.1.1 viem@2.31.4
 ```
 
 The complete [processing source](https://github.com/0xIntuition/intuition-docs/blob/d137b0adacbfb9fda3b0d07d94e695ca4e7abc03/examples/v2/music-catalog/src/processing.ts) uses fixed synthetic input and an injected local provider fixture. It performs no provider request. Installing a provider, returning a plan, fetching an artifact, and accepting a field are separate decisions.
@@ -157,4 +157,4 @@ Fixture enrichment: 1 artifact; unmatched input: 0 artifacts
 
 [Build a music catalog](/docs/examples/music-catalog), [classification plugins](/docs/core/classification-plugin), [atom enrichment](/docs/reference/packages/atom-enrichment), and [Query a Core node](/docs/build/query-core). Processing alone does not persist graph records.
 
-Sources: [canonical classification output](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/docs/canonical-output-contract.md), [IID registry planning](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-registry/README.md), [enrichment engine](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/engine.ts), and [field extraction](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/extraction/extract.ts).
+Sources: [canonical classification output](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [IID registry planning](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/README.md), [enrichment engine](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/engine.ts), and [field extraction](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/extraction/extract.ts).

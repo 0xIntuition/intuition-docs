@@ -101,13 +101,13 @@ Call `routeNext(session, proxy, intent, history)` from an interactive terminal w
 ```
 {/* example:end */}
 
-A returned `complete` value of `false` means the approval succeeded: inspect that receipt, rebuild the requested route and review its next step. Stop when `complete` is `true`. The SDK executor normally requires one wallet that matches every supplied step; this example supplies only the single step the current signer reviewed. [SDK builders and executor](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts)
+A returned `complete` value of `false` means the approval succeeded: inspect that receipt, rebuild the requested route and review its next step. Stop when `complete` is `true`. The SDK executor normally requires one wallet that matches every supplied step; this example supplies only the single step the current signer reviewed. [SDK builders and executor](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts)
 
 ## Check the result
 
 For each step, verify the receipt’s status and original hash. An approval receipt establishes a permission change. For the routed transaction, compare FeeProxy’s creation or deposit event with the intended user, affiliate, gross amount, affiliate fee and forwarded amount. Check the expected MultiVault creation or deposit logs and the resulting term or receiver position. [FeeProxy implementation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/periphery/FeeProxy.sol)
 
-Send the plan’s exact value. FeeProxy attempts to return any excess to the caller, crediting `pendingRefund(user)` only if the transfer fails. `feeProxyClaimRefundIfAny(feeProxyConfig, { user, recipient })` returns either `null` or a claim transaction for the ledger owner to review and send separately. Select a payable recipient distinct from the proxy and zero address. [Refund helper](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts)
+Send the plan’s exact value. FeeProxy attempts to return any excess to the caller, crediting `pendingRefund(user)` only if the transfer fails. `feeProxyClaimRefundIfAny(feeProxyConfig, { user, recipient })` returns either `null` or a claim transaction for the ledger owner to review and send separately. Select a payable recipient distinct from the proxy and zero address. [Refund helper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts)
 
 ## Troubleshooting
 

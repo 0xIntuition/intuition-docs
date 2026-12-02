@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -20,7 +20,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 
 Convert a bigint to its decimal string representation for a JSON action envelope.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L23)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L23)
 
 ```ts
 function bigintToDecimalString(value: bigint): `${bigint}`;
@@ -30,7 +30,7 @@ function bigintToDecimalString(value: bigint): `${bigint}`;
 
 Validate a step target, calldata, and decimal value. Throws for invalid input; does not simulate the transaction.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L240)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L240)
 
 ```ts
 function validateAgentActionStep(
@@ -45,7 +45,7 @@ Defaults: `index = 0`. Dependency arguments are optional test/customization hook
 
 Resolve a supported target intent and construct a validated action step.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L261)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L261)
 
 ```ts
 function createAgentActionStep(
@@ -60,7 +60,7 @@ Defaults: `index = 0`. Dependency arguments are optional test/customization hook
 
 Validate envelope schema, metadata, unique step IDs, and individual steps. Does not authorize or execute them.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L294)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L294)
 
 ```ts
 function validateAgentActionEnvelope(
@@ -72,7 +72,7 @@ function validateAgentActionEnvelope(
 
 Construct and validate a JSON-serializable envelope of ordered transaction steps.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L312)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts#L312)
 
 ```ts
 function createAgentActionEnvelope(

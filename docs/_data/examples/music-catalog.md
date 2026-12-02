@@ -30,7 +30,7 @@ mkdir music-catalog
 cd music-catalog
 npm init -y
 npm pkg set type=module
-npm install --save-exact @0xintuition/primitives@0.1.0 @0xintuition/ids@0.1.0 @0xintuition/iid@0.1.0 @0xintuition/iid-registry@0.1.0 viem@2.31.4
+npm install --save-exact @0xintuition/primitives@0.1.1 @0xintuition/ids@0.1.1 @0xintuition/iid@0.1.1 @0xintuition/iid-registry@0.1.1 viem@2.31.4
 ```
 
 ### 2. Choose representations and construct explicit edges
@@ -175,7 +175,7 @@ Assertions check deduplication, profile selection, predicate identity, triple di
 
 ## Full source
 
-[Music catalog source project](https://github.com/0xIntuition/intuition-docs/tree/d137b0adacbfb9fda3b0d07d94e695ca4e7abc03/examples/v2/music-catalog), including processing and plugin helpers. The catalog fixture is grounded in [pinned anchor tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/primitives/src/__tests__/anchor-parity.test.ts) and the [package lifecycle example](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/examples/hackathon-quickstart/src/package-lifecycle.ts).
+[Music catalog source project](https://github.com/0xIntuition/intuition-docs/tree/d137b0adacbfb9fda3b0d07d94e695ca4e7abc03/examples/v2/music-catalog), including processing and plugin helpers. The catalog fixture is grounded in [pinned anchor tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/__tests__/anchor-parity.test.ts) and the [package lifecycle example](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/hackathon-quickstart/src/package-lifecycle.ts).
 
 ## Next steps
 

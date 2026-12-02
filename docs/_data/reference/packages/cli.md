@@ -20,10 +20,10 @@ Use it when a script or agent needs to discover an encoder or prepare a specific
 ## Install
 
 ```sh
-npm install @0xintuition/cli@0.1.0
+npm install @0xintuition/cli@0.1.1
 ```
 
-Use Node 20+ and ESM for library imports. The executable bundles its protocol, periphery, and SDK code; published types still reference those dependency APIs.
+Use ESM `import` or CommonJS `require()` for the library on Node 20+. The `intuition` executable remains ESM and bundles its protocol, periphery, and SDK code; published types still reference those dependency APIs. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -44,7 +44,7 @@ An external executor owns deployment compatibility, fresh reads, simulation, app
 Discover core MultiVault write encoders using the exact package pin:
 
 ```sh
-npx @0xintuition/cli@0.1.0 encoders list --surface core --contract multivault --kind write --json
+npx @0xintuition/cli@0.1.1 encoders list --surface core --contract multivault --kind write --json
 ```
 
 The command prints the encoder catalog and does not submit a transaction. For `encode`, `--args` must be a JSON array; pass ABI integers as decimal strings to avoid JavaScript number precision loss. Invalid command arguments or unsupported encoders fail instead of producing a usable call.
@@ -59,4 +59,4 @@ Review [action plans](/docs/build/action-plans) before handing encoded output to
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli/README.md), [network support matrix](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli/docs/network-support-matrix.md), and [executable source](https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli/src/bin).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md), [network support matrix](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/docs/network-support-matrix.md), and [executable source](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/src/bin).

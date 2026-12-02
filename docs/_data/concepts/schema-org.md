@@ -18,9 +18,9 @@ The schema.org vocabulary gives applications a shared meaning for names such as 
 
 ## How it works
 
-The package is generated from the vendored schema.org V30.0 vocabulary. A type record stores the properties declared directly on that type and its parent chain. `getType` reads the type record. `getPropertiesFor` resolves inherited properties and records which type each one comes from. [Vocabulary package](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org/README.md)
+The package is generated from the vendored schema.org V30.0 vocabulary. A type record stores the properties declared directly on that type and its parent chain. `getType` reads the type record. `getPropertiesFor` resolves inherited properties and records which type each one comes from. [Vocabulary package](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/README.md)
 
-A property’s range lists the kinds of values the vocabulary describes. A form can present a simpler input. For instance, schema.org describes `byArtist` in terms of a person or music group, while the recording Creation Profile accepts an artist credit as text. [Generated recording type](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org/src/generated/types/MusicRecording.ts) · [Recording Creation Profile](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/generated/creation/music-recording.ts)
+A property’s range lists the kinds of values the vocabulary describes. A form can present a simpler input. For instance, schema.org describes `byArtist` in terms of a person or music group, while the recording Creation Profile accepts an artist credit as text. [Generated recording type](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/src/generated/types/MusicRecording.ts) · [Recording Creation Profile](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/creation/music-recording.ts)
 
 ## Example
 

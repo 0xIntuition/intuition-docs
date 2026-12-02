@@ -20,10 +20,10 @@ Use `inspectIntuitionId` for a typed validity result and `SCHEMES` for explicit 
 ## Install
 
 ```sh
-npm install @0xintuition/iid@0.1.0 viem@2.31.4
+npm install @0xintuition/iid@0.1.1 viem@2.31.4
 ```
 
-Use ESM imports. See [installation and peer setup](/docs/build/install).
+Use ESM `import` or CommonJS `require()` on Node 20+. Public subpaths work in both formats. See [installation and peer setup](/docs/build/install) and the [runtime compatibility limits](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -69,6 +69,6 @@ See also [offline quickstart](/docs/get-started/quickstart).
 
 ## Source
 
-[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid/README.md).
+[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/README.md).
 
-[Canonical grammar](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/02-grammar.md) · [Canonical normalization](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/04-normalization.md) · [Canonical representation profiles](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/07-representation-profiles.md) · [Inspection implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid/src/parse.ts).
+[Canonical grammar](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/02-grammar.md) · [Canonical normalization](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/04-normalization.md) · [Canonical representation profiles](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/07-representation-profiles.md) · [Inspection implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/src/parse.ts).

@@ -106,6 +106,32 @@ function fixture(t) {
   };
 }
 
+test('development exports use the production Markdown without requiring built HTML', (t) => {
+  const { args } = fixture(t);
+  plugin.exportDocuments(args);
+  const expected = fs.readFileSync(path.join(args.outDir, 'docs.md'), 'utf8');
+  const devDir = path.join(args.siteDir, '.docusaurus/markdown-exports');
+  assert.equal(
+    plugin.exportDocuments({ ...args, outDir: devDir, markdownOnly: true }),
+    3,
+  );
+  assert.equal(fs.readFileSync(path.join(devDir, 'docs.md'), 'utf8'), expected);
+  assert.equal(fs.existsSync(path.join(devDir, 'docs.html')), false);
+  assert.ok(fs.existsSync(path.join(devDir, 'docs/v1.md')));
+});
+
+test('development exports allow a single enabled native version', (t) => {
+  const { args } = fixture(t);
+  const globals = args.globalData['docusaurus-plugin-content-docs']._data;
+  globals.versions = globals.versions.filter(
+    (version) => version.name === 'current',
+  );
+  args.loadedVersions = args.loadedVersions.filter(
+    (version) => version.versionName === 'current',
+  );
+  assert.equal(plugin.exportDocuments({ ...args, markdownOnly: true }), 2);
+});
+
 test('native lifecycle exports both versions, skips generated indexes and preserves exact data on a second postBuild', (t) => {
   const { args, title, description } = fixture(t);
   const instance = plugin();

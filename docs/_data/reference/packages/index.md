@@ -13,6 +13,8 @@ These stable packages separate vocabulary, identity, local construction, process
 
 An atom ID identifies exact bytes. An IID names an entity. A [triple](/docs/concepts/triples) records the subject, predicate, and object term IDs in that order. Each position can refer to an atom or an existing triple, including a counter-triple. Local construction does not create on-chain terms. Indexed V2 graph reads use the [Query API of a Core node you run](/docs/build/query-core).
 
+All 20 compiled libraries support ESM and CommonJS at the current pins. Public subpaths work in both formats; the specification package contains artifacts only. React has a higher Node minimum for `require()`. See the [module-format matrix](/docs/reference/compatibility#runtime-requirements).
+
 ## Semantic / data modeling
 
 | Package                                                       | Use it to                                                       |
@@ -127,4 +129,4 @@ graph TD
 
 ## Source
 
-[Package layers](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/README.md#package-layers) · [Package map](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/architecture/package-map.md) · [Runtime dependency graph](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/architecture/dependency-graph.md).
+[Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#package-layers) · [Package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md) · [Runtime dependency graph](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/dependency-graph.md).

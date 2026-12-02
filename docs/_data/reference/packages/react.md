@@ -20,10 +20,10 @@ Use it inside an existing React application that needs atom, triple, vault, or p
 ## Install
 
 ```sh
-npm install @0xintuition/react@0.1.0 @0xintuition/protocol@4.0.0 @0xintuition/deployments@0.1.0 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
+npm install @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
 ```
 
-Use ESM. This example uses the release-tested React 19, wagmi 2, and Query 5 combination. The host supplies its renderer; `react-dom` is not a peer declared by this library.
+The package ships ESM and CommonJS builds. ESM works on Node 20+; `require()` needs Node 20.19+ / 22.12+ because the wagmi peer is ESM-only. This example uses ESM with the React 19, wagmi 2, and Query 5 combination. The host supplies its renderer; `react-dom` is not a peer declared by this library. See [runtime compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -41,8 +41,8 @@ Runtime graph edges: [deployments](/docs/reference/packages/deployments), [ids](
 | `react` | `>=18` |
 | `viem` | `^2.0.0` |
 | `wagmi` | `>=2` |
-| `@0xintuition/protocol` | `^4.0.0` |
-| `@0xintuition/deployments` | `^0.1.0` |
+| `@0xintuition/protocol` | `^4.1.0` |
+| `@0xintuition/deployments` | `^0.1.1` |
 
 Use `WagmiProvider`, then `QueryClientProvider`, then `IntuitionProvider`. In an existing app, reuse its wagmi and Query providers. The documented TypeScript setup is strict with `skipLibCheck: true`, matching the release consumer checks; checking the entire upstream declaration graph without that option is not verified by this package release.
 
@@ -104,4 +104,4 @@ For writes, supply your application's connected wallet and handle promise reject
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/README.md), [public exports](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/index.ts), [atom hooks](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/hooks/use-atom.ts), and [creation flow](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/hooks/use-create-atom-flow.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/index.ts), [atom hooks](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-atom.ts), and [creation flow](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-create-atom-flow.ts).

@@ -40,4 +40,4 @@ Core is a source application you fork, build, and run. These docs describe [Core
 The [V1 documentation](/docs/v1) covers the `intuition-ts` packages and `intuition-rs` services. For agents, use the [V1 documentation index](/docs/v1/llms.txt). Start with [Migrate from V1](/docs/get-started/migrate-from-v1) when moving an integration.
 :::
 
-Source: [Package concepts and application patterns](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/README.md#core-concepts).
+Source: [Package concepts and application patterns](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#core-concepts).

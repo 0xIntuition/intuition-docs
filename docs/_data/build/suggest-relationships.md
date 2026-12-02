@@ -80,4 +80,4 @@ For the group, the helper prints the recording ID as subject, the group ID as ob
 
 ## Related
 
-[Build creation forms](/docs/build/creation-profiles), [recording relationship definitions](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/metadata-predicate-matrix.ts), and [predicate registry lookups](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/predicates/src/predicates.ts).
+[Build creation forms](/docs/build/creation-profiles), [recording relationship definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/metadata-predicate-matrix.ts), and [predicate registry lookups](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/predicates.ts).

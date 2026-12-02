@@ -43,7 +43,7 @@ npm pkg set type=module
 ### 3. Install the pinned builder
 
 ```sh
-npm install @0xintuition/primitives@0.1.0
+npm install @0xintuition/primitives@0.1.1
 ```
 
 Keep the generated lockfile. See [installation](/docs/build/install) for other package combinations and declared peers.
@@ -100,7 +100,7 @@ Compare the four lines with **Run it** below. Keep the IID, profile, exact data,
 ### 6. Optionally inspect the IID
 
 ```sh
-npm install @0xintuition/iid@0.1.0 @0xintuition/iid-registry@0.1.0
+npm install @0xintuition/iid@0.1.1 @0xintuition/iid-registry@0.1.1
 ```
 
 Save as `inspect.ts`, then run `node inspect.ts`:
@@ -147,4 +147,4 @@ The last line is an atom ID, not an IID string. The assertions run before any ou
 - [Your first on-chain write](/docs/get-started/first-write) creates a separate, unique testnet atom and reads your position after a deposit.
 - [Protocol writes](/docs/concepts/protocol-writes) explains the separate transaction lifecycle.
 
-Sources: [Getting started](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/getting-started.md), [golden anchor tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/primitives/src/__tests__/anchor.test.ts).
+Sources: [Getting started](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md), [golden anchor tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/__tests__/anchor.test.ts).

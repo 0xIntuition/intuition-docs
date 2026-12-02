@@ -21,4 +21,4 @@ Select the Intuition chain that holds the state you want to read. The deployment
 
 Use the explorer for the same chain as the transaction or address. Base (8453) and Base Sepolia (84532) appear in the [deployment tables](/docs/reference/contracts/deployments) for associated contracts. Use the Intuition chain IDs above for Intuition vault operations.
 
-The [testnet faucet](/docs/reference/networks/faucet) supplies the entry point for requesting test currency. For application queries against an indexed graph, use the [Query API on your own Core node](/docs/build/query-core). [Pinned network definitions](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/networks.ts)
+The [testnet faucet](/docs/reference/networks/faucet) supplies the entry point for requesting test currency. For application queries against an indexed graph, use the [Query API on your own Core node](/docs/build/query-core). [Pinned network definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/networks.ts)

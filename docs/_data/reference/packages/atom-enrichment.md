@@ -20,10 +20,10 @@ Use it when you need provider metadata, a selected provider plan, or normalized 
 ## Install
 
 ```sh
-npm install @0xintuition/atom-enrichment@0.1.0
+npm install @0xintuition/atom-enrichment@0.1.1
 ```
 
-Use typed ESM on Node 20+ or Bun. Real providers may require HTTP access, credentials, and server-compatible execution; inject those deliberately.
+Use typed ESM or CommonJS on Node 20+; Bun is also supported. Real providers may require HTTP access, credentials, and server-compatible execution; inject those deliberately. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -141,4 +141,4 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/README.md), [provider payload documentation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/docs/README.md), [plugin contract](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/plugins.ts), and [partial-result tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/__tests__/engine.integration.test.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/README.md), [provider payload documentation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/docs/README.md), [plugin contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/plugins.ts), and [partial-result tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/__tests__/engine.integration.test.ts).

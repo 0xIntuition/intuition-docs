@@ -20,10 +20,10 @@ Use it before atom construction when imports contain several candidate identifie
 ## Install
 
 ```sh
-npm install @0xintuition/iid-ladder@0.1.0
+npm install @0xintuition/iid-ladder@0.1.1
 ```
 
-Use ESM imports. See [installation and peer setup](/docs/build/install).
+Use ESM `import` or CommonJS `require()` on Node 20+. Public subpaths work in both formats. See [installation and peer setup](/docs/build/install) and the [runtime compatibility limits](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -71,6 +71,6 @@ See also [Primitives](/docs/reference/packages/primitives).
 
 ## Source
 
-[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-ladder/README.md).
+[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/README.md).
 
-[Canonical identity ladders](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md) · [Canonical gen1 derivation](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md) · [Projection implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-ladder/src/ladder.ts).
+[Canonical identity ladders](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md) · [Canonical gen1 derivation](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md) · [Projection implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/src/ladder.ts).

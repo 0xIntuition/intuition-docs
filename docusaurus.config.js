@@ -1,10 +1,19 @@
-const { themes } = require('prism-react-renderer');
 const { versions, lastVersion, includeCurrentVersion } = require('./docs-versions.config');
 const { redirects, createRedirects } = require('./redirects.config');
 
-const code_themes = {
-  light: themes.github,
-  dark: themes.dracula,
+// CSS variables keep Prism's inline styles in sync with the active docs theme.
+const docsCodeTheme = {
+  plain: {
+    color: 'var(--docs-text)',
+    backgroundColor: 'var(--docs-surface)',
+  },
+  styles: [
+    { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: 'var(--docs-muted)' } },
+    { types: ['keyword', 'boolean', 'constant', 'number', 'class-name'], style: { color: 'var(--docs-accent)' } },
+    { types: ['string', 'char', 'attr-value', 'inserted'], style: { color: 'var(--docs-code-string)' } },
+    { types: ['function', 'tag', 'property', 'selector'], style: { color: 'var(--docs-text)' } },
+    { types: ['deleted'], style: { textDecorationLine: 'line-through' } },
+  ],
 };
 
 /** @type {import('@docusaurus/types').Config} */
@@ -124,6 +133,7 @@ const config = {
           customCss: [
             require.resolve('./src/css/custom.css'),
             require.resolve('./src/css/api-reference.css'),
+            require.resolve('./src/css/docs-design.css'),
           ],
         },
         sitemap: {
@@ -140,14 +150,14 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       colorMode: {
-        defaultMode: 'light',
+        defaultMode: 'dark',
         disableSwitch: false,
-        respectPrefersColorScheme: true,
+        respectPrefersColorScheme: false,
       },
       docs: {
         sidebar: {
-          autoCollapseCategories: true,
-          hideable: true,
+          autoCollapseCategories: false,
+          hideable: false,
         },
       },
       navbar: {
@@ -172,38 +182,39 @@ const config = {
             position: 'left',
           },
           {
-            label: 'Status',
-            href: 'https://stats.intuition.sh/',
-            position: 'left',
-          },
-          {
-            label: 'Protocol Explorer',
-            href: 'https://portal.intuition.systems',
-            position: 'right',
-          },
-          {
-            label: 'Network Hub',
-            href: 'https://testnet.hub.intuition.systems/',
-            position: 'right',
-          },
-          {
-            label: 'Website',
-            href: 'https://intuition.systems',
-            position: 'right',
-          },
-          {
-            label: 'GitHub',
-            href: 'https://github.com/0xIntuition',
-            position: 'right',
-          },
-          {
-            label: 'Forum',
-            href: 'https://atlas.discourse.group',
-            position: 'right',
-          },
-          {
             type: 'search',
             position: 'right',
+          },
+          {
+            label: 'Ecosystem Portal',
+            href: 'https://portal.intuition.systems',
+            className: 'docs-nav-pill docs-nav-portal',
+            position: 'right',
+          },
+          {
+            label: 'Build',
+            to: '/docs/build',
+            className: 'docs-nav-pill',
+            position: 'right',
+          },
+          {
+            label: 'Request invite',
+            href: 'https://app.intuition.systems/',
+            className: 'docs-nav-pill docs-nav-primary',
+            position: 'right',
+          },
+          {
+            type: 'dropdown',
+            label: 'More',
+            className: 'docs-nav-more',
+            position: 'right',
+            items: [
+              { label: 'GitHub', href: 'https://github.com/0xIntuition' },
+              { label: 'Website', href: 'https://intuition.systems' },
+              { label: 'Network Hub', href: 'https://testnet.hub.intuition.systems/' },
+              { label: 'Forum', href: 'https://atlas.discourse.group' },
+              { label: 'Status', href: 'https://stats.intuition.sh/' },
+            ],
           },
         ],
       },
@@ -218,8 +229,8 @@ const config = {
         copyright: 'Copyright © Intuition Systems Inc. since 2023. All rights reserved.',
       },
       prism: {
-        theme: code_themes.light,
-        darkTheme: code_themes.dark,
+        theme: docsCodeTheme,
+        darkTheme: docsCodeTheme,
         additionalLanguages: [
           'dart',
           'ruby',

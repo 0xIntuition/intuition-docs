@@ -12,7 +12,7 @@ Start with the system overview and offline quickstart, then follow the guides fo
 - [Offline quickstart](https://docs.intuition.systems/docs/get-started/quickstart): Derive an IID, representation profile, and atom ID without a network connection
 - [First on-chain write](https://docs.intuition.systems/docs/get-started/first-write): Create a testnet atom, deposit, and read the resulting position
 - [Choose your packages](https://docs.intuition.systems/docs/get-started/choose-packages): Map your task to published packages and their references
-- [Versions and release status](https://docs.intuition.systems/docs/get-started/versions): Check exact package pins, source revisions, and installation hazards
+- [Versions and release status](https://docs.intuition.systems/docs/get-started/versions): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
 - [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1): Compare APIs and locate replacement pages
 
 ## Learn the model
@@ -24,7 +24,7 @@ Start with the system overview and offline quickstart, then follow the guides fo
 ## Build an integration
 
 - [Build guides](https://docs.intuition.systems/docs/build): Choose a task from setting up a network to querying your Core node
-- [Install packages](https://docs.intuition.systems/docs/build/install): Select exact package versions and their required peers
+- [Install packages](https://docs.intuition.systems/docs/build/install): Select exact package versions, ESM or CommonJS setup, and required peers
 - [Creation Profiles](https://docs.intuition.systems/docs/build/creation-profiles): Inspect classification fields and build typed atom payloads
 - [Classify and enrich](https://docs.intuition.systems/docs/build/classify-enrich): Compose bounded processing and handle partial results
 - [Action plans](https://docs.intuition.systems/docs/build/action-plans): Prepare transaction envelopes before execution

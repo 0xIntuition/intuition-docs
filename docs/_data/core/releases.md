@@ -19,7 +19,7 @@ Core source: [`a402f880600f92969dc8fb013ca0f69fc9a02420`](https://github.com/0xI
 | --- | --- |
 | July 24, 2026 release candidate (rc.2) | The changelog records container verification and indexing smoke tests for that earlier release candidate. Its measurements and image identities apply to the July build. [Historical changelog](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/CHANGELOG.md) |
 | Unreleased section | This section records the October switch from local tarballs to published prerelease libraries, alongside later behavioral changes. To identify the versions selected on November 17, read the pinned lockfile. [Core lockfile](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/bun.lock) · [Workspace and npm dependency guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/packages/README.md) |
-| Solidity artifacts | The packages repository pins `@0xintuition/contracts-v2@1.1.0-alpha.1` and `@0xintuition/contracts-v2-periphery@1.1.0-alpha.0` for contract sources and compiled artifacts. Core’s service source has its own commit identity. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/contract-artifacts.md) |
+| Solidity artifacts | The packages repository pins `@0xintuition/contracts-v2@1.1.0-alpha.1` and `@0xintuition/contracts-v2-periphery@1.1.0-alpha.0` for contract sources and compiled artifacts. Core’s service source has its own commit identity. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md) |
 
 ## Compare a later checkout
 

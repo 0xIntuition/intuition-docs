@@ -4,7 +4,7 @@
   {"name":"multiline install","source":"npm install \\\n  @0xintuition/sdk","error":"unpinned"},
   {"name":"npx range","source":"npx @0xintuition/cli@^0.1.0 --help","error":"exact"},
   {"name":"unknown package","source":"@0xintuition/nope@1.0.0","error":"Unknown"},
-  {"name":"naked version","source":"`@0xintuition/sdk` 4.0.0","error":"version"},
+  {"name":"naked version","source":"`@0xintuition/sdk` 4.1.0","error":"version"},
   {"name":"unported alpha line","source":"Version **0.1.0-alpha.0** · [npm](https://www.npmjs.com/package/@0xintuition/cli/v/0.1.0-alpha.0)","error":"alpha"},
   {"name":"alpha wording","source":"These alpha packages are ready.","error":"alpha wording"},
   {"name":"old core path","source":"https://github.com/0xIntuition/intuition-core/blob/old/docs/setup.md","error":"source ref"},

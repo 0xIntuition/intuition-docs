@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -23,7 +23,7 @@ the live URI bounds and validates every atom's URI list against them, computes t
 affiliate's creation-fee value (so the caller can size `msg.value` and a
 `FeeGuard` cap correctly), and returns the calldata.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy.ts#L82)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts#L82)
 
 ```ts
 function feeProxyPrepareCreateAtomsWithUrisTx(
@@ -55,10 +55,10 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module          | Public import                                                         | Definition                                                                                                                                                                  |
 | ---------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FeeGuard`                   | `import type { FeeGuard } from '@0xintuition/periphery'`              | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L2)                     |
-| `feeProxyPreviewCreationFee` | `import { feeProxyPreviewCreationFee } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/preview-creation-fee.ts#L12)     |
-| `multiVaultGetAtomUriConfig` | `import { multiVaultGetAtomUriConfig } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/get-atom-uri-config.ts#L12) |
-| `ReadConfig`                 | `import type { ReadConfig } from '@0xintuition/protocol'`             | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/types.ts#L3)                                |
+| `FeeGuard`                   | `import type { FeeGuard } from '@0xintuition/periphery'`              | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L2)                     |
+| `feeProxyPreviewCreationFee` | `import { feeProxyPreviewCreationFee } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/preview-creation-fee.ts#L12)     |
+| `multiVaultGetAtomUriConfig` | `import { multiVaultGetAtomUriConfig } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/get-atom-uri-config.ts#L12) |
+| `ReadConfig`                 | `import type { ReadConfig } from '@0xintuition/protocol'`             | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/types.ts#L3)                                |
 | `Address`                    | `import type { Address } from 'viem'`                                 | Owned by the external package.                                                                                                                                              |
 | `Hex`                        | `import type { Hex } from 'viem'`                                     | Owned by the external package.                                                                                                                                              |
 
@@ -68,7 +68,7 @@ These declarations retain their owning source links. Internal supporting types d
 
 ### FeeGuard
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L2)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L2)
 
 ```ts
 export type FeeGuard = {

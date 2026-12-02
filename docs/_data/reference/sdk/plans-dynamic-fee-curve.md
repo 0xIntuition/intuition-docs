@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/dynamic-fee-curve.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/dynamic-fee-curve.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -23,7 +23,7 @@ quotes the piecewise deposit fee (exact across every band traversed, not just th
 pre-deposit tier), and returns the MultiVault `deposit` calldata sized against the
 slippage-floored share quote.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/dynamic-fee-curve.ts#L135)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/dynamic-fee-curve.ts#L135)
 
 ```ts
 function dynamicFeeCurveDepositEnvelope(
@@ -40,7 +40,7 @@ Builds a batched claim plan for a dynamic-fee curve: settles the caller-supplied
 candidate terms and pays out the total claimable across all of them in one `claim`
 transaction.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/dynamic-fee-curve.ts#L252)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/dynamic-fee-curve.ts#L252)
 
 ```ts
 function dynamicFeeCurveClaimEnvelope(

@@ -18,7 +18,7 @@ A predicate names the relationship between a triple’s subject and object. In I
 
 ## How it works
 
-For a recording credit, the registry key is `byArtist` and the label is “by artist”. The predicate’s canonical data is a serialized schema.org `DefinedTerm` containing `@context`, `@type`, `name` and `description` in a fixed order. The exported predicate ID is the atom ID of those serialized bytes. [Predicate specification](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/predicates/src/generated/specs/byArtist.ts) · [Predicate serialization](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/predicate-id.ts) · [Published subpath source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/predicates/src/standalone/byArtist.ts)
+For a recording credit, the registry key is `byArtist` and the label is “by artist”. The predicate’s canonical data is a serialized schema.org `DefinedTerm` containing `@context`, `@type`, `name` and `description` in a fixed order. The exported predicate ID is the atom ID of those serialized bytes. [Predicate specification](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/generated/specs/byArtist.ts) · [Predicate serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/predicate-id.ts) · [Published subpath source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/standalone/byArtist.ts)
 
 A UI can translate a display label and still use the registry key to select the same predicate. Serializing that translation into new atom data creates a different predicate ID.
 
@@ -52,7 +52,7 @@ console.log({
 
 {/* example:end */}
 
-For the pinned predicate, `byArtistId` is `0x13d5d4ad6ae3a4e1b5043141b6ce4633c2df4646eaefc9e45eba899c45ce235b`. Switching the two endpoint IDs changes the claim. [Recording relationship metadata](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/generated/creation/music-recording.ts)
+For the pinned predicate, `byArtistId` is `0x13d5d4ad6ae3a4e1b5043141b6ce4633c2df4646eaefc9e45eba899c45ce235b`. Switching the two endpoint IDs changes the claim. [Recording relationship metadata](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/creation/music-recording.ts)
 
 ## Common mistakes
 

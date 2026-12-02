@@ -448,8 +448,10 @@ test('V2 text exports exact AppliesTo versions, literal snippets and generated t
     'In your page, place `<AppliesTo />` immediately after the front matter.';
   const snippet =
     '~~~~ts\nconst tag = "<AppliesTo />";\nconst value: Array<string> = ["<!-- keep -->"];\n~~~~';
-  const table =
-    '| Package | Version |\n| --- | --- |\n| @0xintuition/iid | 0.1.0 |';
+  const version = manifest.packages.find(
+    (pkg) => pkg.name === '@0xintuition/iid',
+  ).version;
+  const table = `| Package | Version |\n| --- | --- |\n| @0xintuition/iid | ${version} |`;
   writeDoc(
     root,
     versions.current,
@@ -457,9 +459,10 @@ test('V2 text exports exact AppliesTo versions, literal snippets and generated t
     `---\ntitle: Current\npackages: ["@0xintuition/iid"]\n---\n<AppliesTo />\n\n${literal}\n\n{/* example:start quickstart/quickstart.ts#example */}\n${snippet}\n{/* example:end */}\n\n{/* generated:start release-pins */}\n${table}\n{/* generated:end */}\n`,
   );
   const [section] = parseSections('current', { rootDir: root });
-  assert.match(
-    section.contentFull,
-    /^Applies to V2 · `@0xintuition\/iid` 0\.1\.0/,
+  assert.ok(
+    section.contentFull.startsWith(
+      'Applies to V2 · `@0xintuition/iid` ' + version,
+    ),
   );
   for (const content of [section.contentFull, section.contentMedium])
     assert.ok(content.includes(literal));

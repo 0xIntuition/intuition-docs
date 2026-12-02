@@ -76,4 +76,4 @@ A duplicate atom, oversized payload, exceeded URI count or byte length, insuffic
 
 ## Related
 
-[Create triples](/docs/build/create-triples) · [Deposit and redeem](/docs/build/deposit-redeem) · [URI creation wrapper](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/create-atoms-with-uris.ts)
+[Create triples](/docs/build/create-triples) · [Deposit and redeem](/docs/build/deposit-redeem) · [URI creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts)

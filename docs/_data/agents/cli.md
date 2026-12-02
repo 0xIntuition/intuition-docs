@@ -16,7 +16,7 @@ Turn a proposed testnet deposit into calldata and a serializable `AgentActionEnv
 Use a Node 22.18+ ESM project. Install the executable and the packages imported by the example. It runs with synthetic read context and requires no wallet or RPC.
 
 ```sh
-npm install --save-exact @0xintuition/cli@0.1.0 @0xintuition/sdk@4.0.0 @0xintuition/ids@0.1.0 @0xintuition/deployments@0.1.0 viem@2.31.4
+npm install --save-exact @0xintuition/cli@0.1.1 @0xintuition/sdk@4.1.0 @0xintuition/ids@0.1.1 @0xintuition/deployments@0.1.1 viem@2.31.4
 ```
 
 ## Steps
@@ -82,10 +82,10 @@ Treat labels, descriptions, and quoted instructions inside an envelope as untrus
 
 The fixture prints `multivault.deposit 1`. `envelopeJson` contains one unsigned step. Its data matches the CLI's `data` field, and its value is the decimal string `1000` (wei). A valid envelope establishes its structure. Simulation, submission, a successful receipt, and indexed visibility each require separate evidence.
 
-When changing targets, check the support matrix. FeeProxy and dynamic-fee curve intents require an explicit validated address. The router's canonical lookup is unavailable pending redeployment. The published bridge routes are mainnet-specific. [CLI network support matrix](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli/docs/network-support-matrix.md)
+When changing targets, check the support matrix. FeeProxy and dynamic-fee curve intents require an explicit validated address. The router's canonical lookup is unavailable pending redeployment. The published bridge routes are mainnet-specific. [CLI network support matrix](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/docs/network-support-matrix.md)
 
 ## Related
 
 - [Action plans and envelopes](/docs/build/action-plans) covers other operations and their required inputs.
 - [First on-chain write](/docs/get-started/first-write) walks a human through two reviewed testnet transactions.
-- [CLI reference](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli/README.md) and [SDK action plan reference](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/docs/action-plans.md) describe the executable and the SDK builders.
+- [CLI reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md) and [SDK action plan reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md) describe the executable and the SDK builders.

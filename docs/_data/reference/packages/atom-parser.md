@@ -20,10 +20,10 @@ Use local detection before choosing a classification plugin or asking a reader t
 ## Install
 
 ```sh
-npm install @0xintuition/atom-parser@0.1.0
+npm install @0xintuition/atom-parser@0.1.1
 ```
 
-Use ESM with Node 22+ or Bun for the complete parser workflow.
+The package ships ESM and CommonJS builds. Use Node 22+ or Bun for the complete parser workflow, which relies on Fetch and Web Streams. The CommonJS build includes the ESM-only `multiformats` dependency, so `require()` needs no loader workaround. Local parsing can disable remote inspection with `{ remoteFetch: false }`. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -83,4 +83,4 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-parser/README.md), [public parser](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-parser/src/parse.ts), and [pinned-transport test](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-parser/__tests__/pinned-transport.test.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/README.md), [public parser](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/parse.ts), and [pinned-transport test](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/__tests__/pinned-transport.test.ts).

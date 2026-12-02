@@ -1,6 +1,24 @@
-:root {
-  --docsearch-primary-color: var(--ifm-color-primary);
-  --docsearch-text-color: var(--ifm-font-color-base);
+:root,
+html[data-theme='dark'] {
+  --docsearch-primary-color: var(--docs-accent);
+  --docsearch-text-color: var(--docs-text);
+  --docsearch-muted-color: var(--docs-muted);
+  --docsearch-secondary-text-color: var(--docs-muted);
+  --docsearch-modal-background: var(--docs-canvas);
+  --docsearch-background-color: var(--docs-canvas);
+  --docsearch-searchbox-background: var(--docs-surface);
+  --docsearch-searchbox-focus-background: var(--docs-surface);
+  --docsearch-hit-background: var(--docs-surface);
+  --docsearch-hit-color: var(--docs-text);
+  --docsearch-hit-highlight-color: var(--docs-action-text);
+  --docsearch-highlight-color: var(--docs-accent);
+  --docsearch-footer-background: var(--docs-surface);
+  --docsearch-key-background: var(--docs-hover);
+  --docsearch-key-color: var(--docs-muted);
+  --docsearch-icon-color: var(--docs-muted);
+  --docsearch-focus-color: var(--docs-accent);
+  --docsearch-hit-shadow: none;
+  --docsearch-footer-shadow: none;
 }
 
 .DocSearch-Button {
@@ -11,4 +29,28 @@
 
 .DocSearch-Container {
   z-index: calc(var(--ifm-z-index-fixed) + 1);
+}
+
+.DocSearch-Modal {
+  font-family: var(--docs-font);
+  border: 1px solid var(--docs-line);
+  border-radius: 1.25rem;
+}
+
+.DocSearch-Input {
+  font-family: var(--docs-font);
+}
+.DocSearch-Container :focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}
+.DocSearch-Container kbd {
+  font-family: var(--docs-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  .DocSearch-Container *,
+  .DocSearch-Button {
+    transition: none;
+    animation: none;
+  }
 }

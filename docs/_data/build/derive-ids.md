@@ -29,7 +29,7 @@ Supply the identifiers for a known recording and its canonical URL. In the fixtu
 
 ### 2. Select the representation and hash its bytes
 
-Inspect the selected IID, then ask the anchor builder for the serialized bytes. A valid IID can still require a typed JSON envelope. For example, the canonical account scheme admits weak handles. The released package requires at least P1 for a weak handle, so hashing the bare handle would predict the wrong ID for that envelope. [Canonical account scheme](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/acct.md) and [packaged profile requirement](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-spec/schemes/acct.md).
+Inspect the selected IID, then ask the anchor builder for the serialized bytes. A valid IID can still require a typed JSON envelope. For example, the canonical account scheme admits weak handles. The released package requires at least P1 for a weak handle, so hashing the bare handle would predict the wrong ID for that envelope. [Canonical account scheme](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/acct.md) and [packaged profile requirement](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec/schemes/acct.md).
 
 {/* example:start examples/v2/identity-linking/src/derive-ids.ts#derive-recording */}
 ```ts
@@ -104,4 +104,4 @@ The empty fixture prints `no-identifier`. If two records yield different atom ID
 
 ## Related
 
-[Representation profiles](/docs/concepts/representation-profiles), [ladder selection](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-ladder/src/ladder.ts), [atom ID derivation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/atom-id.ts), and [triple and counter derivation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/triple-id.ts).
+[Representation profiles](/docs/concepts/representation-profiles), [ladder selection](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/src/ladder.ts), [atom ID derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts), and [triple and counter derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).

@@ -18,7 +18,7 @@ The IID registry package interprets an identifier for an application. Given an I
 
 ## How it works
 
-The canonical scheme registry defines the names admitted in an IID and freezes each scheme’s canonicalization rules. The package’s lookup tables supply an additional mapping from an IID to a classification and possible enrichment providers. Both lookups work offline. [IID spec §9.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md#91-the-registry) · [Canonical scheme registry](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/registry.json) · [Registry package](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-registry/README.md)
+The canonical scheme registry defines the names admitted in an IID and freezes each scheme’s canonicalization rules. The package’s lookup tables supply an additional mapping from an IID to a classification and possible enrichment providers. Both lookups work offline. [IID spec §9.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md#91-the-registry) · [Canonical scheme registry](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/registry.json) · [Registry package](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/README.md)
 
 `classificationForIid` can return `undefined`, including for a valid identifier without a supported classification. For a bare Wikidata QID the identifier alone gives insufficient type information. `providersForIid` lists potential capabilities in order. `identifierHintsForIid` supplies canonical values a provider could use if one is configured. Neither an available capability nor an identifier hint establishes that a record was found.
 
@@ -32,7 +32,7 @@ For the standalone fixture `int:isrc:USRC17607839`, the three results serve diff
 | Provider plan | `musicbrainz`, `spotify`, `apple-music` | Which capabilities an enrichment engine can consider, in order. |
 | Identifier hints | An `isrc` entry with value `USRC17607839` | Which exact value to supply to an adapter. |
 
-Now compare a composition identifier, `int:iswc:T0345246801`. It is valid, but the pinned registry has no classification mapping for its scheme. Preserve that unknown result instead of labeling it a recording. [Classification tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-registry/src/__tests__/classification.test.ts) · [Identifier hint tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-registry/src/__tests__/hints.test.ts)
+Now compare a composition identifier, `int:iswc:T0345246801`. It is valid, but the pinned registry has no classification mapping for its scheme. Preserve that unknown result instead of labeling it a recording. [Classification tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/__tests__/classification.test.ts) · [Identifier hint tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/__tests__/hints.test.ts)
 
 ## Common mistakes
 

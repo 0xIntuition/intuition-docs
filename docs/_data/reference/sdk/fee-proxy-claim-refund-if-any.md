@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -23,7 +23,7 @@ user is owed something. FeeProxy pushes excess `msg.value` back first and only c
 ledger when that push fails, so for most callers this returns `null`; it never builds a claim
 that would revert `FeeProxy_NoRefundOwed`.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts#L30)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts#L30)
 
 ```ts
 function feeProxyClaimRefundIfAny(
@@ -46,7 +46,7 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module | Public import                                              | Definition                                                                                                                                    |
 | ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ReadConfig`        | `import type { ReadConfig } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/types.ts#L3) |
+| `ReadConfig`        | `import type { ReadConfig } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/types.ts#L3) |
 | `Address`           | `import type { Address } from 'viem'`                      | Owned by the external package.                                                                                                                |
 | `Hex`               | `import type { Hex } from 'viem'`                          | Owned by the external package.                                                                                                                |
 
@@ -56,7 +56,7 @@ These declarations retain their owning source links. Internal supporting types d
 
 ### ReadConfig
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/types.ts#L3)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/types.ts#L3)
 
 ```ts
 export type ReadConfig = {

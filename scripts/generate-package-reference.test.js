@@ -12,6 +12,7 @@ const {
 } = require('./generate-package-reference');
 const actual = require('../static/intuition-release.json');
 const { parseFrontMatter } = require('./lib/docs-tree');
+const { createTypeReference } = require('./package-reference-types');
 function fixture(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'package-reference-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -37,7 +38,8 @@ function fixture(t) {
     'packages/sdk/package.json',
     JSON.stringify({
       name: '@0xintuition/sdk',
-      version: '4.0.0',
+      version: actual.packages.find((pkg) => pkg.name === '@0xintuition/sdk')
+        .version,
       exports: {
         './api': { types: './dist/api/index.d.ts' },
         './actions': { types: './dist/actions/index.d.ts' },
@@ -105,6 +107,32 @@ test('API inventory is exactly 18 allowlisted files and require does not generat
   assert.equal(SDK_REFERENCE_FILES.length, 18);
   assert.equal(new Set(SDK_REFERENCE_FILES).size, 18);
   assert.ok(SDK_REFERENCE_FILES.includes('docs/_data/reference/sdk/index.md'));
+});
+test('nested ESM type exports resolve to source without installed dist files', (t) => {
+  const f = fixture(t);
+  const file = path.join(f.root, 'packages/sdk/package.json');
+  const pkg = JSON.parse(fs.readFileSync(file));
+  pkg.exports['./shared'] = {
+    'module-sync': { types: './dist/shared.d.ts', default: './dist/shared.js' },
+    import: { types: './dist/shared.d.ts', default: './dist/shared.js' },
+    require: { types: './dist/shared.d.cts', default: './dist/shared.cjs' },
+  };
+  fs.writeFileSync(file, JSON.stringify(pkg));
+  f.write(
+    f.root,
+    'packages/sdk/src/shared.ts',
+    'export type Input = { value: string };\n',
+  );
+  f.write(
+    f.root,
+    'packages/sdk/src/actions/sample.ts',
+    "import type { Input } from '@0xintuition/sdk/shared';\nexport function prepare(input: Input): Input { return input; }\n",
+  );
+  const reference = createTypeReference(f.root, f.manifest.source.commit, [
+    ['actions/sample.ts', 'Sample actions', 'actions'],
+  ]).render('actions/sample.ts');
+  assert.match(reference, /packages\/sdk\/src\/shared\.ts#L1/);
+  assert.doesNotMatch(reference, /\/dist\/|node_modules/);
 });
 test('regeneration preserves all unrelated manifest and registry fields, supports unchanged ancestor publication', async (t) => {
   const f = fixture(t);
@@ -185,7 +213,7 @@ test('check rejects changed output and managed metadata without overwriting eith
   fs.writeFileSync(f.file, JSON.stringify(selected));
   await assert.rejects(f.run(true), /source-derived fields/);
 });
-test('rejects divergent old package source and non-ancestor publication gitHead', async (t) => {
+test('rejects divergent old package source and unknown publication gitHead', async (t) => {
   const f = fixture(t);
   f.write(
     f.root,
@@ -198,6 +226,24 @@ test('rejects divergent old package source and non-ancestor publication gitHead'
   fs.writeFileSync(f.file, JSON.stringify(f.manifest));
   await assert.rejects(f.run(), /Partial-release provenance differs/);
   f.manifest.packages[0].registry.gitHead = 'f'.repeat(40);
+  fs.writeFileSync(f.file, JSON.stringify(f.manifest));
+  await assert.rejects(f.run(), /Partial-release provenance differs/);
+});
+test('accepts identical package trees after a squash but rejects changed artifacts', async (t) => {
+  const f = fixture(t);
+  // Create an independent commit with identical content, like a squash merge.
+  const tree = f.git('rev-parse', 'HEAD^{tree}');
+  const squashed = f.git('commit-tree', tree, '-m', 'squashed source');
+  f.git('reset', '--hard', squashed);
+  f.manifest.source.commit = squashed;
+  fs.writeFileSync(f.file, JSON.stringify(f.manifest));
+  await f.run();
+  await f.run(true);
+
+  f.write(f.root, 'packages/sdk/conformance/vectors.json', '{"changed":true}');
+  f.git('add', '.');
+  f.git('commit', '-qm', 'changed unpublished artifact');
+  f.manifest.source.commit = f.git('rev-parse', 'HEAD');
   fs.writeFileSync(f.file, JSON.stringify(f.manifest));
   await assert.rejects(f.run(), /Partial-release provenance differs/);
 });

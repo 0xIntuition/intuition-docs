@@ -91,7 +91,10 @@ function packageFile(directory, relative) {
 
 function loadPackageEntry(root, manifest, suffix) {
   const { directory, metadata } = installedPackage(root, manifest, suffix);
-  return require(packageFile(directory, metadata.exports?.['.']?.import));
+  const entry = metadata.exports?.['.']?.import;
+  // Published dual-format packages nest the runtime target beside its types.
+  // Keep reading ESM so catalogs do not depend on a second module instance.
+  return require(packageFile(directory, object(entry) ? entry.default : entry));
 }
 
 // Markdown character references decode to the original visible characters.

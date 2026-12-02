@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/base.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -20,7 +20,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 
 Encode approval and Base-to-Intuition TRUST bridge steps using supplied allowance and fee context, without RPC or signing.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/base.ts#L80)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts#L80)
 
 ```ts
 function baseTrustBridgeToIntuitionEnvelope(
@@ -32,7 +32,7 @@ function baseTrustBridgeToIntuitionEnvelope(
 
 Encode Intuition-to-Base TRUST bridge steps using supplied fee context, without RPC or signing.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/base.ts#L162)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts#L162)
 
 ```ts
 function intuitionTrustBridgeToBaseEnvelope(
@@ -44,7 +44,7 @@ function intuitionTrustBridgeToBaseEnvelope(
 
 Encode ERC-20 approval and bridge steps from Base using supplied allowance and fee context.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/base.ts#L220)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts#L220)
 
 ```ts
 function baseERC20BridgeToIntuitionEnvelope(
@@ -56,7 +56,7 @@ function baseERC20BridgeToIntuitionEnvelope(
 
 Encode ERC-20 approval and bridge steps from Intuition using supplied allowance and fee context.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/base.ts#L316)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts#L316)
 
 ```ts
 function intuitionERC20BridgeToBaseEnvelope(
@@ -70,7 +70,7 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module | Public import                                                   | Definition                                                                                                                                                      |
 | ------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MetaBridgeAsset`   | `import type { MetaBridgeAsset } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/periphery-deployments.ts#L6) |
+| `MetaBridgeAsset`   | `import type { MetaBridgeAsset } from '@0xintuition/periphery'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/periphery-deployments.ts#L6) |
 | `Address`           | `import type { Address } from 'viem'`                           | Owned by the external package.                                                                                                                                  |
 
 ## Input and result types

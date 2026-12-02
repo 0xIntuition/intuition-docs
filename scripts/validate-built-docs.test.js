@@ -54,8 +54,10 @@ test('built package metadata is exact and directly follows the native header', (
     id: 'reference/packages/iid',
     frontMatter: { packages: ['@0xintuition/iid'] },
   };
-  const strip =
-    '<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/iid</code> 0.1.0</p>';
+  const version = manifest.packages.find(
+    (pkg) => pkg.name === '@0xintuition/iid',
+  ).version;
+  const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/iid</code> ${version}</p>`;
   const html = htmlV2.replace('</header>', `</header>${strip}`);
   const options = { version: versions.current, doc: page, manifest };
   assert.deepEqual(assertDocHtml(html, options), []);
@@ -66,7 +68,7 @@ test('built package metadata is exact and directly follows the native header', (
     /first body element/,
   );
   assert.match(
-    assertDocHtml(html.replace('0.1.0', '0.0.1'), options).join('\n'),
+    assertDocHtml(html.replace(version, '0.0.1'), options).join('\n'),
     /differ from the manifest/,
   );
   assert.match(
@@ -77,10 +79,13 @@ test('built package metadata is exact and directly follows the native header', (
     /release status/,
   );
   assert.deepEqual(
-    assertDocHtml(html.replace('0.1.0</p>', '0.1.0 · pre-release</p>'), {
-      ...options,
-      manifest: { ...manifest, status: 'published-alpha' },
-    }),
+    assertDocHtml(
+      html.replace(`${version}</p>`, `${version} · pre-release</p>`),
+      {
+        ...options,
+        manifest: { ...manifest, status: 'published-alpha' },
+      },
+    ),
     [],
   );
   assert.match(
@@ -91,8 +96,10 @@ test('built package metadata is exact and directly follows the native header', (
 
 test('built SDK API warning follows metadata before all generated declarations', () => {
   const manifest = require('../static/intuition-release.json');
-  const strip =
-    '<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> 4.0.0</p>';
+  const version = manifest.packages.find(
+    (pkg) => pkg.name === '@0xintuition/sdk',
+  ).version;
+  const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> ${version}</p>`;
   const warning =
     '<p>This client calls the hosted V1 GraphQL API and is not a V2 read path; see <a href="/docs/build/read-with-sdk">The SDK read client</a>.</p>';
   const html = htmlV2.replace('</header>', `</header>${strip}${warning}`);
@@ -123,8 +130,10 @@ test('built SDK API warning follows metadata before all generated declarations',
 
 test('built SDK landing scans visible client text while allowing its API navigation href', () => {
   const manifest = require('../static/intuition-release.json');
-  const strip =
-    '<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> 4.0.0</p>';
+  const version = manifest.packages.find(
+    (pkg) => pkg.name === '@0xintuition/sdk',
+  ).version;
+  const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> ${version}</p>`;
   const link = '<a href="/docs/reference/sdk/api">API client</a>';
   const html = htmlV2
     .replace('</header>', `</header>${strip}`)

@@ -20,10 +20,10 @@ Use a direct type import when the type is known, or root lookup helpers for dyna
 ## Install
 
 ```sh
-npm install @0xintuition/schema-org@0.1.0
+npm install @0xintuition/schema-org@0.1.1
 ```
 
-Use ESM imports. See [installation and peer setup](/docs/build/install).
+Use ESM `import` or CommonJS `require()` on Node 20+. Public subpaths work in both formats. See [installation and peer setup](/docs/build/install) and the [runtime compatibility limits](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -67,6 +67,6 @@ See also [Build creation forms](/docs/build/creation-profiles).
 
 ## Source
 
-[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org/README.md).
+[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/README.md).
 
-[Generated Book record](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org/src/generated/types/Book.ts) · [Lookup implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org/src/schema-org.ts).
+[Generated Book record](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/src/generated/types/Book.ts) · [Lookup implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/src/schema-org.ts).

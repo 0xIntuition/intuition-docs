@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -29,7 +29,7 @@ Both approvals are signed by `receiver`. Creates need the caller to have approve
 CREATION. Approval steps preserve every bit already granted and merge requirements on the same
 pair into one `approve`, because `approve` overwrites the bitmask.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts#L275)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts#L275)
 
 ```ts
 function feeProxyGetReadiness(
@@ -56,7 +56,7 @@ leg quotes `depositVia`; several (or `batch: true`) quote `depositBatchVia`, whi
 fixed fee for the whole batch. First reads FeeProxy's `multiVault()` and throws unless it is
 `configs.multiVault`.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts#L477)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts#L477)
 
 ```ts
 function feeProxyQuoteDepositVia(
@@ -81,7 +81,7 @@ MultiVault approvals first, then `depositVia` / `depositBatchVia` carrying the q
 `configs.multiVault`, or when the route has a blocker no approval can fix (paused proxy, inactive
 affiliate, fees over the caps). Send with `feeProxyExecutePlan` or any signer, step by step.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts#L611)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts#L611)
 
 ```ts
 function feeProxyBuildDepositViaPlan(
@@ -120,7 +120,7 @@ total is checked against on-chain `previewCreationFee`; any disagreement throws 
 sending a mispriced call. Atoms and triples are separate calls, each paying its own fixed fee.
 First reads FeeProxy's `multiVault()` and throws unless it is `configs.multiVault`.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts#L738)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts#L738)
 
 ```ts
 function feeProxyBuildCreateViaPlan(
@@ -150,7 +150,7 @@ next (an approval must be mined before the routed call that needs it). Refuses u
 sending anything, when a step must be signed by a different account — for example a receiver's
 approval in a delegated deposit; send those steps from the receiver's wallet first.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/fee-proxy-builders.ts#L979)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts#L979)
 
 ```ts
 function feeProxyExecutePlan(
@@ -174,29 +174,29 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module             | Public import                                                           | Definition                                                                                                                                                                     |
 | ------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `FeeGuard`                      | `import type { FeeGuard } from '@0xintuition/periphery'`                | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L2)                        |
-| `FeeProxyGrossUp`               | `import type { FeeProxyGrossUp } from '@0xintuition/periphery'`         | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/fee-math.ts#L17)                    |
-| `feeProxyAffiliateConfig`       | `import { feeProxyAffiliateConfig } from '@0xintuition/periphery'`      | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/affiliate-config.ts#L13)            |
-| `feeProxyMaxFeeBps`             | `import { feeProxyMaxFeeBps } from '@0xintuition/periphery'`            | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/max-fee-bps.ts#L11)                 |
-| `feeProxyMaxFixedFee`           | `import { feeProxyMaxFixedFee } from '@0xintuition/periphery'`          | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/max-fixed-fee.ts#L10)               |
-| `feeProxyMultiVault`            | `import { feeProxyMultiVault } from '@0xintuition/periphery'`           | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/multi-vault.ts#L10)                 |
-| `feeProxyPaused`                | `import { feeProxyPaused } from '@0xintuition/periphery'`               | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/paused.ts#L10)                      |
-| `feeProxyPendingRefund`         | `import { feeProxyPendingRefund } from '@0xintuition/periphery'`        | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/pending-refund.ts#L12)              |
-| `feeProxyPreviewCreationFee`    | `import { feeProxyPreviewCreationFee } from '@0xintuition/periphery'`   | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/preview-creation-fee.ts#L12)        |
-| `feeProxyPreviewDepositFee`     | `import { feeProxyPreviewDepositFee } from '@0xintuition/periphery'`    | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/preview-deposit-fee.ts#L14)         |
-| `multiVaultCalculateAtomId`     | `import { multiVaultCalculateAtomId } from '@0xintuition/protocol'`     | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/calculate-atom-id.ts#L12)      |
-| `multiVaultCalculateTripleId`   | `import { multiVaultCalculateTripleId } from '@0xintuition/protocol'`   | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/calculate-triple-id.ts#L12)    |
-| `multiVaultGetAtomCost`         | `import { multiVaultGetAtomCost } from '@0xintuition/protocol'`         | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/get-atom-cost.ts#L10)          |
-| `multiVaultGetAtomUriConfig`    | `import { multiVaultGetAtomUriConfig } from '@0xintuition/protocol'`    | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/get-atom-uri-config.ts#L12)    |
-| `multiVaultGetGeneralConfig`    | `import { multiVaultGetGeneralConfig } from '@0xintuition/protocol'`    | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/get-general-config.ts#L10)     |
-| `multiVaultGetTripleCost`       | `import { multiVaultGetTripleCost } from '@0xintuition/protocol'`       | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/get-triple-cost.ts#L10)        |
-| `multiVaultIsApprovedToCreate`  | `import { multiVaultIsApprovedToCreate } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/is-approved-to-create.ts#L14)  |
-| `multiVaultIsApprovedToDeposit` | `import { multiVaultIsApprovedToDeposit } from '@0xintuition/protocol'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/is-approved-to-deposit.ts#L13) |
-| `multiVaultIsApprovedToRedeem`  | `import { multiVaultIsApprovedToRedeem } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/is-approved-to-redeem.ts#L13)  |
-| `multiVaultPreviewAtomCreate`   | `import { multiVaultPreviewAtomCreate } from '@0xintuition/protocol'`   | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/preview-atom-create.ts#L26)    |
-| `multiVaultPreviewDeposit`      | `import { multiVaultPreviewDeposit } from '@0xintuition/protocol'`      | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/preview-deposit.ts#L26)        |
-| `multiVaultPreviewTripleCreate` | `import { multiVaultPreviewTripleCreate } from '@0xintuition/protocol'` | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/preview-triple-create.ts#L19)  |
-| `ReadConfig`                    | `import type { ReadConfig } from '@0xintuition/protocol'`               | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/types.ts#L3)                                   |
+| `FeeGuard`                      | `import type { FeeGuard } from '@0xintuition/periphery'`                | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L2)                        |
+| `FeeProxyGrossUp`               | `import type { FeeProxyGrossUp } from '@0xintuition/periphery'`         | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/fee-math.ts#L17)                    |
+| `feeProxyAffiliateConfig`       | `import { feeProxyAffiliateConfig } from '@0xintuition/periphery'`      | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/affiliate-config.ts#L13)            |
+| `feeProxyMaxFeeBps`             | `import { feeProxyMaxFeeBps } from '@0xintuition/periphery'`            | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/max-fee-bps.ts#L11)                 |
+| `feeProxyMaxFixedFee`           | `import { feeProxyMaxFixedFee } from '@0xintuition/periphery'`          | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/max-fixed-fee.ts#L10)               |
+| `feeProxyMultiVault`            | `import { feeProxyMultiVault } from '@0xintuition/periphery'`           | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/multi-vault.ts#L10)                 |
+| `feeProxyPaused`                | `import { feeProxyPaused } from '@0xintuition/periphery'`               | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/paused.ts#L10)                      |
+| `feeProxyPendingRefund`         | `import { feeProxyPendingRefund } from '@0xintuition/periphery'`        | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/pending-refund.ts#L12)              |
+| `feeProxyPreviewCreationFee`    | `import { feeProxyPreviewCreationFee } from '@0xintuition/periphery'`   | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/preview-creation-fee.ts#L12)        |
+| `feeProxyPreviewDepositFee`     | `import { feeProxyPreviewDepositFee } from '@0xintuition/periphery'`    | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/preview-deposit-fee.ts#L14)         |
+| `multiVaultCalculateAtomId`     | `import { multiVaultCalculateAtomId } from '@0xintuition/protocol'`     | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/calculate-atom-id.ts#L12)      |
+| `multiVaultCalculateTripleId`   | `import { multiVaultCalculateTripleId } from '@0xintuition/protocol'`   | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/calculate-triple-id.ts#L12)    |
+| `multiVaultGetAtomCost`         | `import { multiVaultGetAtomCost } from '@0xintuition/protocol'`         | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/get-atom-cost.ts#L10)          |
+| `multiVaultGetAtomUriConfig`    | `import { multiVaultGetAtomUriConfig } from '@0xintuition/protocol'`    | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/get-atom-uri-config.ts#L12)    |
+| `multiVaultGetGeneralConfig`    | `import { multiVaultGetGeneralConfig } from '@0xintuition/protocol'`    | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/get-general-config.ts#L10)     |
+| `multiVaultGetTripleCost`       | `import { multiVaultGetTripleCost } from '@0xintuition/protocol'`       | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/get-triple-cost.ts#L10)        |
+| `multiVaultIsApprovedToCreate`  | `import { multiVaultIsApprovedToCreate } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/is-approved-to-create.ts#L14)  |
+| `multiVaultIsApprovedToDeposit` | `import { multiVaultIsApprovedToDeposit } from '@0xintuition/protocol'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/is-approved-to-deposit.ts#L13) |
+| `multiVaultIsApprovedToRedeem`  | `import { multiVaultIsApprovedToRedeem } from '@0xintuition/protocol'`  | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/is-approved-to-redeem.ts#L13)  |
+| `multiVaultPreviewAtomCreate`   | `import { multiVaultPreviewAtomCreate } from '@0xintuition/protocol'`   | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/preview-atom-create.ts#L26)    |
+| `multiVaultPreviewDeposit`      | `import { multiVaultPreviewDeposit } from '@0xintuition/protocol'`      | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/preview-deposit.ts#L26)        |
+| `multiVaultPreviewTripleCreate` | `import { multiVaultPreviewTripleCreate } from '@0xintuition/protocol'` | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/preview-triple-create.ts#L19)  |
+| `ReadConfig`                    | `import type { ReadConfig } from '@0xintuition/protocol'`               | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/types.ts#L3)                                   |
 | `Address`                       | `import type { Address } from 'viem'`                                   | Owned by the external package.                                                                                                                                                 |
 | `Hex`                           | `import type { Hex } from 'viem'`                                       | Owned by the external package.                                                                                                                                                 |
 | `PublicClient`                  | `import type { PublicClient } from 'viem'`                              | Owned by the external package.                                                                                                                                                 |
@@ -209,7 +209,7 @@ These declarations retain their owning source links. Internal supporting types d
 
 ### FeeGuard
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/types.ts#L2)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/types.ts#L2)
 
 ```ts
 export type FeeGuard = {
@@ -220,7 +220,7 @@ export type FeeGuard = {
 
 ### FeeProxyGrossUp
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/fee-math.ts#L17)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/fee-math.ts#L17)
 
 ```ts
 export type FeeProxyGrossUp = FeeProxyRoutingSplit & {
@@ -233,7 +233,7 @@ export type FeeProxyGrossUp = FeeProxyRoutingSplit & {
 
 ### FeeProxyRoutingSplit
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/fee-math.ts#L8)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/fee-math.ts#L8)
 
 ```ts
 export type FeeProxyRoutingSplit = {

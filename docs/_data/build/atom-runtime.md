@@ -87,7 +87,7 @@ export async function classifyBatch(labels: string[]) {
 
 Within this batch, repeated classification engine lookups return the same engine. Enrichment engine lookups are shared for the same preset and identity configuration object. Place disposal in `finally` so the runtime releases those engine references on success and on error. Further engine lookups on a disposed runtime throw.
 
-For a server application that needs external metadata, select a preset and supply its provider configuration explicitly. For example, the music preset wires Spotify and MusicBrainz options. Spotify uses a client ID and secret for its API. External providers require network access, may have different credential requirements, and can return no match. Keep credentials in server configuration. [Preset factories](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/src/presets.ts).
+For a server application that needs external metadata, select a preset and supply its provider configuration explicitly. For example, the music preset wires Spotify and MusicBrainz options. Spotify uses a client ID and secret for its API. External providers require network access, may have different credential requirements, and can return no match. Keep credentials in server configuration. [Preset factories](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/presets.ts).
 
 ## Check the result
 
@@ -99,4 +99,4 @@ The example prints `cache: 'memory'`, `sameEngine: true`, and `plugins: 0` for t
 
 ## Related
 
-[Classify and enrich](/docs/build/classify-enrich), [runtime configuration](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/src/config.ts), [engine and cache lifetimes](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/src/runtime.ts), and [bounded concurrency](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/pipeline-runtime/src/concurrency.ts).
+[Classify and enrich](/docs/build/classify-enrich), [runtime configuration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/config.ts), [engine and cache lifetimes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [bounded concurrency](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).

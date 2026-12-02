@@ -20,10 +20,10 @@ Use it to turn an input into typed identity data before enrichment or a creation
 ## Install
 
 ```sh
-npm install @0xintuition/atom-classification@0.1.0
+npm install @0xintuition/atom-classification@0.1.1
 ```
 
-Use ESM on Node 20+ or Bun for server execution. A client engine needs client-compatible plugins; provider requests require a suitable transport.
+The package ships ESM and CommonJS builds for Node 20+ and also supports Bun for server execution. A client engine needs client-compatible plugins; provider requests require a suitable transport. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -145,4 +145,4 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/README.md), [canonical output contract](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/docs/canonical-output-contract.md), [plugin authoring](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/docs/plugin-authoring.md), and [engine implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/src/engine.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/README.md), [canonical output contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [plugin authoring](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/plugin-authoring.md), and [engine implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/src/engine.ts).

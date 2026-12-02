@@ -40,6 +40,8 @@ Install exact versions for the packages you import directly and commit your lock
 
 ### 2. Update imports
 
+The current V2 pins support both ESM `import` and CommonJS `require()`. You can keep an existing CommonJS application in that format while moving to the V2 package boundaries below. This packaging compatibility preserves the previous stable V2 APIs; it does not restore removed V1 exports. Check [runtime and TypeScript requirements](/docs/reference/compatibility) before upgrading.
+
 A V1 import can combine broad helpers at the SDK root:
 
 <!-- docs-typecheck: v1 -->
@@ -228,7 +230,7 @@ Companion `contextUris` are distinct from JSON-LD `@context` inside atom data. M
 
 Client-free, JSON-serializable envelope builders now live in `@0xintuition/sdk/actions`. For example, the deprecated CLI library name `buildMultiVaultDepositPlan` maps to `multiVaultDepositEnvelope`; `buildFeeProxyCreateAtomsWithUrisPlan` maps to `feeProxyCreateAtomsWithUrisEnvelope`.
 
-The `intuition` executable exposes encoder commands, not a plan command. Envelope builders consume caller-supplied read context; quote and preparation helpers may perform RPC reads, while execution helpers can submit. See [action plans](/docs/build/action-plans) for the reviewed-plan workflow and the [source alias table](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/docs/action-plans.md) for all mappings.
+The `intuition` executable exposes encoder commands, not a plan command. Envelope builders consume caller-supplied read context; quote and preparation helpers may perform RPC reads, while execution helpers can submit. See [action plans](/docs/build/action-plans) for the reviewed-plan workflow and the [source alias table](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md) for all mappings.
 
 Require human review of signer, chain, destination, receiver, value, and limits before signing or submission. Keep already mined steps recorded if a multi-step execution later fails.
 
@@ -292,4 +294,4 @@ The following mapping comes from the version switcher's equivalence data. Other 
 
 {/* generated:end */}
 
-Sources: [SDK migration](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/docs/migration.md), [protocol API](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/README.md).
+Sources: [SDK migration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/migration.md), [protocol API](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md).

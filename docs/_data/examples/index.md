@@ -33,4 +33,4 @@ When adapting the music catalog, decide which entity each record identifies, whi
 
 For a smaller starting point, run the [offline quickstart](/docs/get-started/quickstart). For operational boundaries, read [How the pieces fit](/docs/get-started/how-it-fits).
 
-Source: [What you can build with the packages](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/README.md#what-you-can-build).
+Source: [What you can build with the packages](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#what-you-can-build).

@@ -12,7 +12,7 @@ generated_by: scripts/generate-package-reference.js
 
 This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](/docs/build/read-with-sdk).
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/api/index.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts).
 
 Import from `@0xintuition/sdk/api`.
 
@@ -22,7 +22,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 
 Select the built-in local, testnet, or mainnet hosted GraphQL endpoint. This is a pure URL lookup, not a Core REST connection.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/api/index.ts#L82)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts#L82)
 
 ```ts
 function getIntuitionApiUrl(network: IntuitionApiNetwork): string;
@@ -32,7 +32,7 @@ function getIntuitionApiUrl(network: IntuitionApiNetwork): string;
 
 Construct a read client for the hosted GraphQL schema. Its four methods return normalized atom/triple models or null for absent rows, and throw for transport or GraphQL failures.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/api/index.ts#L246)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts#L246)
 
 ```ts
 function createIntuitionApiClient(

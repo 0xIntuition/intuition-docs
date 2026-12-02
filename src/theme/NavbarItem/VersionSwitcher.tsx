@@ -51,11 +51,17 @@ export default function VersionSwitcher({
   useEffect(() => setOpen(false), [pathname, search, hash]);
   useEffect(() => {
     if (mobile || !open) return;
-    const closeOutside = (event: PointerEvent) => {
+    const closeOutside = (event: PointerEvent | FocusEvent) => {
       if (!container.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
+    // A blur can have no related target when clicking a link (notably in
+    // Safari). Wait for focus outside instead of hiding the link before click.
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
   }, [mobile, open]);
 
   if (!displayed) return null;
@@ -106,10 +112,6 @@ export default function VersionSwitcher({
         'dropdown--show': open,
       })}
       data-docs-version-switcher="desktop"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-          setOpen(false);
-      }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
           event.preventDefault();
@@ -122,7 +124,7 @@ export default function VersionSwitcher({
       <button
         ref={toggle}
         type="button"
-        className={clsx('navbar__link', styles.toggle)}
+        className={styles.toggle}
         aria-label={`Select docs version (current: ${displayed.label})`}
         aria-expanded={open}
         aria-controls={listId}

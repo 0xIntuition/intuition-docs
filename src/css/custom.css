@@ -2372,30 +2372,6 @@ table td, table th {
   
 }
 
-@media (min-width: 768px) {
-  article thead, 
-  article tbody {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-  }
-
-  article thead tr,
-  article tbody tr {
-    width: 100% !important;
-    display: flex !important;
-    flex-direction: row !important;
-  }
-
-  article thead tr th,
-  article tbody tr td {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    width: auto !important;
-    overflow-wrap: anywhere;
-  }
-}
-
 /* The worked examples landing uses the shared Card with six fixed destinations. */
 .examples-grid {
   display: grid;

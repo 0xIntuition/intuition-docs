@@ -45,7 +45,7 @@ The catalog represents its relationship as recording → **by artist** → artis
 | Application integration | `sdk`, `cli` | Prepare actions, serializable envelopes, and calldata |
 | Protocol plumbing | `protocol`, `deployments`, `periphery`, `curves`, `react` | Contract calls, deployment metadata, curve math, and hooks |
 
-For a recording, the identity layer can plan a provider lookup from an IID. The atom processing layer executes selected adapters, checks their artifacts, and extracts supported fields. The app decides what evidence to display. See the package relationships in the [runtime dependency graph](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/architecture/dependency-graph.md).
+For a recording, the identity layer can plan a provider lookup from an IID. The atom processing layer executes selected adapters, checks their artifacts, and extracts supported fields. The app decides what evidence to display. See the package relationships in the [runtime dependency graph](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/dependency-graph.md).
 
 ### Add persistence and transactions deliberately
 
@@ -63,4 +63,4 @@ Keep provider secrets on your server. Your application owns access control, evid
 - [Protocol writes](/docs/concepts/protocol-writes) separates planning, signing, and observation.
 - [Compatibility](/docs/reference/compatibility) covers peers, contract artifacts, and the pinned Core source.
 
-Source: [Package layers](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/README.md#package-layers).
+Source: [Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#package-layers).

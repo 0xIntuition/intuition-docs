@@ -43,7 +43,7 @@ test('AppliesTo reads document package metadata and exact stable manifest versio
   const tree = parseHtml(html);
   assert.equal(
     visibleText(tree),
-    'Applies to V2 · @0xintuition/iid 0.1.0 · @0xintuition/sdk 4.0.0',
+    `Applies to V2${packages.map((name) => ` · ${name} ${manifest.packages.find((pkg) => pkg.name === name).version}`).join('')}`,
   );
   assert.equal(
     nodes(tree, (node) => node.attrs?.['data-applies-to'] === 'V2').length,

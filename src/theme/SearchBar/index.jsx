@@ -96,6 +96,13 @@ function DocSearch({ contextualSearch, externalUrlRegex, ...props }) {
     setIsOpen(false);
     searchContainer.current?.remove();
   }, [setIsOpen]);
+  useEffect(() => {
+    const openFromSidebar = () => {
+      if (!isOpen) onOpen();
+    };
+    document.addEventListener('intuition:open-search', openFromSidebar);
+    return () => document.removeEventListener('intuition:open-search', openFromSidebar);
+  }, [isOpen, onOpen]);
   const onInput = useCallback(
     (event) => {
       importDocSearchModalIfNeeded().then(() => {

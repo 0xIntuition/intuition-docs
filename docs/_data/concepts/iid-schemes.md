@@ -32,7 +32,7 @@ Apply the scheme’s canonicalization rules. For text in a `gen1` recipe, `NORM-
 
 :::info Canonical specification and packaged copy
 
-The package accepts typed `wd` values and adds the `apple-podcasts`, `letterboxd` and `podcast-index` schemes. Both sources define weak `acct` handles. Because handles can change owners, the package requires at least P1 for them. This changes P0 eligibility while preserving the canonical identifier bytes. The packaged copy also omits §7.8 and differs in chapters 00, 01, 04, 05 and 09. [Canonical account scheme](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/acct.md) · [Packaged amendments](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-spec/spec/09-registry-governance.md#97-pre-publication-amendments)
+The package accepts typed `wd` values and adds the `apple-podcasts`, `letterboxd` and `podcast-index` schemes. Both sources define weak `acct` handles. Because handles can change owners, the package requires at least P1 for them. This changes P0 eligibility while preserving the canonical identifier bytes. The packaged copy also omits §7.8 and differs in chapters 00, 01, 04, 05 and 09. [Canonical account scheme](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/acct.md) · [Packaged amendments](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec/spec/09-registry-governance.md#97-pre-publication-amendments)
 
 :::
 

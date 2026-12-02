@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/portfolio.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/portfolio.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -20,7 +20,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 
 Read balances and vault state for the explicitly supplied account and term/curve positions. This does not discover every position held by an account.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/portfolio.ts#L79)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/portfolio.ts#L79)
 
 ```ts
 function portfolioGetIntuitionPositionsSnapshot(
@@ -44,7 +44,7 @@ Defaults: `deps = defaultPortfolioDeps`. Dependency arguments are optional test/
 
 Combine position snapshots with TrustBonding claim state so an application can decide which actions to offer.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/portfolio.ts#L128)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/portfolio.ts#L128)
 
 ```ts
 function portfolioGetActionableState(
@@ -72,18 +72,18 @@ Public import locations and the definitions used by these signatures and helper 
 
 | Name in this module                 | Public import                                                                    | Definition                                                                                                                                                           |
 | ----------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ReadConfig`                        | `import type { ReadConfig } from '@0xintuition/protocol'`                        | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/types.ts#L3)                         |
-| `wrappedTrustAllowance`             | `import { wrappedTrustAllowance } from '@0xintuition/protocol'`                  | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/wrapped-trust/allowance.ts#L12) |
+| `ReadConfig`                        | `import type { ReadConfig } from '@0xintuition/protocol'`                        | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/types.ts#L3)                         |
+| `wrappedTrustAllowance`             | `import { wrappedTrustAllowance } from '@0xintuition/protocol'`                  | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/wrapped-trust/allowance.ts#L12) |
 | `Address`                           | `import type { Address } from 'viem'`                                            | Owned by the external package.                                                                                                                                       |
 | `Hex`                               | `import type { Hex } from 'viem'`                                                | Owned by the external package.                                                                                                                                       |
 | `MultiVaultUserPositionSnapshot`    | `import type { MultiVaultUserPositionSnapshot } from '@0xintuition/sdk/actions'` | [MultiVaultUserPositionSnapshot](/docs/reference/sdk/multivault#multivaultuserpositionsnapshot)                                                                      |
-| `multivaultGetUserPositionSnapshot` | `import { multivaultGetUserPositionSnapshot } from '@0xintuition/sdk/actions'`   | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/multivault.ts#L788)               |
+| `multivaultGetUserPositionSnapshot` | `import { multivaultGetUserPositionSnapshot } from '@0xintuition/sdk/actions'`   | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts#L788)               |
 | `TrustBondingClaimActionState`      | `import type { TrustBondingClaimActionState } from '@0xintuition/sdk/actions'`   | [TrustBondingClaimActionState](/docs/reference/sdk/trust-bonding#trustbondingclaimactionstate)                                                                       |
 | `TrustBondingLockStateSummary`      | `import type { TrustBondingLockStateSummary } from '@0xintuition/sdk/actions'`   | [TrustBondingLockStateSummary](/docs/reference/sdk/trust-bonding#trustbondinglockstatesummary)                                                                       |
 | `TrustBondingRewardsDashboard`      | `import type { TrustBondingRewardsDashboard } from '@0xintuition/sdk/actions'`   | [TrustBondingRewardsDashboard](/docs/reference/sdk/trust-bonding#trustbondingrewardsdashboard)                                                                       |
-| `trustBondingGetClaimActionState`   | `import { trustBondingGetClaimActionState } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/trust-bonding.ts#L348)            |
-| `trustBondingGetLockStateSummary`   | `import { trustBondingGetLockStateSummary } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/trust-bonding.ts#L695)            |
-| `trustBondingGetRewardsDashboard`   | `import { trustBondingGetRewardsDashboard } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/trust-bonding.ts#L308)            |
+| `trustBondingGetClaimActionState`   | `import { trustBondingGetClaimActionState } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts#L348)            |
+| `trustBondingGetLockStateSummary`   | `import { trustBondingGetLockStateSummary } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts#L695)            |
+| `trustBondingGetRewardsDashboard`   | `import { trustBondingGetRewardsDashboard } from '@0xintuition/sdk/actions'`     | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts#L308)            |
 
 ## Input and result types
 

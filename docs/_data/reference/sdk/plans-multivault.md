@@ -10,7 +10,7 @@ generated_by: scripts/generate-package-reference.js
 
 <AppliesTo />
 
-API for `@0xintuition/sdk@4.0.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts).
+API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts).
 
 Import from `@0xintuition/sdk/actions`.
 
@@ -20,7 +20,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 
 Build a JSON-serializable deposit envelope using caller-supplied vault, fee, and preview context. Missing required context throws.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts#L200)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts#L200)
 
 ```ts
 function multiVaultDepositEnvelope(
@@ -32,7 +32,7 @@ function multiVaultDepositEnvelope(
 
 Build a JSON-serializable redemption envelope using caller-supplied balance, fee, and preview context.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts#L274)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts#L274)
 
 ```ts
 function multiVaultRedeemEnvelope(
@@ -44,7 +44,7 @@ function multiVaultRedeemEnvelope(
 
 Build ordered atom, triple, and seed-deposit steps from explicit creation costs and read context.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts#L345)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts#L345)
 
 ```ts
 function multiVaultCreateAndSeedEnvelope(
@@ -61,7 +61,7 @@ the creation steps have DIFFERENT required signers (`creator` vs `caller`), surf
 per-step via `metadata.context.signer` — routing each step to the right signer is the
 caller's responsibility.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts#L525)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts#L525)
 
 ```ts
 function multiVaultOnBehalfOfCreationEnvelope(
@@ -78,7 +78,7 @@ Builds a consolidated payable `multicall` batch: assembles the `bytes[]` sub-cal
 array against the aligned `uint256[]` per-sub-call value array, the fiddliest part of
 building this call by hand.
 
-[Source](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/multivault.ts#L597)
+[Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts#L597)
 
 ```ts
 function multiVaultMulticallEnvelope(
@@ -97,8 +97,8 @@ Public import locations and the definitions used by these signatures and helper 
 | --------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Address`                   | `import type { Address } from 'viem'`         | Owned by the external package.                                                                                                                            |
 | `Hex`                       | `import type { Hex } from 'viem'`             | Owned by the external package.                                                                                                                            |
-| `CurveRedeemFeeReadContext` | Internal supporting type; not a public import | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/helpers.ts#L144) |
-| `MultiVaultFeeReadContext`  | Internal supporting type; not a public import | [Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/helpers.ts#L78)  |
+| `CurveRedeemFeeReadContext` | Internal supporting type; not a public import | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/helpers.ts#L144) |
+| `MultiVaultFeeReadContext`  | Internal supporting type; not a public import | [Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/helpers.ts#L78)  |
 
 ## Supporting input and result structures
 
@@ -106,7 +106,7 @@ These declarations retain their owning source links. Internal supporting types d
 
 ### CurveRedeemFeeReadContext
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/helpers.ts#L144)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/helpers.ts#L144)
 
 ```ts
 export type CurveRedeemFeeReadContext = {
@@ -118,7 +118,7 @@ export type CurveRedeemFeeReadContext = {
 
 ### MultiVaultFeeReadContext
 
-[Source definition](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/actions/plans/helpers.ts#L78)
+[Source definition](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/helpers.ts#L78)
 
 ```ts
 export type MultiVaultFeeReadContext = {

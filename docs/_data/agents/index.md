@@ -67,4 +67,4 @@ Unverified behavior:
 Next action:
 ```
 
-Source: [SDK action envelopes](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/docs/action-plans.md).
+Source: [SDK action envelopes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md).

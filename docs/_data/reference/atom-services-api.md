@@ -38,7 +38,7 @@ Use this when you have raw input and want its classification. Send the string in
 {"input":"Archive catalogue"}
 ```
 
-HTTP 200 returns the classification result directly. It includes `ok: true`, a `classificationSessionId`, and a `status` of `placeholder`, `partial` or `complete`. Depending on the result, `classification`, `resolved` and `resolverErrors` can supply more detail. [Classification request and result schemas](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification/src/types.ts)
+HTTP 200 returns the classification result directly. It includes `ok: true`, a `classificationSessionId`, and a `status` of `placeholder`, `partial` or `complete`. Depending on the result, `classification`, `resolved` and `resolverErrors` can supply more detail. [Classification request and result schemas](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/src/types.ts)
 
 ### `POST /v1/enrich`
 
@@ -54,7 +54,7 @@ Use this when classification has already identified the atom. Supply `input.atom
 }
 ```
 
-An optional `enrichment` object selects a `preset`, `plugins` or `artifactClasses` and can set `concurrency`, `timeoutMs` or `traceId`. HTTP 200 returns an enrichment result with `status` (`success`, `partial` or `failed`), `artifacts`, `errors`, `skipped`, `timings` and an optional `traceId`. A skipped plugin has a `pluginId` and a `reason`. For a partial result, inspect both the artifacts produced and the plugin errors before deciding whether to retry. [Classified input and enrichment result schemas](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/types.ts)
+An optional `enrichment` object selects a `preset`, `plugins` or `artifactClasses` and can set `concurrency`, `timeoutMs` or `traceId`. HTTP 200 returns an enrichment result with `status` (`success`, `partial` or `failed`), `artifacts`, `errors`, `skipped`, `timings` and an optional `traceId`. A skipped plugin has a `pluginId` and a `reason`. For a partial result, inspect both the artifacts produced and the plugin errors before deciding whether to retry. [Classified input and enrichment result schemas](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/types.ts)
 
 ### `POST /v1/process`
 

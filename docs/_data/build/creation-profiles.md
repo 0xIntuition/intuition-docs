@@ -16,7 +16,7 @@ Use a Creation Profile to collect typed fields, validate values, and preview the
 Read [classifications and Creation Profiles](/docs/concepts/classifications) to see where the form fields come from. Follow [installation](/docs/build/install), then install the two direct dependencies and their peer:
 
 ```sh
-npm install --save-exact @0xintuition/classifications@0.1.0 @0xintuition/primitives@0.1.0 viem@2.31.4
+npm install --save-exact @0xintuition/classifications@0.1.1 @0xintuition/primitives@0.1.1 viem@2.31.4
 ```
 
 A field value describes an atom. A relationship connects a subject atom, a predicate atom, and an object atom. Collecting `byArtist: 'Daft Punk'` in form state does not create a `byArtist` triple.
@@ -90,4 +90,4 @@ Valid synthetic input returns `ok: true` with a preview; omitting required `name
 
 ## Related
 
-[Representation profiles](/docs/concepts/representation-profiles), [classifications](/docs/reference/packages/classifications), and [primitives](/docs/reference/packages/primitives). Source: [Creation Profile types](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/creation-profile.ts), [generated form model](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/examples/hackathon-quickstart/src/generated-ui-model.ts), and [validation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/atom-data.ts).
+[Representation profiles](/docs/concepts/representation-profiles), [classifications](/docs/reference/packages/classifications), and [primitives](/docs/reference/packages/primitives). Source: [Creation Profile types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts), [generated form model](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/hackathon-quickstart/src/generated-ui-model.ts), and [validation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/atom-data.ts).

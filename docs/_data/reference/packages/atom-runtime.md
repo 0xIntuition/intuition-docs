@@ -20,10 +20,10 @@ Use one runtime per intended configuration and application lifecycle to reuse en
 ## Install
 
 ```sh
-npm install @0xintuition/atom-runtime@0.1.0
+npm install @0xintuition/atom-runtime@0.1.1
 ```
 
-Use ESM and Promises on Node 20 or newer.
+Use ESM `import` or CommonJS `require()` and Promises on Node 20 or newer. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -92,4 +92,4 @@ See also [How the pieces fit](/docs/get-started/how-it-fits), [Classify and enri
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/README.md), [runtime implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/src/runtime.ts), and [public runtime tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/__tests__/public-runtime.test.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/README.md), [runtime implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [public runtime tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/__tests__/public-runtime.test.ts).

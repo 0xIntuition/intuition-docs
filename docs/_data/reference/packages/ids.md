@@ -20,10 +20,10 @@ Use it when bytes or component IDs are already known. Use [iid](/docs/reference/
 ## Install
 
 ```sh
-npm install @0xintuition/ids@0.1.0 viem@2.31.4
+npm install @0xintuition/ids@0.1.1 viem@2.31.4
 ```
 
-Use ESM imports. See [installation and peer setup](/docs/build/install).
+Use ESM `import` or CommonJS `require()` on Node 20+. Public subpaths work in both formats. See [installation and peer setup](/docs/build/install) and the [runtime compatibility limits](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -79,6 +79,6 @@ Triple hashing uses **subject, predicate, object** in that order. A reversed tri
 
 ## Source
 
-[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/README.md).
+[Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/README.md).
 
-[Atom hashing](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/atom-id.ts) · [Ordered triple and counter-triple hashing](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/triple-id.ts).
+[Atom hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts) · [Ordered triple and counter-triple hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).

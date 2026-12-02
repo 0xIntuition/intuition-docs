@@ -296,7 +296,9 @@ function catalogFixture(t) {
   for (const name of ['iid', 'iid-spec', 'predicates'])
     write(packages + name + '/package.json', {
       name: '@0xintuition/' + name,
-      version: '0.1.0',
+      version: manifest.packages.find(
+        (pkg) => pkg.name === '@0xintuition/' + name,
+      ).version,
       exports: { '.': { import: './entry.cjs' } },
     });
   const examples = {
@@ -353,6 +355,26 @@ function catalogFixture(t) {
   write(page('predicates'), marker('predicates'));
   return { root, read, write, sync, packages, conformance, page, marker };
 }
+
+test('catalogs load nested dual-format exports and still reject escaping targets', (t) => {
+  const { read, write, sync, packages, page } = catalogFixture(t);
+  for (const name of ['iid', 'predicates']) {
+    const file = packages + name + '/package.json';
+    const metadata = JSON.parse(read(file));
+    metadata.exports['.'] = {
+      'module-sync': { types: './entry.d.ts', default: './entry.cjs' },
+      import: { types: './entry.d.ts', default: './entry.cjs' },
+      require: { types: './entry.d.cts', default: './unused.cjs' },
+    };
+    write(file, metadata);
+  }
+  assert.deepEqual(sync(true), { blocks: 2, errors: [] });
+  const file = packages + 'iid/package.json';
+  const metadata = JSON.parse(read(file));
+  metadata.exports['.'].import.default = '../escape.cjs';
+  write(file, metadata);
+  assert.match(sync(false, page('iid-schemes')).errors[0], /package-local/);
+});
 
 test('canonical source snapshots keep their independently pinned bytes', () => {
   const hashes = catalogFiles.map((file) =>

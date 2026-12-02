@@ -3,10 +3,10 @@
   "generation": "V2",
   "status": "published",
   "registryPublicationVerified": true,
-  "registryVerifiedAt": "2026-11-17T15:10:00.710416+00:00",
+  "registryVerifiedAt": "2026-12-02T21:35:32.193Z",
   "source": {
     "repository": "https://github.com/0xIntuition/packages",
-    "commit": "4e9af1373b81a453d16bc650983138e35afb97d1"
+    "commit": "ccae0f0d0277cddd8490b72c49d3771866e7ffea"
   },
   "core": {
     "repository": "https://github.com/0xIntuition/intuition-core",
@@ -28,7 +28,7 @@
   "packages": [
     {
       "name": "@0xintuition/atom-classification",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./ai",
@@ -85,23 +85,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-classification",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fatom-classification/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/atom-classification/v/0.1.0",
-        "publishedAt": "2026-11-12T16:56:08.328Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fatom-classification/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/atom-classification/v/0.1.1",
+        "publishedAt": "2026-12-02T21:20:11.572Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.0"
+          "alpha": "0.1.0-alpha.0",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-7WCDQDkqF1slCeEczDXpbnf4xXFFjfjAvo2abPe9sro16ZVdQ0hCYWwu2qkOoIhvCPCeA9JE9JmI6kxqMhGkyg==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/atom-classification/-/atom-classification-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-jTrdFm6mKxscyUWvqu6H6B8Wom9HPjOhA6f5eEeE+YOtHQgRTf1hvqtZyDHJKNHAa0fmxvbTqlxEBs3sTn34Kg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/atom-classification/-/atom-classification-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/atom-enrichment",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./ssrf",
@@ -138,23 +138,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fatom-enrichment/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/atom-enrichment/v/0.1.0",
-        "publishedAt": "2026-11-12T16:56:02.864Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fatom-enrichment/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/atom-enrichment/v/0.1.1",
+        "publishedAt": "2026-12-02T21:23:06.543Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.0"
+          "alpha": "0.1.0-alpha.0",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-12KC4UKw9E2ScV74eyi5rNISFKweoZBFUWjWklkKf+HmmHoZqnt4S469vGvHVAX2Fb36s3NuML71eIi7tv4uMg==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/atom-enrichment/-/atom-enrichment-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-96qd3ina4b26EOA+sDpBO930hpB2qgIwKP0x1/Tx4i3uhgQZhME3ne1u0TDrczSS9Dkn54E3rVwv9XeJ0mZL4g==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/atom-enrichment/-/atom-enrichment-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/atom-parser",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./iid",
@@ -167,24 +167,26 @@
         "./package.json"
       ],
       "peers": {},
-      "engines": {},
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-parser",
+      "engines": {
+        "node": ">=20"
+      },
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fatom-parser/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/atom-parser/v/0.1.0",
-        "publishedAt": "2026-11-12T16:54:38.032Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fatom-parser/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/atom-parser/v/0.1.1",
+        "publishedAt": "2026-12-02T21:22:27.671Z",
         "distTags": {
           "alpha": "0.1.0-alpha.0",
-          "latest": "0.1.0"
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-1eyJFReKbhs9hT5tSZv+By/EBw7JwUeDmX5XB38GQUjd5UJy5MYDt9NLI9H1Up6JA97Y2PD3ZcSTMIVhy8dPnQ==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/atom-parser/-/atom-parser-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-EfyzA0ttRR6UAe87/nag6T4LkaCTwUTdqJl+VXsoEHp3s/HGu9DNDVxse9UokIsMVVo5vW7pYK3Oxro89kzl9w==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/atom-parser/-/atom-parser-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/atom-runtime",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./config",
@@ -198,23 +200,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fatom-runtime/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/atom-runtime/v/0.1.0",
-        "publishedAt": "2026-11-12T16:55:41.242Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fatom-runtime/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/atom-runtime/v/0.1.1",
+        "publishedAt": "2026-12-02T21:20:47.601Z",
         "distTags": {
           "alpha": "0.1.0-alpha.0",
-          "latest": "0.1.0"
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-WV7/hQ2sBLdVi/IKSRHRkj7dnvig+JJ6kPUO0uRY2eKgY7yMIjZoBlud01cpdkTZuz5+oMieu36s5g6PSLD74w==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/atom-runtime/-/atom-runtime-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-nqxuuhCc6wwI5Z62sW0NzgwSRJzdpKUWonMdU7wCBlOgZxz0/3DmUWBI6l19mmUcUP+qh0wzXOxjn/EmzVx8Jw==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/atom-runtime/-/atom-runtime-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/classifications",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./*",
@@ -228,23 +230,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fclassifications/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/classifications/v/0.1.0",
-        "publishedAt": "2026-11-12T16:54:49.065Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fclassifications/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/classifications/v/0.1.1",
+        "publishedAt": "2026-12-02T21:19:48.150Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-fMlDkJpcIikWSQJDnyKBqm2kEOaXIGPBJDbElQAtjdTa3UtoLCp9Vh/9/OndB3uu2c9OcFMPjrub6g5DrlNUqw==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/classifications/-/classifications-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-2EBERdYTIXcl//A19OSbj06WkQBWe+DD6n6JNAdMp48dKV5vRs/1BijBZmEon0SoZijeBLgDYw5IWoKvZeXifQ==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/classifications/-/classifications-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/cli",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -253,23 +255,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/cli",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fcli/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/cli/v/0.1.0",
-        "publishedAt": "2026-11-12T16:56:33.174Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fcli/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/cli/v/0.1.1",
+        "publishedAt": "2026-12-02T21:23:40.382Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.0"
+          "alpha": "0.1.0-alpha.0",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-q/YGC+BfINTDsi+IIaw3E0p6egV6mKW9w+S4UimIMnhFU6VYRn9xHQg/TEi21/UcKekwc6aSlM0QLBMOdYVMLw==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/cli/-/cli-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-BtRLJXWfMefAVL5ql4YTCtIBKqN1whIxcZpC0Pa57sndB5rNhswP6j3zd9HsfC6NZ+O3mKyBCoSfl+wAIowykw==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/cli/-/cli-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/curves",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -278,23 +280,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/curves",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fcurves/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/curves/v/0.1.0",
-        "publishedAt": "2026-11-12T16:54:31.497Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fcurves/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/curves/v/0.1.1",
+        "publishedAt": "2026-12-02T21:18:17.115Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-xfpPBtLgXs+iKkTUPQn6sG6xfqNGLiz5ljWAv6pBizQ+AtlDVF0VIPmzudPPgtKyjCnjrTDryEdX5CmxbXxA9g==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/curves/-/curves-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-JT/rnD2hjiugH34Ik8xnimP3S2hkEKrr3LuCUmjZSUitymsJ3788Kw9At/E0q0kTKiVskRPbTiuv+mV0+wkQxQ==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/curves/-/curves-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/deployments",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./bytecode",
@@ -306,23 +308,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fdeployments/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/deployments/v/0.1.0",
-        "publishedAt": "2026-11-12T16:56:00.532Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fdeployments/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/deployments/v/0.1.1",
+        "publishedAt": "2026-12-02T21:20:44.943Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-NC8Ch/JxmloqEQkFURo157/1+5w8q8IyWos7ckonUin3Hug48oqDKIFGiK75Mh4V5+O5oi6lD/F263Mpn/heKQ==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/deployments/-/deployments-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-07qz3lmBQdZAOM3sRe+tPWZLtYQukp0h/eKknWrZU4TiBRzp8Bw1q7emDjvkZkSh5CSJNV6QQhhs7zjP1GBxiw==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/deployments/-/deployments-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/ids",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -333,23 +335,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fids/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/ids/v/0.1.0",
-        "publishedAt": "2026-11-12T16:54:15.548Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fids/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/ids/v/0.1.1",
+        "publishedAt": "2026-12-02T21:18:02.253Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-e9cercwZcy5U+7g2/62NuEu6aowDjBVNrljvntDtNA0sygpcKwtvtFt6rhWGvIdJKxQLuKHCjCQmXAMOCAjo9g==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/ids/-/ids-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-b5gE58azPQbJzdrZKL69Z4axseoUamIBRGvC0AoTM3vtIhUprh4gXi4AXYSU3ItdD91ByhfcHar8ehtG8xa/yQ==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/ids/-/ids-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/iid",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -360,23 +362,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fiid/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/iid/v/0.1.0",
-        "publishedAt": "2026-11-12T16:58:56.632Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fiid/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/iid/v/0.1.1",
+        "publishedAt": "2026-12-02T21:17:46.224Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.0"
+          "alpha": "0.1.0-alpha.0",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-bQ+uiKtdXyTS8wzcYz9ltTiZG9FIHb3iHO26eXWekuzoKhMNNSp+LOVCABAebfFX0XsDdxOUCk15j4OtCdmkqQ==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/iid/-/iid-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-2ANpGBdEmSCsMJnXdc5jW31yHvGhiPhRs7pIyMPh4XBeYrBIBJzniQZKJHgfZtLURrEtVEmopLv6d/iJDTEcfg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/iid/-/iid-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/iid-ladder",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -385,23 +387,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-ladder",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fiid-ladder/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/iid-ladder/v/0.1.0",
-        "publishedAt": "2026-11-12T16:54:47.103Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fiid-ladder/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/iid-ladder/v/0.1.1",
+        "publishedAt": "2026-12-02T21:23:36.252Z",
         "distTags": {
           "alpha": "0.1.0-alpha.0",
-          "latest": "0.1.0"
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-mPyKLTaqP5Q94Gvkqh4NNticIV/oT1/wAiloGhKEjAxYMafyW0cRGmd7czHeaU6j/fLiz65fS/IFHAeazhiIYg==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/iid-ladder/-/iid-ladder-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-eNOGvbOdsU0LXSbaSjiCq7h1AlnD41CqneIGePQNQdKC96JAJgf3GJMI+J2NDNXEKP+P3OSCKC3ZAuQo9wlXjg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/iid-ladder/-/iid-ladder-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/iid-registry",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -412,18 +414,18 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-registry",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fiid-registry/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/iid-registry/v/0.1.0",
-        "publishedAt": "2026-11-12T16:55:34.607Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fiid-registry/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/iid-registry/v/0.1.1",
+        "publishedAt": "2026-12-02T21:21:31.222Z",
         "distTags": {
           "alpha": "0.1.0-alpha.0",
-          "latest": "0.1.0"
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-1P+m12pm304UssXYJWW+pb68EbkgcB8hmInFTRVp7KO7ArW2bS4hG7itPMUYU6MdKi1dbqpwhSwsrrajQHhtng==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/iid-registry/-/iid-registry-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-IH6t3MRSAE/4etibtITRPWc/1xL5kMCUP9jwGAOZ9mSTuJ0wTjjTlqBiPTNoNMkD++x3c5KrZr2/ONxe28vydg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/iid-registry/-/iid-registry-0.1.1.tgz"
       }
     },
     {
@@ -437,7 +439,7 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-spec",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec",
       "registry": {
         "url": "https://registry.npmjs.org/@0xintuition%2fiid-spec/0.1.0",
         "npm": "https://www.npmjs.com/package/@0xintuition/iid-spec/v/0.1.0",
@@ -453,7 +455,7 @@
     },
     {
       "name": "@0xintuition/periphery",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -464,23 +466,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fperiphery/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/periphery/v/0.1.0",
-        "publishedAt": "2026-11-12T16:59:20.637Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fperiphery/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/periphery/v/0.1.1",
+        "publishedAt": "2026-12-02T21:23:25.532Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-hrjEvg2T+gzHqeGogmx9wnD7sR7bJ9DsD6anl45gknse3H7DA0SdU+mbIzoTE/dZ5MKLcOYQRHqDyDq6OUVurw==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/periphery/-/periphery-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-1RSg7zRQcF6VwuYAo9DBBGOtP39VfbHXAJUQ2OWVyuhOC4tIBFb/BrhSE7mGtg7Cr/+4ycJfJOnhmjhal4EYjw==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/periphery/-/periphery-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/pipeline-runtime",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./tmdb",
@@ -510,23 +512,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/pipeline-runtime",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fpipeline-runtime/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/pipeline-runtime/v/0.1.0",
-        "publishedAt": "2026-11-12T16:55:55.319Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fpipeline-runtime/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/pipeline-runtime/v/0.1.1",
+        "publishedAt": "2026-12-02T21:19:21.707Z",
         "distTags": {
           "alpha": "0.1.0-alpha.0",
-          "latest": "0.1.0"
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-3Kwwc1sL/XbQV0NdjT7CoCwFZWEChI8vz7d293pxqXTTFEcEah4dfdH/t8zbHAujOD0+69PXUGuilkpNg3kmLg==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/pipeline-runtime/-/pipeline-runtime-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-76xAm9ToneiI96y+USy8szz3rE8ShS0j5BMhj9+XJmL2wpz22MW3Sv/ndKTB2K+qa+3ihTJZhOdk7Vq+Dqsx+A==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/pipeline-runtime/-/pipeline-runtime-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/predicates",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./*",
@@ -538,23 +540,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/predicates",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fpredicates/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/predicates/v/0.1.0",
-        "publishedAt": "2026-11-12T16:55:42.857Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fpredicates/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/predicates/v/0.1.1",
+        "publishedAt": "2026-12-02T21:19:43.731Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-MwL5qaHc5T0APiSJ4mp+gnvHEtG5wtiT2dW6XkPZ15zziRFH6otxotAHGeyHM57wMsCVLm0+V6PisS4Ifz8JBg==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/predicates/-/predicates-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-CyCP7/ArOaSeyVIIwrH5oIX/Zmz1dx7FBD3bJjrGEIYVwX5vDRTBtc7jRILs718C4RKvYSG3NV4XEVHdnrFdyg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/predicates/-/predicates-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/primitives",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./atom",
@@ -572,23 +574,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/primitives",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fprimitives/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/primitives/v/0.1.0",
-        "publishedAt": "2026-11-12T16:55:16.179Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fprimitives/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/primitives/v/0.1.1",
+        "publishedAt": "2026-12-02T21:18:57.799Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-nBOoT2v/uLO+p7aKgExgr6i/MUZy9TV14iVsE0YbhP3hvez/gChwD36mgowtY2ya9Q6UmlzAYKXKfUHlkoThow==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/primitives/-/primitives-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-U1yRM+mVyOHHnlPD5HhDQ8zLQ6ipn49hVWJWT0TS7M2ALor55PHebK5Wm0XLXq4HinxD3LS3DaYlhr5BfhOJ8A==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/primitives/-/primitives-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/protocol",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "entrypoints": [
         ".",
         "./contracts",
@@ -600,23 +602,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fprotocol/4.0.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/protocol/v/4.0.0",
-        "publishedAt": "2026-11-12T16:56:27.395Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fprotocol/4.1.0",
+        "npm": "https://www.npmjs.com/package/@0xintuition/protocol/v/4.1.0",
+        "publishedAt": "2026-12-02T21:21:58.237Z",
         "distTags": {
           "alpha": "3.0.0-alpha.0",
-          "latest": "4.0.0"
+          "latest": "4.1.0"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-GW+Kb4W5ECDvve4EXl2C/ZzRwIBJZqS2Df+bCtomGWn7BJFdC6WagJQhdo6HIP+ZV/vDflkPhsjx+oBEHfsPSw==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/protocol/-/protocol-4.0.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-vS8LaLZmW0ZJrm7TGWgzbdLu6ffu+RhWRSejyvMyr5G0R+pZNvWVI720VFUGhThcosVxEcFumL3QsYSA2IT4/Q==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/protocol/-/protocol-4.1.0.tgz"
       }
     },
     {
       "name": "@0xintuition/react",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./package.json"
@@ -625,30 +627,30 @@
         "viem": "^2.0.0",
         "react": ">=18",
         "wagmi": ">=2",
-        "@0xintuition/protocol": "^4.0.0",
+        "@0xintuition/protocol": "^4.1.0",
         "@tanstack/react-query": ">=5",
-        "@0xintuition/deployments": "^0.1.0"
+        "@0xintuition/deployments": "^0.1.1"
       },
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2freact/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/react/v/0.1.0",
-        "publishedAt": "2026-11-12T16:57:42.820Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2freact/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/react/v/0.1.1",
+        "publishedAt": "2026-12-02T21:19:53.807Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-RDp0mrUAMU2l4G6IsRWGOZgj3g5ri3UQ/QmQOWQ61g/nHsILKyaNfCTMi4r3q5WOODuGsSQi34/c4umUCxtV2Q==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/react/-/react-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-vNklpcLHwNp3bx7S/dd29w321xOnBXdt5kaCyAjAUGW8/OKTX9EiF743RvM4FXcb1r5kxcg8ZQJFs6dCcU6Auw==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/react/-/react-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/schema-org",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entrypoints": [
         ".",
         "./*",
@@ -658,23 +660,23 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/schema-org",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fschema-org/0.1.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/schema-org/v/0.1.0",
-        "publishedAt": "2026-11-12T16:57:15.874Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fschema-org/0.1.1",
+        "npm": "https://www.npmjs.com/package/@0xintuition/schema-org/v/0.1.1",
+        "publishedAt": "2026-12-02T21:22:13.276Z",
         "distTags": {
-          "latest": "0.1.0",
-          "alpha": "0.1.0-alpha.1"
+          "alpha": "0.1.0-alpha.1",
+          "latest": "0.1.1"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-Z5tr18lDM31WUPvKMHAOsLRmNDLZTAwqx0EZYLhl9sLnOaIstKz5Mxce5310vRNfiJBsOmkM5kqE1F7kVsgfzQ==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/schema-org/-/schema-org-0.1.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-dx3Y/d2afRmbcyKynG2/7vpPnAQLqQ9o0BxMMTm9gAq2ER+ai2l1mYmuZMdMszSF+4fhiEvnqau+otIThBlMSA==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/schema-org/-/schema-org-0.1.1.tgz"
       }
     },
     {
       "name": "@0xintuition/sdk",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "entrypoints": [
         ".",
         "./api",
@@ -690,18 +692,18 @@
       "engines": {
         "node": ">=20"
       },
-      "source": "https://github.com/0xIntuition/packages/tree/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk",
+      "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fsdk/4.0.0",
-        "npm": "https://www.npmjs.com/package/@0xintuition/sdk/v/4.0.0",
-        "publishedAt": "2026-11-12T16:55:33.317Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fsdk/4.1.0",
+        "npm": "https://www.npmjs.com/package/@0xintuition/sdk/v/4.1.0",
+        "publishedAt": "2026-12-02T21:20:30.497Z",
         "distTags": {
-          "latest": "4.0.0",
-          "alpha": "4.0.0-alpha.0"
+          "alpha": "4.0.0-alpha.0",
+          "latest": "4.1.0"
         },
-        "gitHead": "4e9af1373b81a453d16bc650983138e35afb97d1",
-        "integrity": "sha512-ASnTWh838aDZDp5msDzPq/L3Pk3ohaDrjOzBkVBihAedK8oyho464H7P08p21AEZbM6CIhIPUXZ304XCVRWEQQ==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/sdk/-/sdk-4.0.0.tgz"
+        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
+        "integrity": "sha512-HvV+dsgxV+Tk3j/UNfvaOiKZKtFTkcwhF3e9btoCrXoa51PvMDiR8SA9YfNK5d4Lw9PjrhAcoNme3LqUz6IbkA==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/sdk/-/sdk-4.1.0.tgz"
       }
     }
   ]

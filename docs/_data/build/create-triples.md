@@ -36,7 +36,7 @@ For a simple claim such as “Alice follows Bob,” resolve Alice, the predicate
 ```
 {/* example:end */}
 
-`calculateTripleId` hashes the ordered IDs with the triple salt. Reversing the subject and object describes a different claim. `calculateCounterTripleId` derives the opposing side from the base ID and a distinct salt. [ID derivation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/triple-id.ts)
+`calculateTripleId` hashes the ordered IDs with the triple salt. Reversing the subject and object describes a different claim. `calculateCounterTripleId` derives the opposing side from the base ID and a distinct salt. [ID derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts)
 
 ### 2. Review and fund the base creation
 

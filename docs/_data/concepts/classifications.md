@@ -18,9 +18,9 @@ A classification describes a kind of entity in Intuition. It gives that kind a s
 
 ## How it works
 
-Start with what a row represents. A track can be modeled as a `music-recording`, whose schema.org type is `MusicRecording`. Its identity ladder looks for an ISRC, then a MusicBrainz recording reference, then a name. The form can collect more facts than the ladder needs. [Music recording classification](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/generated/specs/music-recording.ts)
+Start with what a row represents. A track can be modeled as a `music-recording`, whose schema.org type is `MusicRecording`. Its identity ladder looks for an ISRC, then a MusicBrainz recording reference, then a name. The form can collect more facts than the ladder needs. [Music recording classification](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/specs/music-recording.ts)
 
-The generated Creation Profile carries a label, type and required flag for each field. Its relationship suggestions identify a predicate and the expected object types. For example, `byArtist` accepts a `music-group` or a `person`. Typing an artist name records text. Making a graph claim takes a recording ID, a predicate ID and an artist ID. [Music recording Creation Profile](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/generated/creation/music-recording.ts)
+The generated Creation Profile carries a label, type and required flag for each field. Its relationship suggestions identify a predicate and the expected object types. For example, `byArtist` accepts a `music-group` or a `person`. Typing an artist name records text. Making a graph claim takes a recording ID, a predicate ID and an artist ID. [Music recording Creation Profile](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/creation/music-recording.ts)
 
 ## Example
 
@@ -34,7 +34,7 @@ For a recording called “Night train”, the profile exposes five fields in thi
 | `isrc` | A recording code when known | No |
 | `sameAs` | A list of URLs identifying this recording | No |
 
-With just the title, the name field satisfies the form’s required-field rule. The identity ladder can still yield a weak name-derived IID. If an artist is known only by a shared display name, keep the credit as text until you can identify the intended object. [Creation Profile field and target tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/creation-profile.test.ts)
+With just the title, the name field satisfies the form’s required-field rule. The identity ladder can still yield a weak name-derived IID. If an artist is known only by a shared display name, keep the credit as text until you can identify the intended object. [Creation Profile field and target tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.test.ts)
 
 ## Common mistakes
 

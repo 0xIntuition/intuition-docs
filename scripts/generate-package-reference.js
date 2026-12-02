@@ -207,16 +207,10 @@ function deriveManifest(root, selected, git) {
       );
     if (gitHead !== commit) {
       try {
-        git('merge-base', '--is-ancestor', gitHead, commit);
-        git(
-          'diff',
-          '--quiet',
-          gitHead,
-          commit,
-          '--',
-          `packages/${dir}/src`,
-          `packages/${dir}/package.json`,
-        );
+        // A registry gitHead can precede a squash merge and be outside HEAD's
+        // ancestry. Verify the entire package tree, including spec artifacts,
+        // rather than assuming that ancestry proves publication parity.
+        git('diff', '--quiet', gitHead, commit, '--', `packages/${dir}`);
       } catch {
         throw new Error(
           `Partial-release provenance differs for ${pkg.name}: ${gitHead}`,

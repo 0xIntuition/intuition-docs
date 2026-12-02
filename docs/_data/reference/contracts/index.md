@@ -18,7 +18,7 @@ MultiVault records terms and manages vault positions. Applications can call it d
 | [TrustBonding](/docs/reference/contracts/trust-bonding) | Lock the configured token for voting power and claim eligible rewards for the previous epoch. |
 | WrappedTrust | Convert native TRUST into a transferable token with allowances. A payable `deposit()` credits the caller one WTRUST base unit for each native base unit received. `withdraw(amount)` debits the wrapped balance and returns that amount of native currency to the caller. Both use 18 decimals. |
 
-The V2 libraries expose the MultiVault v1.1.0 interface. The core artifact includes FeeProxy and WrappedTrust. The separate periphery artifact supplies the swap-and-bridge router. Before selecting a method, match the chain and contract address to an implementation that supports it. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/docs/contract-artifacts.md) · [WrappedTrust source](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/WrappedTrust.sol)
+The V2 libraries expose the MultiVault v1.1.0 interface. The core artifact includes FeeProxy and WrappedTrust. The separate periphery artifact supplies the swap-and-bridge router. Before selecting a method, match the chain and contract address to an implementation that supports it. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md) · [WrappedTrust source](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/WrappedTrust.sol)
 
 ## Integration references
 

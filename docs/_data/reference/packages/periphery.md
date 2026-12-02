@@ -20,10 +20,10 @@ Use it for individual periphery calls or deterministic calldata. Use [SDK action
 ## Install
 
 ```sh
-npm install @0xintuition/periphery@0.1.0 viem@2.31.4
+npm install @0xintuition/periphery@0.1.1 viem@2.31.4
 ```
 
-Use ESM on Node 20+ or a compatible browser.
+Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible browser. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -72,4 +72,4 @@ See also [Build action plans and envelopes](/docs/build/action-plans).
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/README.md), [refund encoder](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/fee-proxy/claim-refund-to-encode.ts), and [router lookup](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/periphery/src/utils/get-trust-swap-and-bridge-router-address-from-chain-id.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/README.md), [refund encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/claim-refund-to-encode.ts), and [router lookup](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/utils/get-trust-swap-and-bridge-router-address-from-chain-id.ts).

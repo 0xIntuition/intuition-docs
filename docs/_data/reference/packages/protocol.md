@@ -20,10 +20,10 @@ Use a read wrapper for RPC state, an `Encode` helper for calldata, or a write wr
 ## Install
 
 ```sh
-npm install @0xintuition/protocol@4.0.0 viem@2.31.4
+npm install @0xintuition/protocol@4.1.0 viem@2.31.4
 ```
 
-Use ESM on Node 20+ or a compatible browser. Configure matching chain, address, public client, and wallet client when needed.
+Use ESM `import` or CommonJS `require()` on Node 20+, including the `contracts` subpath. ESM also works in a compatible browser. Configure matching chain, address, public client, and wallet client when needed. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -78,4 +78,4 @@ Receipt parsers fetch and filter logs. Supply the expected emitter where support
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/README.md), [root exports](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/index.ts), [deposit encoder](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/deposit-encode.ts), and [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/protocol/src/core/multivault/create-atoms-with-uris.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md), [root exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/index.ts), [deposit encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/deposit-encode.ts), and [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts).

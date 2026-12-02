@@ -321,6 +321,24 @@ test('switcher uses native document state, saves the preference and exposes both
   html = render();
   assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>V1<\/button>/);
   assert.match(html, /<ul[^>]*hidden=""/);
+  // Infima disables pointer events on dropdown labels without an href.
+  // The version trigger is a button and must not match those label rules.
+  const $ = require('cheerio').load(html);
+  const trigger = $('[data-docs-version-switcher="desktop"] button');
+  const infima = require('postcss').parse(
+    fs.readFileSync(require.resolve('infima/dist/css/default/default.css'), 'utf8'),
+  );
+  infima.walkRules((rule) => {
+    if (!rule.selector.includes('.navbar')) return;
+    rule.walkDecls('pointer-events', (decl) => {
+      if (decl.value === 'none')
+        assert.equal(
+          trigger.is(rule.selector),
+          false,
+          `Trigger blocked by ${rule.selector}`,
+        );
+    });
+  });
   preferredVersion = available[0];
   context = { activeVersion: available[1], activeDoc: { id: 'agents/skills' } };
   pathname = '/docs/agents/skills';

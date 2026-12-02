@@ -19,7 +19,7 @@ Install the pinned packages and peers in a React host. The [worked React app](/d
 
 ### 1. Match the providers to your deployment
 
-Give wagmi the chain and the reader's RPC endpoint. Keep one query client for the lifetime of the provider. The testnet preset resolves the MultiVault address from the deployments package. For a custom deployment, supply a verified chain, chain ID and MultiVault address through the provider’s `config` prop and configure the same chain in wagmi. [Provider implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/provider.tsx)
+Give wagmi the chain and the reader's RPC endpoint. Keep one query client for the lifetime of the provider. The testnet preset resolves the MultiVault address from the deployments package. For a custom deployment, supply a verified chain, chain ID and MultiVault address through the provider’s `config` prop and configure the same chain in wagmi. [Provider implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/provider.tsx)
 
 {/* example:start examples/v2/react-app/src/app.tsx#providers */}
 ```tsx
@@ -53,7 +53,7 @@ The example’s `createWalletQueryClient` configures wagmi’s `writeContract` m
 
 ### 2. Read the atom by term ID
 
-Mount the reader after validating the term ID. `useAtom(termId, { enabled, curveId, chainId })` reads the contract through wagmi. The provider supplies the chain and the contract supplies the default curve when you omit those overrides. The result includes the atom bytes and vault totals when all component reads succeed. Treat a missing result as an incomplete read. Only an explicit false `isAtom` establishes the negative result returned by this hook. [Read hook implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/hooks/use-atom.ts)
+Mount the reader after validating the term ID. `useAtom(termId, { enabled, curveId, chainId })` reads the contract through wagmi. The provider supplies the chain and the contract supplies the default curve when you omit those overrides. The result includes the atom bytes and vault totals when all component reads succeed. Treat a missing result as an incomplete read. Only an explicit false `isAtom` establishes the negative result returned by this hook. [Read hook implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-atom.ts)
 
 {/* example:start examples/v2/react-app/src/app.tsx#read */}
 ```tsx
@@ -96,17 +96,17 @@ function AtomResult({ termId }: { termId: Hex }) {
 
 Call `useCreateAtomFlow()` inside the component. Enable review only after the wallet connects on the selected chain and the hook returns an atom cost. Prepare the UTF-8 data, one asset allocation in native wei and the encoded call. Display the sender, target, chain, arguments and value before enabling submission. An account, chain, payload or cost change requires a new review.
 
-Only the submit button calls `createAtom({ data, assets })`. It invokes ordinary MultiVault `createAtoms` with value equal to the sum of allocations. The example assigns the exact creation cost to its single atom. Additional deposits change the amount the user must review. URI context registration uses a separate protocol operation. [Creation flow](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/hooks/use-create-atom-flow.ts) · [Create atoms](/docs/build/create-atoms)
+Only the submit button calls `createAtom({ data, assets })`. It invokes ordinary MultiVault `createAtoms` with value equal to the sum of allocations. The example assigns the exact creation cost to its single atom. Additional deposits change the amount the user must review. URI context registration uses a separate protocol operation. [Creation flow](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-create-atom-flow.ts) · [Create atoms](/docs/build/create-atoms)
 
 ## Check the result
 
 While the wallet is open, show that approval is pending. After broadcast, display the submitted hash from the hook. Keep the wallet on the selected chain while the flow polls. Compare that attempt’s submitted hash with `receipt.transactionHash` once `createAtom` resolves. A wallet replacement can produce a successful receipt with a different hash. Show both hashes and ask the reader to inspect the replacement before retrying.
 
-For the original hash, check receipt success, sender and MultiVault target. This one-atom example also requires one `AtomCreated` event from that transaction and MultiVault. Check its creator, exact atom bytes and term ID derived from those bytes. Only then select the term for a contract read on the same chain. [Creation flow tests](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/__tests__/use-create-atom-flow.test.tsx)
+For the original hash, check receipt success, sender and MultiVault target. This one-atom example also requires one `AtomCreated` event from that transaction and MultiVault. Check its creator, exact atom bytes and term ID derived from those bytes. Only then select the term for a contract read on the same chain. [Creation flow tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/__tests__/use-create-atom-flow.test.tsx)
 
 ## Troubleshooting
 
-If the cost is unavailable, retry the contract read and keep submission disabled. If the user declines the wallet request, let them start a fresh review. A reverted receipt rejects the flow. If you already have a hash and receipt polling fails, inspect that hash on the selected chain before retrying. [Transaction flow implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/react/src/hooks/use-transaction-flow.ts)
+If the cost is unavailable, retry the contract read and keep submission disabled. If the user declines the wallet request, let them start a fresh review. A reverted receipt rejects the flow. If you already have a hash and receipt polling fails, inspect that hash on the selected chain before retrying. [Transaction flow implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-transaction-flow.ts)
 
 ## Related
 

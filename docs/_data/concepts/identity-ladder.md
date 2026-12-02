@@ -18,11 +18,11 @@ An identity ladder is an entity type’s ordered list of ways to identify one of
 
 ## How it works
 
-For each scheme rung, extract the input and apply that scheme’s canonicalization rules. Missing or invalid values let the next rung try. A `gen1` rung requires every field in its recipe. If no rung can fire, `deriveIntuitionId` returns `undefined`. [IID spec §5.2](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md#52-selection-algorithm) · [Derivation implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid/src/derive.ts)
+For each scheme rung, extract the input and apply that scheme’s canonicalization rules. Missing or invalid values let the next rung try. A `gen1` rung requires every field in its recipe. If no rung can fire, `deriveIntuitionId` returns `undefined`. [IID spec §5.2](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md#52-selection-algorithm) · [Derivation implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/src/derive.ts)
 
 A `gen1` IID carries the classification slug, a stable recipe tag and the first 16 bytes of the Keccak-256 digest. The hashed input contains the slug and normalized recipe fields. The tag identifies the recipe even if its position in the ladder changes. A P1 payload carries the evidence needed to repeat the derivation. [IID spec §6.3](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md#63-derivation) · [IID spec §6.6](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md#66-mandatory-p1-representation)
 
-For provider imports, `projectIdentifierLadder` in the ladder package takes strong identifiers, provider identifiers and a canonical URL. It returns a selected IID or an envelope fallback with `iid: null` and a reason. Its fallback is distinct from deriving a classification’s `gen1` recipe. [Projection ladder](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/iid-ladder/README.md)
+For provider imports, `projectIdentifierLadder` in the ladder package takes strong identifiers, provider identifiers and a canonical URL. It returns a selected IID or an envelope fallback with `iid: null` and a reason. Its fallback is distinct from deriving a classification’s `gen1` recipe. [Projection ladder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/README.md)
 
 ## Example
 

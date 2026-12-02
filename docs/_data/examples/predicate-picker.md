@@ -169,7 +169,7 @@ The runner also checks that swapping the group and recording produces a differen
 
 ## Full source
 
-[Predicate picker component, catalog model, and runner](https://github.com/0xIntuition/intuition-docs/tree/3f47445235983fa93bf22d1d06f0584c6bac84fa/examples/v2/predicate-picker). Compare the [upstream playground](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/examples/hackathon-quickstart/src/Playground.tsx), [profile relationship types](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/classifications/src/creation-profile.ts), [registry lookup](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/predicates/src/predicates.ts), and [ordered triple ID calculation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/triple-id.ts).
+[Predicate picker component, catalog model, and runner](https://github.com/0xIntuition/intuition-docs/tree/3f47445235983fa93bf22d1d06f0584c6bac84fa/examples/v2/predicate-picker). Compare the [upstream playground](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/hackathon-quickstart/src/Playground.tsx), [profile relationship types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts), [registry lookup](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/predicates.ts), and [ordered triple ID calculation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).
 
 ## Next steps
 

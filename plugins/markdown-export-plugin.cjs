@@ -178,6 +178,7 @@ function exportDocuments({
   loadedVersions,
   globalData,
   siteUrl,
+  markdownOnly = false,
 }) {
   // Load lazily: the Markdown parser reads the site configuration as well.
   const { readFrontMatter } = require('../scripts/lib/markdown-fences');
@@ -196,7 +197,9 @@ function exportDocuments({
   const records = [];
   const routes = new Set();
   const sources = new Set();
-  const expectedVersions = Object.keys(versions);
+  const expectedVersions = markdownOnly
+    ? nativeVersions.map((version) => version.name)
+    : Object.keys(versions);
   if (
     nativeVersions.length !== expectedVersions.length ||
     loadedVersions.length !== expectedVersions.length ||
@@ -301,6 +304,8 @@ function exportDocuments({
           `Existing file collides with Markdown export: ${doc.route}`,
         );
     }
+    const markdown = `---\n${yaml.dump(metadata, { schema: yaml.JSON_SCHEMA, noRefs: true, lineWidth: -1 })}---\n\n${content}\n`;
+    if (markdownOnly) return { markdownFile, markdown };
     const htmlFiles = [
       outputPath(outDir, doc.route, '.html'),
       outputPath(outDir, doc.route, '/index.html'),
@@ -310,7 +315,7 @@ function exportDocuments({
     return {
       markdownFile,
       htmlFile: htmlFiles[0],
-      markdown: `---\n${yaml.dump(metadata, { schema: yaml.JSON_SCHEMA, noRefs: true, lineWidth: -1 })}---\n\n${content}\n`,
+      markdown,
       html: insertAlternate(
         fs.readFileSync(htmlFiles[0], 'utf8'),
         metadata.markdown_url,
@@ -320,17 +325,57 @@ function exportDocuments({
   for (const output of outputs) {
     fs.mkdirSync(path.dirname(output.markdownFile), { recursive: true });
     fs.writeFileSync(output.markdownFile, output.markdown);
-    fs.writeFileSync(output.htmlFile, output.html);
+    if (output.htmlFile) fs.writeFileSync(output.htmlFile, output.html);
   }
   return outputs.length;
 }
 
-module.exports = function markdownExportPlugin() {
+module.exports = function markdownExportPlugin(context) {
   let loadedVersions;
+  const development = context && process.env.NODE_ENV === 'development';
+  const markdownDir = development
+    ? path.join(context.generatedFilesDir, 'markdown-exports')
+    : undefined;
   return {
     name: 'markdown-export-plugin',
     allContentLoaded({ allContent }) {
       loadedVersions = allContent?.[PLUGIN]?.[INSTANCE]?.loadedVersions;
+      if (development && loadedVersions) {
+        // The same cleaned exports power page actions during local development.
+        // Serve only generated Markdown, never the source tree or build HTML.
+        fs.rmSync(markdownDir, { recursive: true, force: true });
+        exportDocuments({
+          siteDir: context.siteDir,
+          outDir: markdownDir,
+          loadedVersions,
+          globalData: {
+            [PLUGIN]: {
+              [INSTANCE]: {
+                versions: loadedVersions.map((version) => ({
+                  name: version.versionName,
+                  docs: version.docs.map((doc) => ({
+                    id: doc.id,
+                    path: doc.permalink,
+                  })),
+                })),
+              },
+            },
+          },
+          siteUrl: context.siteConfig.url,
+          markdownOnly: true,
+        });
+      }
+    },
+    configureWebpack() {
+      return development
+        ? {
+            devServer: {
+              static: [
+                { directory: markdownDir, publicPath: '/', watch: false },
+              ],
+            },
+          }
+        : {};
     },
     postBuild({ siteDir, outDir, generatedFilesDir, siteConfig }) {
       const globalData = JSON.parse(

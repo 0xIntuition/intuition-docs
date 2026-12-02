@@ -22,7 +22,10 @@ function createTypeReference(root, commit, sections) {
     if (!fs.existsSync(file)) continue;
     const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
     for (const [entry, target] of Object.entries(pkg.exports || {})) {
-      const types = typeof target === 'object' && target.types;
+      const types =
+        target &&
+        typeof target === 'object' &&
+        (target.import?.types || target['module-sync']?.types || target.types);
       if (typeof types !== 'string' || !types.startsWith('./dist/')) continue;
       paths[pkg.name + (entry === '.' ? '' : entry.slice(1))] = [
         path.join(

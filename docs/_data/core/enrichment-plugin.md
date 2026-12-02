@@ -15,7 +15,7 @@ Turn a classified album URL into a title with a traceable source, test the plugi
 
 Use Node.js 22.21.0 and a checkout of the documentation repository containing the example. From its root, install the example dependencies with `npm ci --ignore-scripts --prefix examples/v2`. The fixture supplies a local read function for one synthetic catalog page. You can finish the offline steps before setting up a node. [Complete plugin and fixture source](https://github.com/0xIntuition/intuition-docs/blob/feeb3f12520ad96a61aff43d1c1d9420d799a8a6/examples/v2/music-catalog/src/enrichment-plugin.ts)
 
-An enrichment request already has a classified atom. Here the input includes a `MusicAlbum` JSON-LD object, classification source and timestamp, and the album URL in `input.hints.url`. The expected output is an `opengraph` artifact containing the title **Night Train**, the catalog provider, the page URL and a fetch timestamp. [Classified input and artifact schemas](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/types.ts)
+An enrichment request already has a classified atom. Here the input includes a `MusicAlbum` JSON-LD object, classification source and timestamp, and the album URL in `input.hints.url`. The expected output is an `opengraph` artifact containing the title **Night Train**, the catalog provider, the page URL and a fetch timestamp. [Classified input and artifact schemas](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/types.ts)
 
 ## Steps
 
@@ -69,9 +69,9 @@ export function createCatalogPlugin(readPage: ReadPage): EnrichmentPlugin {
 ```
 {/* example:end */}
 
-The engine already knows the `opengraph` data schema. To introduce an artifact type, register its schema with the engine's classification registry as well as declaring it on the plugin. Lower priority numbers run earlier. A positive `TTL` gives the cache lifetime in seconds when the engine has a cache. [Plugin contract](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/plugins.ts) · [Engine validation and caching](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/engine.ts)
+The engine already knows the `opengraph` data schema. To introduce an artifact type, register its schema with the engine's classification registry as well as declaring it on the plugin. Lower priority numbers run earlier. A positive `TTL` gives the cache lifetime in seconds when the engine has a cache. [Plugin contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/plugins.ts) · [Engine validation and caching](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/engine.ts)
 
-The URL in the artifact records the page the caller supplied. For a direct URL or an external-ID lookup, preserve the provider, input and resulting source URL and omit `identityStrength`. For a title search, set `meta.identityStrength` to `title` and return descriptive fields. A title hit can supply artwork or a description without establishing that two recordings are the same. The strict metadata schema accepts only the optional `title` marker. [Artifact metadata](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/types.ts) · [Field extraction](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/extraction/extract.ts)
+The URL in the artifact records the page the caller supplied. For a direct URL or an external-ID lookup, preserve the provider, input and resulting source URL and omit `identityStrength`. For a title search, set `meta.identityStrength` to `title` and return descriptive fields. A title hit can supply artwork or a description without establishing that two recordings are the same. The strict metadata schema accepts only the optional `title` marker. [Artifact metadata](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/types.ts) · [Field extraction](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/extraction/extract.ts)
 
 ### 2. Test the plugin on its own
 
@@ -81,7 +81,7 @@ Pass the plugin to `createEnrichmentEngine({ plugins: [plugin] })`. The fixture 
 node examples/v2/music-catalog/src/enrichment-plugin.ts
 ```
 
-For an optional credential, decide explicitly whether a missing key makes the provider inapplicable or permits a smaller result. Return an empty array for an expected lookup with no record. Report unexpected upstream failures through the engine so other providers can finish. Keep raw payloads and credentials out of diagnostic text. The built-in npm provider shows how to inject a transport, parse a provider response and retain the primary metadata when an optional secondary lookup fails. [npm provider implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-enrichment/src/plugins/providers/npm/index.ts)
+For an optional credential, decide explicitly whether a missing key makes the provider inapplicable or permits a smaller result. Return an empty array for an expected lookup with no record. Report unexpected upstream failures through the engine so other providers can finish. Keep raw payloads and credentials out of diagnostic text. The built-in npm provider shows how to inject a transport, parse a provider response and retain the primary metadata when an optional secondary lookup fails. [npm provider implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/plugins/providers/npm/index.ts)
 
 ### 3. Add the plugin to a preset
 
@@ -114,7 +114,7 @@ export function createCatalogRuntime(
 ```
 {/* example:end */}
 
-The helper checks the full plugin list and runs a request filtered to `catalog-page` so the fixture exercises only that source. Configure the override during construction. The shared runtime locks the registry on its first `resolvePlugins` or `enrich` call. [Runtime override and registry implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/atom-runtime/src/runtime.ts)
+The helper checks the full plugin list and runs a request filtered to `catalog-page` so the fixture exercises only that source. Configure the override during construction. The shared runtime locks the registry on its first `resolvePlugins` or `enrich` call. [Runtime override and registry implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts)
 
 ### 4. Wire the preset into your Core fork
 

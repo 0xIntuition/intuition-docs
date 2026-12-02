@@ -18,7 +18,7 @@ An ID is deterministic when anyone following the same rule with the same inputs 
 
 ## How it works
 
-The protocol uses Keccak-256, a hash that returns 32 bytes. It gives atoms, triples and counter-triples distinct salts. A salt here is a fixed public value, the Keccak-256 hash of the UTF-8 text `ATOM_SALT`, `TRIPLE_SALT` or `COUNTER_SALT`. “Followed by” below means concatenating the raw bytes in that order. [Salt definitions](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/hash.ts) · [Solidity derivation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVaultCore.sol)
+The protocol uses Keccak-256, a hash that returns 32 bytes. It gives atoms, triples and counter-triples distinct salts. A salt here is a fixed public value, the Keccak-256 hash of the UTF-8 text `ATOM_SALT`, `TRIPLE_SALT` or `COUNTER_SALT`. “Followed by” below means concatenating the raw bytes in that order. [Salt definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/hash.ts) · [Solidity derivation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVaultCore.sol)
 
 | ID | What to hash |
 | --- | --- |
@@ -27,7 +27,7 @@ The protocol uses Keccak-256, a hash that returns 32 bytes. It gives atoms, trip
 | Triple | The triple salt followed by the 32-byte subject, predicate and object IDs, in order. |
 | Counter-triple | The counter salt followed by the positive triple ID. |
 
-For a registry predicate, use the package’s exported ID or its exact atom data. For instance, the key `byArtist` looks up a record whose name is “by artist.” Changing its description changes the serialized bytes even if the displayed name stays the same. [Predicate serialization](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/ids/src/predicate-id.ts)
+For a registry predicate, use the package’s exported ID or its exact atom data. For instance, the key `byArtist` looks up a record whose name is “by artist.” Changing its description changes the serialized bytes even if the displayed name stays the same. [Predicate serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/predicate-id.ts)
 
 ## Example
 

@@ -20,10 +20,10 @@ Use it when a host needs ordered concurrent work or a consistent outcome vocabul
 ## Install
 
 ```sh
-npm install @0xintuition/pipeline-runtime@0.1.0
+npm install @0xintuition/pipeline-runtime@0.1.1
 ```
 
-Use ESM on Node 20 or newer. The documentation examples run on Node 22.21.0.
+Use ESM `import` or CommonJS `require()` on Node 20 or newer. On Node 20.19+ / 22.12+, both resolve to the same module instance, preserving shared error-class identity. Earlier supported runtimes load separate copies when formats are mixed. The documentation examples use Node 22.21.0. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).
 
 ## Entry points
 
@@ -100,4 +100,4 @@ See also [How the pieces fit](/docs/get-started/how-it-fits), [Classify and enri
 
 ## Source
 
-[Package README](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/pipeline-runtime/README.md), [public exports](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/pipeline-runtime/package.json), and [concurrency implementation](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/pipeline-runtime/src/concurrency.ts).
+[Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/package.json), and [concurrency implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).

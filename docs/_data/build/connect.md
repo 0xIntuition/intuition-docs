@@ -25,7 +25,7 @@ Use Node 22.21.0 and the dependencies in the [pinned install guide](/docs/build/
 | Intuition testnet | 13579 | `https://testnet.rpc.intuition.systems/http` | Testnet package entry |
 | Local Anvil | 31337 | `http://localhost:8545` on the host, `http://anvil:8545` inside Core's Compose network | `.MultiVault` from your completed deployment's `devnet/deployments-devnet.json` |
 
-The deployments package resolves an override for the named contract and chain first, then consults its built-in table. A missing entry throws. The package has no built-in MultiVault for 31337, so copy the proxy address generated for your running Anvil. [Network definitions](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/networks.ts) and [address lookup](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/helpers.ts).
+The deployments package resolves an override for the named contract and chain first, then consults its built-in table. A missing entry throws. The package has no built-in MultiVault for 31337, so copy the proxy address generated for your running Anvil. [Network definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/networks.ts) and [address lookup](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/helpers.ts).
 
 {/* example:start examples/v2/first-write/src/connect-guide.ts#choose-network */}
 ```ts
@@ -120,7 +120,7 @@ An application running inside the same Compose network can use `local-container`
 
 ## Check the result
 
-The CLI prints `chainId`, `multiVault` and a decimal string named `atomCostWei`. Compare the chain ID to the table and, on Anvil, the proxy to the generated deployment file. The observed cost belongs to that contract at read time. Mainnet uses TRUST and testnet uses tTRUST, each with 18 decimal places. [Public deployment table](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/deployments/src/deployments.ts).
+The CLI prints `chainId`, `multiVault` and a decimal string named `atomCostWei`. Compare the chain ID to the table and, on Anvil, the proxy to the generated deployment file. The observed cost belongs to that contract at read time. Mainnet uses TRUST and testnet uses tTRUST, each with 18 decimal places. [Public deployment table](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/deployments.ts).
 
 ## Troubleshooting
 

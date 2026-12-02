@@ -28,4 +28,4 @@ The `@0xintuition/sdk/api` client remains part of the pinned package's public ex
 
 The client exposes atom lookups by ID, label, or data and triple lookup by ID. It is not a general search, traversal, or write API. A label is not a unique identity. Missing rows return `null`; HTTP and GraphQL failures throw. See the [generated API reference](/docs/reference/sdk/api) for the exported types and signatures.
 
-Source: [SDK endpoint constants and client interface](https://github.com/0xIntuition/packages/blob/4e9af1373b81a453d16bc650983138e35afb97d1/packages/sdk/src/api/index.ts). This page describes that pinned implementation; it does not promise a future endpoint migration.
+Source: [SDK endpoint constants and client interface](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts). This page describes that pinned implementation; it does not promise a future endpoint migration.
