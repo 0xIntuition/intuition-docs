@@ -1,12 +1,12 @@
 # Intuition Documentation
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-docs.intuition.systems-brightgreen)](https://docs.intuition.systems)
+[![Documentation](https://img.shields.io/badge/docs-www.docs.intuition.systems-brightgreen)](https://www.docs.intuition.systems)
 [![Node Version](https://img.shields.io/badge/node-%3E%3D18.0-brightgreen)](https://nodejs.org)
 
 Welcome to the official documentation repository for **Intuition** — the world's first open, semantic, and decentralized knowledge graph. This repository contains comprehensive guides, API references, and developer resources for building with the trust protocol that's revolutionizing how we create, verify, and share knowledge online.
 
-**Live Documentation**: [docs.intuition.systems](https://docs.intuition.systems)
+**Live Documentation**: [www.docs.intuition.systems](https://www.docs.intuition.systems)
 
 ## Table of Contents
 
@@ -223,8 +223,8 @@ npm run write-heading-ids
 
 This documentation is optimized for AI agent access with specialized formats:
 
-- **[llms.txt](https://docs.intuition.systems/llms.txt)** — Concise documentation index for LLM consumption
-- **[llms-full.txt](https://docs.intuition.systems/llms-full.txt)** — Complete documentation in LLM-friendly format
+- **[llms.txt](https://www.docs.intuition.systems/llms.txt)** — Concise documentation index for LLM consumption
+- **[llms-full.txt](https://www.docs.intuition.systems/llms-full.txt)** — Complete documentation in LLM-friendly format
 
 These files follow the [llms.txt standard](https://llmstxt.org/) for AI-readable documentation.
 
@@ -245,7 +245,7 @@ This documentation site is built with:
 ### Official Services
 
 - **[Intuition Website](https://intuition.systems)** — Learn about the project and team
-- **[Documentation](https://docs.intuition.systems)** — This documentation site (live)
+- **[Documentation](https://www.docs.intuition.systems)** — This documentation site (live)
 - **[Protocol Explorer](https://portal.intuition.systems)** — Explore the knowledge graph
 - **[Network Hub](https://testnet.hub.intuition.systems/)** — Testnet development environment and tools
 - **[Forum](https://atlas.discourse.group)** — Community discussions and support

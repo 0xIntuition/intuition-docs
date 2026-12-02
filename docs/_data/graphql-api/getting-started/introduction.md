@@ -118,4 +118,4 @@ The GraphQL API enables a wide range of applications:
 
 - **GraphQL Official Docs**: https://graphql.org/learn/
 - **Hasura GraphQL Docs**: https://hasura.io/docs/latest/queries/postgres/index/
-- **Intuition Protocol Docs**: https://docs.intuition.systems
+- **Intuition Protocol Docs**: https://www.docs.intuition.systems

@@ -1,7 +1,7 @@
 # Intuition Protocol - Documentation Summary
 
-> Condensed reference for the Intuition protocol. Each section includes metadata and prose content without code examples. For full content with code, see: https://docs.intuition.systems/llms-full.txt
-> For a curated navigation index, see: https://docs.intuition.systems/llms.txt
+> Condensed reference for the Intuition protocol. Each section includes metadata and prose content without code examples. For full content with code, see: https://www.docs.intuition.systems/llms-full.txt
+> For a curated navigation index, see: https://www.docs.intuition.systems/llms.txt
 
 Intuition is a permissionless protocol for creating verifiable, tokenized attestations on a Layer 3 blockchain. The three core primitives are Atoms (universal identifiers), Triples (structured claims), and Signals (staked conviction).
 
@@ -9,7 +9,7 @@ Intuition is a permissionless protocol for creating verifiable, tokenized attest
 title: "Contribution Guidelines"
 description: "Guidelines for contributing to Intuition projects across all repositories including intuition-ts, intuition-rs, intuition-mcp-server, and intuition-contracts-v2"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/contribution-guidelines"
+source: "https://www.docs.intuition.systems/docs/contribution-guidelines"
 ---
 
 # Contribution Guidelines
@@ -28,7 +28,7 @@ If you need any help, feel free to reach out to [@0xintuition](https://twitter.c
 title: "ERC-8004 Agent Layer Partner Guide"
 description: "Integrate an ERC-8004 trust provider and publish mutable agent assessments through Intuition's knowledge graph."
 last_updated: "2026-07-21T10:00:33-04:00"
-source: "https://docs.intuition.systems/docs/erc-8004-agent-layer"
+source: "https://www.docs.intuition.systems/docs/erc-8004-agent-layer"
 ---
 
 # ERC-8004 Agent Layer Partner Guide
@@ -43,7 +43,7 @@ Intuition is the curation layer for ERC-8004 reputation: where the feedback agen
 title: "Data Populator (Deprecated)"
 description: "Documentation for the Intuition Data Populator application"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/experimental-applications/data-populator"
+source: "https://www.docs.intuition.systems/docs/experimental-applications/data-populator"
 ---
 
 # Data Populator (Deprecated)
@@ -60,7 +60,7 @@ Do you have a large amount of data you want to add to the Intuition System, but 
 title: "Farcaster Frames"
 description: "Documentation for the Intuition Farcaster Frames integration"
 last_updated: "2026-07-29T16:15:00+01:00"
-source: "https://docs.intuition.systems/docs/experimental-applications/farcaster-frames"
+source: "https://www.docs.intuition.systems/docs/experimental-applications/farcaster-frames"
 ---
 
 # Farcaster Frames
@@ -80,7 +80,7 @@ Farcaster Frames provide an interactive way for users to engage with Intuition's
 title: "Intuition MCP Server"
 description: "Documentation for the Intuition MCP Server"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/experimental-applications/mcp-server"
+source: "https://www.docs.intuition.systems/docs/experimental-applications/mcp-server"
 ---
 
 # Intuition MCP Server
@@ -103,7 +103,7 @@ The Intuition MCP Server acts as a bridge between AI applications and the Intuit
 title: "MetaMask Snap"
 description: "Documentation for the Intuition MetaMask Snap"
 last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://docs.intuition.systems/docs/experimental-applications/metamask-snap"
+source: "https://www.docs.intuition.systems/docs/experimental-applications/metamask-snap"
 ---
 
 # MetaMask Snap
@@ -123,7 +123,7 @@ The MetaMask Snap serves as a bridge between traditional Web3 wallet functionali
 title: "AI Skills"
 description: "Install Intuition agent skills for Claude Code, Codex, and compatible AI coding agents"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/ai-skills"
+source: "https://www.docs.intuition.systems/docs/getting-started/ai-skills"
 ---
 
 # AI Skills
@@ -150,7 +150,7 @@ The skills provide verified references so the agent can reason from canonical pr
 title: "Technical Architecture"
 description: "Technical architecture of Intuition's three-layer system - Network, Protocol, and Subnet"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/getting-started/architecture"
+source: "https://www.docs.intuition.systems/docs/getting-started/architecture"
 ---
 
 # Technical Architecture
@@ -159,7 +159,7 @@ Intuition's architecture consists of three tightly integrated layers that work t
 
 ## Architecture Overview
 
-![Intuition System Overview](https://docs.intuition.systems/img/intuition-intro.png)
+![Intuition System Overview](https://www.docs.intuition.systems/img/intuition-intro.png)
 
 Intuition's architecture is designed for **speed**, **scale**, and **interoperability**. By separating concerns across three specialized layers, we achieve optimal performance while maintaining decentralization and cross-chain compatibility.
 
@@ -175,7 +175,7 @@ The Intuition Network is an **EVM-compatible Layer 3** built on Base using the O
 title: "Choose Your Path"
 description: "Find the best way to get started with Intuition based on your goals"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/choose-your-path"
+source: "https://www.docs.intuition.systems/docs/getting-started/choose-your-path"
 ---
 
 # Choose Your Path
@@ -191,7 +191,7 @@ Not sure where to start? Pick the path that matches your goal.
 - Best for: Web apps, dashboards, social platforms
 - Abstracts complexity
 - React integration ready
-- **Start here:** [SDK Quick Start](https://docs.intuition.systems/docs/intuition-sdk/quick-start)
+- **Start here:** [SDK Quick Start](https://www.docs.intuition.systems/docs/intuition-sdk/quick-start)
 
 ### Query Data Only (No Writes)
 
@@ -200,7 +200,7 @@ Not sure where to start? Pick the path that matches your goal.
 - Best for: Analytics, dashboards, data visualization
 - No wallet needed for reads
 - Powerful filtering and aggregation
-- **Start here:** [GraphQL Setup](https://docs.intuition.systems/docs/graphql-api/getting-started/client-setup)
+- **Start here:** [GraphQL Setup](https://www.docs.intuition.systems/docs/graphql-api/getting-started/client-setup)
 
 ### Build Smart Contract Integration
 
@@ -210,7 +210,7 @@ Not sure where to start? Pick the path that matches your goal.
 title: "Developer Resources"
 description: "Official learning materials, templates, and AI-agent resources for building with Intuition"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/developer-resources"
+source: "https://www.docs.intuition.systems/docs/getting-started/developer-resources"
 ---
 
 # Developer Resources
@@ -221,8 +221,8 @@ Use these official resources when you want to learn the protocol, start from a w
 
 | Resource | Use When | Link |
 | --- | --- | --- |
-| Learn Intuition | You want a guided course through atoms, triples, signals, reads, writes, and app building. | [Learn Intuition](https://docs.intuition.systems/docs/getting-started/learn-intuition) |
-| Templates | You want to fork a working Intuition app instead of starting from a blank repository. | [Templates](https://docs.intuition.systems/docs/getting-started/templates) |
+| Learn Intuition | You want a guided course through atoms, triples, signals, reads, writes, and app building. | [Learn Intuition](https://www.docs.intuition.systems/docs/getting-started/learn-intuition) |
+| Templates | You want to fork a working Intuition app instead of starting from a blank repository. | [Templates](https://www.docs.intuition.systems/docs/getting-started/templates) |
 
 [... see full docs for complete content]
 
@@ -230,7 +230,7 @@ Use these official resources when you want to learn the protocol, start from a w
 title: "Developer Stack"
 description: "Choose the right tool or resource for building with Intuition"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/developer-stack"
+source: "https://www.docs.intuition.systems/docs/getting-started/developer-stack"
 ---
 
 # Developer Stack
@@ -252,7 +252,7 @@ Interactive course that teaches atoms, triples, signals, protocol reads, protoco
 - You are onboarding yourself or an AI-assisted workflow.
 - You want a course that ends with a template-based capstone.
 
-**[Learn Intuition](https://docs.intuition.systems/docs/getting-started/learn-intuition)**
+**[Learn Intuition](https://www.docs.intuition.systems/docs/getting-started/learn-intuition)**
 
 ### Templates
 
@@ -262,7 +262,7 @@ Interactive course that teaches atoms, triples, signals, protocol reads, protoco
 title: "Integrations"
 description: "Integrate Intuition with various platforms and tools"
 last_updated: "2026-07-21T10:00:33-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/integrations"
+source: "https://www.docs.intuition.systems/docs/getting-started/integrations"
 ---
 
 # Integrations
@@ -273,10 +273,10 @@ Intuition integrates with various platforms and tools to extend its capabilities
 
 Use Intuition's knowledge graph with AI systems and agents to create persistent, verifiable memory and context.
 
-- **[AI Skills](https://docs.intuition.systems/docs/getting-started/ai-skills)** - Agent-facing protocol context for Claude Code, Codex, and compatible AI coding agents.
-- **[ERC-8004 Agent Layer](https://docs.intuition.systems/docs/erc-8004-agent-layer)** - Publish and query provider-owned trust assessments for ERC-8004 agents.
-- **[MCP Server](https://docs.intuition.systems/docs/experimental-applications/mcp-server)** - Model Context Protocol tools for querying atoms, accounts, lists, and graph data.
-- **[Templates](https://docs.intuition.systems/docs/getting-started/templates)** - Agent-ready starter apps with file maps, protocol paths, and `.agents/INSTRUCTIONS.md` guidance.
+- **[AI Skills](https://www.docs.intuition.systems/docs/getting-started/ai-skills)** - Agent-facing protocol context for Claude Code, Codex, and compatible AI coding agents.
+- **[ERC-8004 Agent Layer](https://www.docs.intuition.systems/docs/erc-8004-agent-layer)** - Publish and query provider-owned trust assessments for ERC-8004 agents.
+- **[MCP Server](https://www.docs.intuition.systems/docs/experimental-applications/mcp-server)** - Model Context Protocol tools for querying atoms, accounts, lists, and graph data.
+- **[Templates](https://www.docs.intuition.systems/docs/getting-started/templates)** - Agent-ready starter apps with file maps, protocol paths, and `.agents/INSTRUCTIONS.md` guidance.
 
 **Use cases:**
 
@@ -286,7 +286,7 @@ Use Intuition's knowledge graph with AI systems and agents to create persistent,
 title: "Learn Intuition"
 description: "Run the interactive Learn Intuition course inside Claude Code"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/learn-intuition"
+source: "https://www.docs.intuition.systems/docs/getting-started/learn-intuition"
 ---
 
 # Learn Intuition
@@ -305,7 +305,7 @@ Learn Intuition is an interactive course that teaches the Intuition protocol ins
 title: "Overview"
 description: "Learn about Intuition's core concepts, architecture, and economic model"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/getting-started/overview"
+source: "https://www.docs.intuition.systems/docs/getting-started/overview"
 ---
 
 # Overview
@@ -326,7 +326,7 @@ The result is a Semantic Web of Trust, powered the world's first token-curated k
 title: "Templates"
 description: "Fork official Intuition starter templates for protocol exploration and production-style apps"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs/getting-started/templates"
+source: "https://www.docs.intuition.systems/docs/getting-started/templates"
 ---
 
 # Templates
@@ -348,12 +348,12 @@ Our official templates give you working Intuition applications with protocol cal
 title: "Use Cases"
 description: "Discover how to build amazing applications with Intuition's decentralized knowledge graph - from list curation to verification and fraud protection"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/getting-started/use-cases"
+source: "https://www.docs.intuition.systems/docs/getting-started/use-cases"
 ---
 
 # Use Cases
 
-![Use Cases](https://docs.intuition.systems/img/use-cases.png)
+![Use Cases](https://www.docs.intuition.systems/img/use-cases.png)
 
 This article outlines use cases that take advantage of Intuition's unique knowledge graph and claim infrastructure. There are many more ways to use Intuition (and we would love to see what you come up with!), but here are some ideas to get you started.
 
@@ -365,7 +365,7 @@ This article outlines use cases that take advantage of Intuition's unique knowle
 title: "Why Intuition?"
 description: "Understanding the trust crisis Intuition addresses and our mission to rebuild the internet's trust architecture"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/getting-started/why-intuition"
+source: "https://www.docs.intuition.systems/docs/getting-started/why-intuition"
 ---
 
 # Why Intuition?
@@ -383,7 +383,7 @@ But attestations today are fragmented, unverifiable, and platform-locked. They d
 title: "Choose Appropriate Operators"
 description: "Use the right comparison operator for the job"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/comparison-operators"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/comparison-operators"
 ---
 
 # Choose Appropriate Operators
@@ -406,7 +406,7 @@ Use the right comparison operator for better performance.
 title: "Use Database Functions"
 description: "Leverage backend functions for complex queries"
 last_updated: "2026-06-25T17:11:24-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/database-functions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/database-functions"
 ---
 
 # Use Database Functions
@@ -434,7 +434,7 @@ Use backend functions for complex queries instead of client-side filtering.
 title: "Error Handling"
 description: "Handle GraphQL errors gracefully"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/error-handling"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/error-handling"
 ---
 
 # Error Handling
@@ -462,7 +462,7 @@ Handle GraphQL errors gracefully in your application.
 title: "Efficient Filtering"
 description: "Use indexed fields and appropriate operators"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/filtering"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/filtering"
 ---
 
 # Efficient Filtering
@@ -490,7 +490,7 @@ These fields have database indexes:
 title: "Use Fragments"
 description: "Reuse field selections with GraphQL fragments"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/fragments"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/fragments"
 ---
 
 # Use Fragments
@@ -512,7 +512,7 @@ Reuse field selections across queries with GraphQL fragments.
 title: "Pagination Best Practices"
 description: "Efficient pagination with limit and offset"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/pagination"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/pagination"
 ---
 
 # Pagination Best Practices
@@ -532,7 +532,7 @@ Always use limit and offset for efficient pagination with consistent ordering.
 title: "Query Performance"
 description: "Optimize GraphQL query performance"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/performance"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/performance"
 ---
 
 # Query Performance
@@ -575,7 +575,7 @@ Optimize your GraphQL queries for better performance.
 title: "Use Pre-Computed Statistics"
 description: "Leverage time-series tables for analytics"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/pre-computed-stats"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/pre-computed-stats"
 ---
 
 # Use Pre-Computed Statistics
@@ -602,7 +602,7 @@ Leverage time-series aggregation tables for efficient analytics.
 title: "Request Only Needed Fields"
 description: "Avoid over-fetching by requesting only required fields"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/request-only-needed"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/request-only-needed"
 ---
 
 # Request Only Needed Fields
@@ -631,7 +631,7 @@ Avoid over-fetching by requesting only the fields you actually need.
 title: "Subscriptions vs Polling"
 description: "When to use subscriptions vs polling"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/subscriptions-vs-polling"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/subscriptions-vs-polling"
 ---
 
 # Subscriptions vs Polling
@@ -667,7 +667,7 @@ Choose the right approach for your data update needs.
 title: "Use Variables"
 description: "Always use variables for dynamic values"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/best-practices/variables"
+source: "https://www.docs.intuition.systems/docs/graphql-api/best-practices/variables"
 ---
 
 # Use Variables
@@ -691,7 +691,7 @@ Always use variables for dynamic values instead of hardcoding.
 title: "Custom Queries"
 description: "Common GraphQL query examples and patterns for the Intuition API"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/custom-queries"
+source: "https://www.docs.intuition.systems/docs/graphql-api/custom-queries"
 ---
 
 # Custom Queries
@@ -724,7 +724,7 @@ Query triples with Hasura's `where` filtering:
 title: "Example: Activity Feed"
 description: "Build real-time activity feed"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/activity-feed"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/activity-feed"
 ---
 
 # Example: Activity Feed
@@ -767,7 +767,7 @@ Build an activity feed showing recent protocol activity.
 title: "Example: Atom with Vault"
 description: "Fetch atom details with vault statistics"
 last_updated: "2026-06-22T14:26:07-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/atom-with-vault"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/atom-with-vault"
 ---
 
 # Example: Atom with Vault
@@ -815,7 +815,7 @@ Display atom information with market data on a detail page.
 title: "Example: Complex Filtering"
 description: "Multi-criteria search and filtering"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/complex-filtering"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/complex-filtering"
 ---
 
 # Example: Complex Filtering
@@ -861,7 +861,7 @@ Implement multi-criteria search across entities.
 title: "Multi-Language Examples"
 description: "GraphQL API usage in Python, Go, and Rust"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/multi-language"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/multi-language"
 ---
 
 # Multi-Language Examples
@@ -878,7 +878,7 @@ Use the Intuition GraphQL API across different programming languages.
 title: "Example: Price History"
 description: "Analyze price trends over time"
 last_updated: "2026-06-22T14:26:07-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/price-history"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/price-history"
 ---
 
 # Example: Price History
@@ -916,7 +916,7 @@ Analyze share price trends using time-series data.
 title: "Example: Social Graph"
 description: "Build social feed from followed accounts"
 last_updated: "2026-08-04T11:56:09-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/social-graph"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/social-graph"
 ---
 
 # Example: Social Graph
@@ -961,7 +961,7 @@ Build a social activity feed from followed accounts.
 title: "Example: Real-Time Subscriptions"
 description: "Implement real-time updates with subscriptions"
 last_updated: "2026-08-04T11:56:09-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/subscriptions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/subscriptions"
 ---
 
 # Example: Real-Time Subscriptions
@@ -1008,7 +1008,7 @@ Implement real-time position monitoring with subscriptions.
 title: "Example: Trending Atoms"
 description: "Find top atoms by market cap and activity"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/trending-atoms"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/trending-atoms"
 ---
 
 # Example: Trending Atoms
@@ -1047,7 +1047,7 @@ Find top atoms ranked by vault market cap.
 title: "Example: Triples Pagination"
 description: "Paginate through triples with total count"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/triples-pagination"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/triples-pagination"
 ---
 
 # Example: Triples Pagination
@@ -1085,7 +1085,7 @@ Paginate through triples with total count for UI.
 title: "Example: User Positions"
 description: "Fetch all positions for a user with aggregates"
 last_updated: "2026-08-04T11:56:09-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/examples/user-positions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/examples/user-positions"
 ---
 
 # Example: User Positions
@@ -1117,7 +1117,7 @@ Account IDs are stored in EIP-55 checksummed form and `_eq` comparisons are case
 title: "Client Setup"
 description: "Set up GraphQL clients in JavaScript, Python, Go, and Rust"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/getting-started/client-setup"
+source: "https://www.docs.intuition.systems/docs/graphql-api/getting-started/client-setup"
 ---
 
 # Client Setup
@@ -1178,7 +1178,7 @@ Simple and lightweight GraphQL client:
 title: "GraphQL API Introduction"
 description: "Introduction to the Intuition GraphQL API and its capabilities"
 last_updated: "2026-06-25T17:11:24-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/getting-started/introduction"
+source: "https://www.docs.intuition.systems/docs/graphql-api/getting-started/introduction"
 ---
 
 # GraphQL API Introduction
@@ -1209,7 +1209,7 @@ Explore the API interactively with Apollo Studio Sandbox:
 title: "Schema Reference"
 description: "GraphQL schema features including filtering, sorting, pagination, and aggregations"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/getting-started/schema-reference"
+source: "https://www.docs.intuition.systems/docs/graphql-api/getting-started/schema-reference"
 ---
 
 # Schema Reference
@@ -1246,7 +1246,7 @@ Use boolean expressions to filter query results:
 title: "GraphQL Generator"
 description: "Comprehensive guide to the Intuition GraphQL Generator"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/graphql-generator"
+source: "https://www.docs.intuition.systems/docs/graphql-api/graphql-generator"
 ---
 
 # GraphQL Generator
@@ -1269,7 +1269,7 @@ The Intuition GraphQL package can be used as a GraphQL generator for your custom
 title: "Migration Guide"
 description: "Migrating GraphQL from v1.5 to v2.0"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/migration-guide"
+source: "https://www.docs.intuition.systems/docs/graphql-api/migration-guide"
 ---
 
 # Migration Guide
@@ -1302,7 +1302,7 @@ source: "https://docs.intuition.systems/docs/graphql-api/migration-guide"
 title: "Image & IPFS Operations"
 description: "Upload images and JSON data to IPFS"
 last_updated: "2026-06-25T15:48:40-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/images/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/images/overview"
 ---
 
 # Image & IPFS Operations
@@ -1315,8 +1315,8 @@ Image and JSON upload mutations use the public gated pinning endpoint, `https://
 
 | Operation                                       | Description                           |
 | ----------------------------------------------- | ------------------------------------- |
-| [`uploadImage`](https://docs.intuition.systems/docs/graphql-api/mutations/images/upload-image)                 | Upload a base64-encoded image to IPFS |
-| [`uploadImageFromUrl`](https://docs.intuition.systems/docs/graphql-api/mutations/images/upload-image-from-url) | Upload an image from a URL to IPFS    |
+| [`uploadImage`](https://www.docs.intuition.systems/docs/graphql-api/mutations/images/upload-image)                 | Upload a base64-encoded image to IPFS |
+| [`uploadImageFromUrl`](https://www.docs.intuition.systems/docs/graphql-api/mutations/images/upload-image-from-url) | Upload an image from a URL to IPFS    |
 
 [... see full docs for complete content]
 
@@ -1324,7 +1324,7 @@ Image and JSON upload mutations use the public gated pinning endpoint, `https://
 title: "Upload Image from URL"
 description: "Upload an image from a URL"
 last_updated: "2026-06-25T15:48:40-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/images/upload-image-from-url"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/images/upload-image-from-url"
 ---
 
 # Upload Image from URL
@@ -1353,7 +1353,7 @@ The mutation takes an `image` argument with the `UploadImageFromUrlInput` type:
 title: "Upload Image"
 description: "Upload a base64-encoded image via the API"
 last_updated: "2026-06-25T15:48:40-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/images/upload-image"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/images/upload-image"
 ---
 
 # Upload Image
@@ -1380,7 +1380,7 @@ The mutation takes an `image` argument with the `UploadImageInput` type:
 title: "Upload JSON to IPFS"
 description: "Upload JSON metadata to IPFS"
 last_updated: "2026-06-25T15:48:40-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/images/upload-json-to-ipfs"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/images/upload-json-to-ipfs"
 ---
 
 # Upload JSON to IPFS
@@ -1410,7 +1410,7 @@ Use the public gated endpoint, `https://pin.intuition.systems/v1/graphql`, with 
 title: "Pin Organization Mutation"
 description: "Pin Organization metadata to IPFS"
 last_updated: "2026-06-25T17:24:12-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/pin-organization"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/pin-organization"
 ---
 
 # Pin Organization Mutation
@@ -1440,7 +1440,7 @@ Create an authenticated client before sending the mutation:
 title: "Pin Person Mutation"
 description: "Pin Person metadata to IPFS"
 last_updated: "2026-06-25T17:24:12-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/pin-person"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/pin-person"
 ---
 
 # Pin Person Mutation
@@ -1470,7 +1470,7 @@ Create an authenticated client before sending the mutation:
 title: "Pin Thing Mutation"
 description: "Pin Thing metadata to IPFS"
 last_updated: "2026-06-25T17:24:12-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/mutations/pin-thing"
+source: "https://www.docs.intuition.systems/docs/graphql-api/mutations/pin-thing"
 ---
 
 # Pin Thing Mutation
@@ -1504,7 +1504,7 @@ Create an authenticated client before sending the mutation:
 title: "GraphQL NPM Package"
 description: "Comprehensive guide to use the Intuition GraphQL NPM package"
 last_updated: "2026-06-25T15:48:40-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/npm-package"
+source: "https://www.docs.intuition.systems/docs/graphql-api/npm-package"
 ---
 
 # GraphQL NPM Package
@@ -1545,7 +1545,7 @@ Configure the GraphQL client at the root of your application:
 title: "GraphQL API Overview"
 description: "Introduction to the Intuition GraphQL API and its main features"
 last_updated: "2026-02-11T14:23:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/overview"
 ---
 
 # GraphQL API Overview
@@ -1568,9 +1568,9 @@ If this is your first time using GraphQL, you can learn more at [graphql.org](ht
 
 There are a few ways to get started with this GraphQL API, depending on the level of abstraction and customization you require : 
 
-  [SDK Integrate with Intuition smart contracts using our TypeScript SDK.](https://docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
+  [SDK Integrate with Intuition smart contracts using our TypeScript SDK.](https://www.docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
 
-  [Custom Queries Create bespoke GraphQL queries for your specific use case.](https://docs.intuition.systems/docs/graphql-api/custom-queries)
+  [Custom Queries Create bespoke GraphQL queries for your specific use case.](https://www.docs.intuition.systems/docs/graphql-api/custom-queries)
 
 [... see full docs for complete content]
 
@@ -1578,7 +1578,7 @@ There are a few ways to get started with this GraphQL API, depending on the leve
 title: "Following Query"
 description: "Query following relationships in the social graph"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/accounts/following"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/following"
 ---
 
 # Following Query
@@ -1618,7 +1618,7 @@ Query the social graph to find who an account follows and who follows them.
 title: "List Accounts"
 description: "Query multiple accounts with filtering and pagination"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/accounts/list-accounts"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/list-accounts"
 ---
 
 # List Accounts
@@ -1664,7 +1664,7 @@ Query multiple accounts with filtering, sorting, and pagination.
 title: "Account Queries"
 description: "Query account data, social relationships, and positions"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/accounts/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/overview"
 ---
 
 # Account Queries
@@ -1675,10 +1675,10 @@ Query account information including profile data, social relationships (followin
 
 | Query | Description |
 |-------|-------------|
-| [`account`](https://docs.intuition.systems/docs/graphql-api/queries/accounts/single-account) | Query a single account by address |
-| [`accounts`](https://docs.intuition.systems/docs/graphql-api/queries/accounts/list-accounts) | Query multiple accounts with filtering |
-| [`following`](https://docs.intuition.systems/docs/graphql-api/queries/accounts/following) | Query following relationships |
-| [`positions_from_following`](https://docs.intuition.systems/docs/graphql-api/queries/accounts/positions-from-following) | Query positions from followed accounts |
+| [`account`](https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/single-account) | Query a single account by address |
+| [`accounts`](https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/list-accounts) | Query multiple accounts with filtering |
+| [`following`](https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/following) | Query following relationships |
+| [`positions_from_following`](https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/positions-from-following) | Query positions from followed accounts |
 
 ## What Are Accounts?
 
@@ -1694,7 +1694,7 @@ Accounts represent Ethereum addresses that have interacted with the Intuition pr
 title: "Positions from Following"
 description: "Query positions held by accounts you follow"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/accounts/positions-from-following"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/positions-from-following"
 ---
 
 # Positions from Following
@@ -1727,7 +1727,7 @@ Query positions (stakes) held by accounts that a user follows. This enables buil
 title: "Single Account Query"
 description: "Query individual account details by address"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/accounts/single-account"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/single-account"
 ---
 
 # Single Account Query
@@ -1759,7 +1759,7 @@ Fetch detailed information about a specific account using its Ethereum address.
 title: "Aggregations"
 description: "Statistical aggregations with count, sum, avg, stddev"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/advanced/aggregations"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/advanced/aggregations"
 ---
 
 # Aggregations
@@ -1792,7 +1792,7 @@ Compute statistical aggregations without fetching all nodes.
 title: "Database Functions"
 description: "Use backend functions for complex queries"
 last_updated: "2026-06-25T17:11:24-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/advanced/database-functions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/advanced/database-functions"
 ---
 
 # Database Functions
@@ -1828,7 +1828,7 @@ Complex position filtering:
 title: "Pagination"
 description: "Offset-based pagination patterns"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/advanced/pagination"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/advanced/pagination"
 ---
 
 # Pagination
@@ -1852,7 +1852,7 @@ This fetches page 3 (items 41-60) when using 20 items per page.
 title: "Predicate-Object Aggregations"
 description: "Query denormalized predicate-object collections"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/advanced/predicate-objects"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/advanced/predicate-objects"
 ---
 
 # Predicate-Object Aggregations
@@ -1872,7 +1872,7 @@ Use the denormalized `predicate_objects` table for efficient collection queries.
 title: "Time-Series Analysis"
 description: "Query pre-computed time-series aggregations for share prices, signals, and market state"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/advanced/time-series"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/advanced/time-series"
 ---
 
 # Time-Series Analysis
@@ -1899,7 +1899,7 @@ Track share price movements over time for any term/curve combination.
 title: "List and Filter Atoms"
 description: "Filter atoms by type, creator, date, and other criteria"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/atoms/list-filter"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/atoms/list-filter"
 ---
 
 # List and Filter Atoms
@@ -1946,7 +1946,7 @@ Query multiple atoms with filtering, sorting, and pagination to find specific en
 title: "Atom Search"
 description: "Full-text and pattern matching search for atoms"
 last_updated: "2026-06-25T17:11:24-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/atoms/search"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/atoms/search"
 ---
 
 # Atom Search
@@ -2006,7 +2006,7 @@ Search atoms using pattern matching and full-text query patterns.
 title: "Single Atom Query"
 description: "Fetch individual atom details by term ID"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/atoms/single-atom"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/atoms/single-atom"
 ---
 
 # Single Atom Query
@@ -2065,7 +2065,7 @@ Fetch detailed information about a specific atom using its term ID. This is the 
 title: "Atom with Related Triples"
 description: "Find triples where an atom appears as subject, predicate, or object"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/atoms/with-triples"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/atoms/with-triples"
 ---
 
 # Atom with Related Triples
@@ -2109,7 +2109,7 @@ Discover relationships by finding all triples where an atom appears as subject, 
 title: "Atom with Vault Details"
 description: "Query atoms with nested vault information and statistics"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/atoms/with-vault"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/atoms/with-vault"
 ---
 
 # Atom with Vault Details
@@ -2157,7 +2157,7 @@ Fetch atom data along with associated vault statistics, including total shares, 
 title: "Get Chart JSON"
 description: "Get chart data as structured JSON"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-json"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-json"
 ---
 
 # Get Chart JSON
@@ -2183,7 +2183,7 @@ The query takes a single `input` object of type `GetChartJsonInput`:
 title: "Get Chart Raw JSON"
 description: "Get raw chart data as JSON"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-json"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-json"
 ---
 
 # Get Chart Raw JSON
@@ -2194,7 +2194,7 @@ Retrieve raw chart data in JSON format. Uses the same input and output types as 
 
 ## Variables
 
-Same as [`getChartJson`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-json) -- takes `GetChartJsonInput`:
+Same as [`getChartJson`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-json) -- takes `GetChartJsonInput`:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -2209,7 +2209,7 @@ Same as [`getChartJson`](https://docs.intuition.systems/docs/graphql-api/queries
 title: "Get Chart Raw SVG"
 description: "Get minimal raw SVG chart output"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-svg"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-svg"
 ---
 
 # Get Chart Raw SVG
@@ -2220,7 +2220,7 @@ Retrieve a minimal SVG chart, suitable for custom post-processing or styling. Us
 
 ## Variables
 
-Same as [`getChartSvg`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg) -- takes `GetChartSvgInput`:
+Same as [`getChartSvg`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg) -- takes `GetChartSvgInput`:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -2235,7 +2235,7 @@ Same as [`getChartSvg`](https://docs.intuition.systems/docs/graphql-api/queries/
 title: "Get Chart SVG"
 description: "Get chart rendered as SVG"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg"
 ---
 
 # Get Chart SVG
@@ -2261,7 +2261,7 @@ The query takes a single `input` object of type `GetChartSvgInput`:
 title: "Chart Operations"
 description: "Generate charts as JSON or SVG format"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/charts/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/charts/overview"
 ---
 
 # Chart Operations
@@ -2272,10 +2272,10 @@ The Intuition GraphQL API provides chart generation operations to create visuali
 
 | Operation | Description |
 |-----------|-------------|
-| [`getChartJson`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-json) | Get chart data as structured JSON |
-| [`getChartRawJson`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-json) | Get raw chart JSON data |
-| [`getChartSvg`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg) | Get chart rendered as SVG |
-| [`getChartRawSvg`](https://docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-svg) | Get raw SVG chart data |
+| [`getChartJson`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-json) | Get chart data as structured JSON |
+| [`getChartRawJson`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-json) | Get raw chart JSON data |
+| [`getChartSvg`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-svg) | Get chart rendered as SVG |
+| [`getChartRawSvg`](https://www.docs.intuition.systems/docs/graphql-api/queries/charts/chart-raw-svg) | Get raw SVG chart data |
 
 ## Use Cases
 
@@ -2291,7 +2291,7 @@ Embed generated charts directly in dashboards:
 title: "Aggregate Events"
 description: "Aggregate statistics for blockchain events"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/events/aggregate-events"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/events/aggregate-events"
 ---
 
 # Aggregate Events
@@ -2310,14 +2310,14 @@ Query aggregate statistics for blockchain events.
 
 ## Related
 
-- [List Events](https://docs.intuition.systems/docs/graphql-api/queries/events/list-events) - Individual events
-- [Protocol Stats](https://docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats) - Higher-level statistics
+- [List Events](https://www.docs.intuition.systems/docs/graphql-api/queries/events/list-events) - Individual events
+- [Protocol Stats](https://www.docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats) - Higher-level statistics
 
 ---
 title: "List Events"
 description: "Query raw blockchain events with filtering"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/events/list-events"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/events/list-events"
 ---
 
 # List Events
@@ -2351,7 +2351,7 @@ Query raw blockchain events with filtering, sorting, and pagination.
 title: "Events Queries"
 description: "Query raw blockchain events from the Intuition protocol"
 last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/events/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/events/overview"
 ---
 
 # Events Queries
@@ -2362,8 +2362,8 @@ Query raw blockchain events emitted by the Intuition protocol contracts. Events 
 
 | Query | Description |
 |-------|-------------|
-| [`events`](https://docs.intuition.systems/docs/graphql-api/queries/events/list-events) | Query events with filtering and pagination |
-| [`events_aggregate`](https://docs.intuition.systems/docs/graphql-api/queries/events/aggregate-events) | Aggregate statistics for events |
+| [`events`](https://www.docs.intuition.systems/docs/graphql-api/queries/events/list-events) | Query events with filtering and pagination |
+| [`events_aggregate`](https://www.docs.intuition.systems/docs/graphql-api/queries/events/aggregate-events) | Aggregate statistics for events |
 
 ## What Are Events?
 
@@ -2387,7 +2387,7 @@ Events are blockchain log entries emitted by smart contracts. The Intuition inde
 title: "Account PnL Rank"
 description: "Query a single account's leaderboard rank and percentile"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/account-rank"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/account-rank"
 ---
 
 # Account PnL Rank
@@ -2417,7 +2417,7 @@ Look up a single account's leaderboard rank and percentile using `get_account_pn
 title: "Leaderboard Stats"
 description: "Query aggregate leaderboard statistics for the protocol"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/leaderboard-stats"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/leaderboard-stats"
 ---
 
 # Leaderboard Stats
@@ -2446,7 +2446,7 @@ Get aggregate protocol-level statistics using `get_pnl_leaderboard_stats`. Retur
 title: "Leaderboard Queries Overview"
 description: "Leaderboard queries for ranking accounts and vaults by PnL performance"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/overview"
 ---
 
 # Leaderboard Queries Overview
@@ -2459,15 +2459,15 @@ The Intuition GraphQL API provides leaderboard queries for ranking accounts and 
 
 | Operation | Description |
 |-----------|-------------|
-| [`get_pnl_leaderboard`](https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard) | Full PnL leaderboard with filtering and sorting |
-| [`get_pnl_leaderboard_period`](https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard#period-scoped) | Period-scoped PnL leaderboard with date range |
+| [`get_pnl_leaderboard`](https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard) | Full PnL leaderboard with filtering and sorting |
+| [`get_pnl_leaderboard_period`](https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard#period-scoped) | Period-scoped PnL leaderboard with date range |
 
 ### Vault Leaderboard
 
 | Operation | Description |
 |-----------|-------------|
-| [`get_vault_leaderboard`](https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard) | Vault-level leaderboard filtered by term and curve |
-| [`get_pnl_leaderboard_period`](https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard#period-scoped) | Period-scoped leaderboard with date range (use `p_term_id`/`p_curve_id` for vault scoping) |
+| [`get_vault_leaderboard`](https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard) | Vault-level leaderboard filtered by term and curve |
+| [`get_pnl_leaderboard_period`](https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard#period-scoped) | Period-scoped leaderboard with date range (use `p_term_id`/`p_curve_id` for vault scoping) |
 
 ### Account Rank & Stats
 
@@ -2477,7 +2477,7 @@ The Intuition GraphQL API provides leaderboard queries for ranking accounts and 
 title: "PnL Leaderboard"
 description: "Query the PnL leaderboard to rank accounts by trading performance"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard"
 ---
 
 # PnL Leaderboard
@@ -2503,12 +2503,12 @@ Rank accounts by PnL performance using `get_pnl_leaderboard` and `get_pnl_leader
 title: "Vault Leaderboard"
 description: "Query vault-level leaderboard rankings by PnL performance"
 last_updated: "2026-04-01T08:45:01-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/vault-leaderboard"
 ---
 
 # Vault Leaderboard
 
-Rank accounts within specific vaults using `get_vault_leaderboard` and `get_pnl_leaderboard_period`. Both return `pnl_leaderboard_entry` rows (same schema as the [PnL Leaderboard](https://docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard)).
+Rank accounts within specific vaults using `get_vault_leaderboard` and `get_pnl_leaderboard_period`. Both return `pnl_leaderboard_entry` rows (same schema as the [PnL Leaderboard](https://www.docs.intuition.systems/docs/graphql-api/queries/leaderboard/pnl-leaderboard)).
 
 ## Vault Leaderboard - Query Structure
 
@@ -2528,7 +2528,7 @@ Rank accounts within specific vaults using `get_vault_leaderboard` and `get_pnl_
 title: "Account PnL Chart"
 description: "Query historical Profit and Loss data for charting"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-chart"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-chart"
 ---
 
 # Account PnL Chart
@@ -2553,7 +2553,7 @@ The query takes a single `input` object:
 title: "Account PnL Current"
 description: "Query current Profit and Loss snapshot for an account"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-current"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-current"
 ---
 
 # Account PnL Current
@@ -2583,7 +2583,7 @@ The query takes a single `input` object:
 title: "Account PnL Realized"
 description: "Query realized Profit and Loss data for an account"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-realized"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-realized"
 ---
 
 # Account PnL Realized
@@ -2613,7 +2613,7 @@ The query takes a single `input` object:
 title: "PnL Queries Overview"
 description: "Profit and Loss (PnL) queries for tracking account and position performance"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/pnl/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/overview"
 ---
 
 # PnL Queries Overview
@@ -2626,9 +2626,9 @@ The Intuition GraphQL API provides Profit and Loss (PnL) queries to track portfo
 
 | Operation | Description |
 |-----------|-------------|
-| [`getAccountPnlCurrent`](https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-current) | Current account PnL snapshot with equity value, net invested, and unrealized gains |
-| [`getAccountPnlChart`](https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-chart) | Account PnL time-series data with configurable intervals |
-| [`getAccountPnlRealized`](https://docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-realized) | Realized PnL data for an account over a time range |
+| [`getAccountPnlCurrent`](https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-current) | Current account PnL snapshot with equity value, net invested, and unrealized gains |
+| [`getAccountPnlChart`](https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-chart) | Account PnL time-series data with configurable intervals |
+| [`getAccountPnlRealized`](https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/account-pnl-realized) | Realized PnL data for an account over a time range |
 
 [... see full docs for complete content]
 
@@ -2636,7 +2636,7 @@ The Intuition GraphQL API provides Profit and Loss (PnL) queries to track portfo
 title: "Position PnL Chart"
 description: "Query historical Profit and Loss data for a specific position"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/pnl/position-pnl-chart"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/pnl/position-pnl-chart"
 ---
 
 # Position PnL Chart
@@ -2661,7 +2661,7 @@ The query takes a single `input` object:
 title: "Search Queries"
 description: "Search atoms, terms, and positions"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/search/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/search/overview"
 ---
 
 # Search Queries
@@ -2672,9 +2672,9 @@ Search the Intuition knowledge graph for atoms, terms, and positions using text-
 
 | Query | Description |
 |-------|-------------|
-| [`search_term`](https://docs.intuition.systems/docs/graphql-api/queries/search/search-term) | Search atoms and terms by text |
-| [`search_term_from_following`](https://docs.intuition.systems/docs/graphql-api/queries/search/search-from-following) | Search within followed accounts' activity |
-| [`search_positions_on_subject`](https://docs.intuition.systems/docs/graphql-api/queries/search/search-positions) | Find positions related to a subject |
+| [`search_term`](https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-term) | Search atoms and terms by text |
+| [`search_term_from_following`](https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-from-following) | Search within followed accounts' activity |
+| [`search_positions_on_subject`](https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-positions) | Find positions related to a subject |
 
 ## Quick Start
 
@@ -2687,7 +2687,7 @@ Search the Intuition knowledge graph for atoms, terms, and positions using text-
 
 ## Related Documentation
 
-- [Search Term](https://docs.intuition.systems/docs/graphql-api/queries/search/search-term) - Basic search
+- [Search Term](https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-term) - Basic search
 
 [... see full docs for complete content]
 
@@ -2695,7 +2695,7 @@ Search the Intuition knowledge graph for atoms, terms, and positions using text-
 title: "Search from Following"
 description: "Search within followed accounts' activity"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/search/search-from-following"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-from-following"
 ---
 
 # Search from Following
@@ -2722,14 +2722,14 @@ Search prioritizing content from your network:
 
 ## Related
 
-- [Search Term](https://docs.intuition.systems/docs/graphql-api/queries/search/search-term) - Global search
-- [Following](https://docs.intuition.systems/docs/graphql-api/queries/accounts/following) - Following relationships
+- [Search Term](https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-term) - Global search
+- [Following](https://www.docs.intuition.systems/docs/graphql-api/queries/accounts/following) - Following relationships
 
 ---
 title: "Search Positions on Subject"
 description: "Search positions on a specific subject"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/search/search-positions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-positions"
 ---
 
 # Search Positions on Subject
@@ -2752,7 +2752,7 @@ Search for positions (stakes) related to a specific subject. This function takes
 title: "Search Term"
 description: "Search atoms and terms by text"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/search/search-term"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/search/search-term"
 ---
 
 # Search Term
@@ -2783,7 +2783,7 @@ The function returns `terms` rows. Metadata fields like `label`, `image`, and `c
 title: "Aggregate Signals"
 description: "Aggregate statistics for signals"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/signals/aggregate-signals"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/signals/aggregate-signals"
 ---
 
 # Aggregate Signals
@@ -2818,7 +2818,7 @@ Query aggregate statistics for signals including counts, sums, and averages.
 title: "List Signals"
 description: "Query signals (deposits/redemptions) with filtering and pagination"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/signals/list-signals"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/signals/list-signals"
 ---
 
 # List Signals
@@ -2850,7 +2850,7 @@ Query deposit and redemption signals with rich filtering, sorting, and paginatio
 title: "Signals Queries"
 description: "Query deposit and redemption signals with rich context"
 last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/signals/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/signals/overview"
 ---
 
 # Signals Queries
@@ -2861,9 +2861,9 @@ Signals represent deposit and redemption events in the Intuition protocol. Unlik
 
 | Query | Description |
 |-------|-------------|
-| [`signals`](https://docs.intuition.systems/docs/graphql-api/queries/signals/list-signals) | Query signals with filtering and pagination |
-| [`signals_aggregate`](https://docs.intuition.systems/docs/graphql-api/queries/signals/aggregate-signals) | Aggregate statistics for signals |
-| [`signals_from_following`](https://docs.intuition.systems/docs/graphql-api/queries/signals/signals-from-following) | Query signals from followed accounts |
+| [`signals`](https://www.docs.intuition.systems/docs/graphql-api/queries/signals/list-signals) | Query signals with filtering and pagination |
+| [`signals_aggregate`](https://www.docs.intuition.systems/docs/graphql-api/queries/signals/aggregate-signals) | Aggregate statistics for signals |
+| [`signals_from_following`](https://www.docs.intuition.systems/docs/graphql-api/queries/signals/signals-from-following) | Query signals from followed accounts |
 
 ## What Are Signals?
 
@@ -2880,7 +2880,7 @@ Each signal includes:
 title: "Signals from Following"
 description: "Query signals from accounts you follow"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/signals/signals-from-following"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/signals/signals-from-following"
 ---
 
 # Signals from Following
@@ -2909,7 +2909,7 @@ Query signals (deposits and redemptions) from accounts that a specific user foll
 title: "Fee Accruals"
 description: "Query protocol fee accrual records by epoch"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/stats/fee-accruals"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/stats/fee-accruals"
 ---
 
 # Fee Accruals
@@ -2934,7 +2934,7 @@ Query protocol fee accrual records. Fee accruals track protocol fees accumulated
 title: "Fee Transfers"
 description: "Query protocol fee transfer events"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/stats/fee-transfers"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/stats/fee-transfers"
 ---
 
 # Fee Transfers
@@ -2963,7 +2963,7 @@ Query protocol fee transfers - the fees collected by the protocol on each transa
 title: "Protocol Stats Queries"
 description: "Query protocol-wide statistics and fee transfers"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/stats/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/stats/overview"
 ---
 
 # Protocol Stats Queries
@@ -2974,9 +2974,9 @@ Query protocol-wide statistics including total value locked (TVL), fee transfers
 
 | Query | Description |
 |-------|-------------|
-| [`stats`](https://docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats) | Protocol-wide statistics and metrics |
-| [`fee_transfers`](https://docs.intuition.systems/docs/graphql-api/queries/stats/fee-transfers) | Protocol fee transfer events |
-| [`protocol_fee_accruals`](https://docs.intuition.systems/docs/graphql-api/queries/stats/fee-accruals) | Protocol fee accruals by epoch |
+| [`stats`](https://www.docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats) | Protocol-wide statistics and metrics |
+| [`fee_transfers`](https://www.docs.intuition.systems/docs/graphql-api/queries/stats/fee-transfers) | Protocol fee transfer events |
+| [`protocol_fee_accruals`](https://www.docs.intuition.systems/docs/graphql-api/queries/stats/fee-accruals) | Protocol fee accruals by epoch |
 
 ## Quick Start
 
@@ -2996,7 +2996,7 @@ Query protocol-wide statistics including total value locked (TVL), fee transfers
 title: "Protocol Statistics"
 description: "Query protocol-wide statistics and metrics"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/stats/protocol-stats"
 ---
 
 # Protocol Statistics
@@ -3023,7 +3023,7 @@ Query aggregate statistics for the entire Intuition protocol.
 title: "Counter Triples"
 description: "Query opposing triple positions"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/counter-triples"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/counter-triples"
 ---
 
 # Counter Triples
@@ -3072,7 +3072,7 @@ Query triples along with their counter (opposing) triples to see both sides of a
 title: "Filter by Predicate-Object"
 description: "Query predicate-object aggregations and collections"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/filter-by-predicate-object"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/filter-by-predicate-object"
 ---
 
 # Filter by Predicate-Object
@@ -3114,7 +3114,7 @@ Use the denormalized `predicate_objects` table to efficiently query pre-aggregat
 title: "Filter Triples by Subject"
 description: "Find all triples with a specific atom as subject"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/filter-by-subject"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/filter-by-subject"
 ---
 
 # Filter Triples by Subject
@@ -3157,7 +3157,7 @@ Query all triples where a specific atom is the subject.
 title: "Nested Triple Queries"
 description: "Query complex nested triple relationships"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/nested-queries"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/nested-queries"
 ---
 
 # Nested Triple Queries
@@ -3177,7 +3177,7 @@ Query triples with nested relationships to explore the knowledge graph.
 title: "Single Triple Query"
 description: "Fetch individual triple details by term ID"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/single-triple"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/single-triple"
 ---
 
 # Single Triple Query
@@ -3220,7 +3220,7 @@ Fetch detailed information about a specific triple using its term ID.
 title: "Subject Predicates"
 description: "Query subject-predicate relationship aggregates"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/subject-predicates"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/subject-predicates"
 ---
 
 # Subject Predicates
@@ -3244,7 +3244,7 @@ Query aggregated subject-predicate pairs across the knowledge graph. Each record
 title: "Triple Terms"
 description: "Query triple-term relationship data with aggregate stats"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/triple-terms"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/triple-terms"
 ---
 
 # Triple Terms
@@ -3269,7 +3269,7 @@ Query the `triple_term` view to get aggregate statistics for triple-term pairs. 
 title: "Triple Vaults"
 description: "Query vault-level data for triples including market cap and position counts"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/triples/triple-vaults"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/triples/triple-vaults"
 ---
 
 # Triple Vaults
@@ -3294,7 +3294,7 @@ Query the `triple_vault` view to get vault-level data for triples, including mar
 title: "Deposits & Redemptions"
 description: "Query deposit and redemption transaction history"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/deposits-redemptions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/deposits-redemptions"
 ---
 
 # Deposits & Redemptions
@@ -3314,7 +3314,7 @@ Query transaction history for deposits and redemptions.
 title: "Position Changes"
 description: "Track position change history with daily and hourly aggregates"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/position-changes"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/position-changes"
 ---
 
 # Position Changes
@@ -3341,7 +3341,7 @@ Track individual position changes and view pre-aggregated daily/hourly summaries
 title: "Positions with Value"
 description: "Query positions enriched with computed PnL and value data"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/positions-with-value"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/positions-with-value"
 ---
 
 # Positions with Value
@@ -3366,7 +3366,7 @@ Query positions enriched with computed value fields including PnL, redeemable as
 title: "Share Price Changes"
 description: "Track share price changes over time"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/share-price-changes"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/share-price-changes"
 ---
 
 # Share Price Changes
@@ -3386,7 +3386,7 @@ Track how share prices change over time.
 title: "Top Vaults"
 description: "Query top vaults by market cap and activity"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/top-vaults"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/top-vaults"
 ---
 
 # Top Vaults
@@ -3430,7 +3430,7 @@ Query top vaults ranked by market cap, position count, or other metrics.
 title: "User Positions"
 description: "Query user positions in vaults"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/user-positions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/user-positions"
 ---
 
 # User Positions
@@ -3474,7 +3474,7 @@ Query all positions held by a specific account.
 title: "Vault Details"
 description: "Query vault statistics and information"
 last_updated: "2026-04-01T11:08:48-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/queries/vaults/vault-details"
+source: "https://www.docs.intuition.systems/docs/graphql-api/queries/vaults/vault-details"
 ---
 
 # Vault Details
@@ -3519,7 +3519,7 @@ Fetch comprehensive vault statistics including shares, assets, price, and positi
 title: "Reads"
 description: "Guide to read data using GraphQL queries in the Intuition API"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/reads"
+source: "https://www.docs.intuition.systems/docs/graphql-api/reads"
 ---
 
 # Reads
@@ -3538,7 +3538,7 @@ This documentation will be split into sections by primitive, such as `Atoms`, `T
 title: "Subscriptions Overview"
 description: "Real-time subscriptions with cursor-based streaming"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/subscriptions/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/subscriptions/overview"
 ---
 
 # Subscriptions Overview
@@ -3578,7 +3578,7 @@ The API provides streaming subscriptions for all major entities:
 title: "Price Updates"
 description: "Subscribe to share price changes in real-time"
 last_updated: "2026-02-28T21:52:51-05:00"
-source: "https://docs.intuition.systems/docs/graphql-api/subscriptions/price-updates"
+source: "https://www.docs.intuition.systems/docs/graphql-api/subscriptions/price-updates"
 ---
 
 # Price Updates
@@ -3600,7 +3600,7 @@ Subscribe to real-time share price changes.
 title: "Real-Time Positions"
 description: "Subscribe to position changes in real-time"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/graphql-api/subscriptions/real-time-positions"
+source: "https://www.docs.intuition.systems/docs/graphql-api/subscriptions/real-time-positions"
 ---
 
 # Real-Time Positions
@@ -3622,7 +3622,7 @@ Subscribe to position changes for live portfolio tracking.
 title: "GraphQL API Use Cases"
 description: "Real-world examples and step-by-step tutorials to use the Intuition GraphQL API"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/use-cases/overview"
+source: "https://www.docs.intuition.systems/docs/graphql-api/use-cases/overview"
 ---
 
 # GraphQL API Use Cases
@@ -3633,26 +3633,26 @@ This section contains practical, step-by-step tutorials for common use cases whe
 
 Select a use case above to see detailed step-by-step implementation guides.
 
-  [Finding the Top dApps on Coinbase Query and rank decentralized applications based on market data.](https://docs.intuition.systems/docs/tutorials/queries/finding-top-dapps-on-coinbase)
+  [Finding the Top dApps on Coinbase Query and rank decentralized applications based on market data.](https://www.docs.intuition.systems/docs/tutorials/queries/finding-top-dapps-on-coinbase)
 
-  [Discovering the Most Trusted Accounts Find highly trusted accounts based on stake and activity.](https://docs.intuition.systems/docs/tutorials/queries/discovering-most-trusted-accounts)
+  [Discovering the Most Trusted Accounts Find highly trusted accounts based on stake and activity.](https://www.docs.intuition.systems/docs/tutorials/queries/discovering-most-trusted-accounts)
 
-  [Building User Activity Feeds Create personalized activity streams for users.](https://docs.intuition.systems/docs/tutorials/queries/building-user-activity-feeds)
+  [Building User Activity Feeds Create personalized activity streams for users.](https://www.docs.intuition.systems/docs/tutorials/queries/building-user-activity-feeds)
 
-  [Finding Related Claims Discover linked triples and relationship patterns.](https://docs.intuition.systems/docs/tutorials/queries/finding-related-claims)
+  [Finding Related Claims Discover linked triples and relationship patterns.](https://www.docs.intuition.systems/docs/tutorials/queries/finding-related-claims)
 
 ---
 title: "Writes"
 description: "Guide to write data using GraphQL mutations in the Intuition API"
 last_updated: "2026-06-25T17:24:12-04:00"
-source: "https://docs.intuition.systems/docs/graphql-api/writes"
+source: "https://www.docs.intuition.systems/docs/graphql-api/writes"
 ---
 
 # Writes
 
 ## Understanding Mutations vs Smart Contract Operations
 
-The Intuition GraphQL API provides mutations for **off-chain operations** like uploading metadata to IPFS. For **on-chain operations** like creating atoms, triples, and positions, you must use the [Intuition SDK](https://docs.intuition.systems/docs/intuition-sdk/installation-and-setup) or interact directly with the smart contracts.
+The Intuition GraphQL API provides mutations for **off-chain operations** like uploading metadata to IPFS. For **on-chain operations** like creating atoms, triples, and positions, you must use the [Intuition SDK](https://www.docs.intuition.systems/docs/intuition-sdk/installation-and-setup) or interact directly with the smart contracts.
 
 Pinning mutations are served from the public gated endpoint, `https://pin.intuition.systems/v1/graphql`, not the read endpoint. Send your Intuition pin API key in an `apikey` request header from a trusted server runtime.
 
@@ -3670,7 +3670,7 @@ Without a GraphQL client, send the same header with `fetch`:
 title: "Introduction"
 description: "Introduction to Intuition - the decentralized protocol for building the world's first open, semantic, and token-curated knowledge graph"
 last_updated: "2026-06-03T14:13:55-04:00"
-source: "https://docs.intuition.systems/docs"
+source: "https://www.docs.intuition.systems/docs"
 ---
 
 # Introduction
@@ -3688,7 +3688,7 @@ While blockchains have historically decentralized money, **Intuition decentraliz
 title: "Create Atom"
 description: "Learn how to create atoms and manage their associated vaults"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/create-atom"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/create-atom"
 ---
 
 # Create Atom
@@ -3697,7 +3697,7 @@ Atoms are created through the deployed `MultiVault.createAtoms` entry point. Alt
 
 ## Prerequisites
 
-Complete the client and contract-address setup in the [Overview](https://docs.intuition.systems/docs/interaction-guide/overview) guide. The examples below expect a `publicClient`, a connected `walletClient`, and the deployed MultiVault `address` for the selected Intuition network.
+Complete the client and contract-address setup in the [Overview](https://www.docs.intuition.systems/docs/interaction-guide/overview) guide. The examples below expect a `publicClient`, a connected `walletClient`, and the deployed MultiVault `address` for the selected Intuition network.
 
 ## Cost Semantics
 
@@ -3711,7 +3711,7 @@ The value assigned to one atom is:
 title: "Create Triple"
 description: "Learn how to create triples and manage their relationships"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/create-triple"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/create-triple"
 ---
 
 # Create Triple
@@ -3720,7 +3720,7 @@ Creating triples in the Intuition protocol involves establishing relationships b
 
 ## Prerequisites
 
-This implementation guide assumes that you've completed the setup steps in the [Overview](https://docs.intuition.systems/docs/interaction-guide/overview) guide and have existing atoms to work with.
+This implementation guide assumes that you've completed the setup steps in the [Overview](https://www.docs.intuition.systems/docs/interaction-guide/overview) guide and have existing atoms to work with.
 
 ## Implementation
 
@@ -3743,7 +3743,7 @@ const hash = await walletClient.writeContract(createTripleConfig)`}
 title: "Deposit & Return"
 description: "Manage deposits and withdrawals from vaults with proper fee handling"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/deposit-return"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/deposit-return"
 ---
 
 # Deposit & Return
@@ -3752,7 +3752,7 @@ Managing deposits and withdrawals from vaults in the Intuition protocol involves
 
 ## Prerequisites
 
-This implementation guide assumes that you've completed the setup steps in the [Overview](https://docs.intuition.systems/docs/interaction-guide/overview) guide. Steps for creating the `createMultivaultContract` and the `publicClient` referenced in this implementation example can be found in the overview.
+This implementation guide assumes that you've completed the setup steps in the [Overview](https://www.docs.intuition.systems/docs/interaction-guide/overview) guide. Steps for creating the `createMultivaultContract` and the `publicClient` referenced in this implementation example can be found in the overview.
 
 ## Implementation
 
@@ -3772,18 +3772,18 @@ const depositConfig = {
 title: "Integrate FeeProxy"
 description: "Register as a FeeProxy affiliate, check a user's readiness, and route deposits and atom or triple creation through FeeProxy with the Intuition SDK"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/fee-proxy-integration"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/fee-proxy-integration"
 ---
 
 # Integrate FeeProxy
 
-This guide takes an app from zero to its first fee-earning deposit through [FeeProxy](https://docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy):
+This guide takes an app from zero to its first fee-earning deposit through [FeeProxy](https://www.docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy):
 
 1. Register the app as an affiliate.
 2. Check what the user still needs, and send the MultiVault approval.
 3. Quote the fee and deposit through FeeProxy.
 
-It also covers creating atoms and triples through FeeProxy, reading your affiliate stats, and refund recovery. Read the [FeeProxy contract page](https://docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy) first for the fee model and the rules each call enforces.
+It also covers creating atoms and triples through FeeProxy, reading your affiliate stats, and refund recovery. Read the [FeeProxy contract page](https://www.docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy) first for the fee model and the rules each call enforces.
 
 [... see full docs for complete content]
 
@@ -3791,7 +3791,7 @@ It also covers creating atoms and triples through FeeProxy, reading your affilia
 title: "Contract Interactions Overview"
 description: "Introduction to Intuition contract interactions and smart contract operations"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/overview"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/overview"
 ---
 
 # Contract Interactions Overview
@@ -3820,7 +3820,7 @@ Access global protocol configuration including fee structures and minimum deposi
 title: "Retrieve Vault Details"
 description: "Get comprehensive vault information including assets, prices, and positions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/interaction-guide/retrieve-vault-details"
+source: "https://www.docs.intuition.systems/docs/interaction-guide/retrieve-vault-details"
 ---
 
 # Retrieve Vault Details
@@ -3837,7 +3837,7 @@ We utilize multicall operations that batch multiple read-only contract calls int
 title: "System Architecture"
 description: "Overview of Intuition's technical architecture and design principles"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/architecture"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/architecture"
 ---
 
 # System Architecture
@@ -3869,7 +3869,7 @@ Intuition is built as a multi-layer system:
 title: "Bonding Curves"
 description: "How bonding curves create markets for knowledge"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/economics/bonding-curves"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/economics/bonding-curves"
 ---
 
 # Bonding Curves
@@ -3897,7 +3897,7 @@ A bonding curve is a mathematical function that defines the relationship between
 title: "Fees and Rewards"
 description: "Understanding fee structure and reward mechanisms"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/economics/fees-and-rewards"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/economics/fees-and-rewards"
 ---
 
 # Fees and Rewards
@@ -3926,7 +3926,7 @@ Economic incentives motivate meaningful contributions:
 title: "Incentive Design"
 description: "How economics drive consensus and reduce fragmentation"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/economics/incentive-design"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/economics/incentive-design"
 ---
 
 # Incentive Design
@@ -3943,7 +3943,7 @@ In many systems, user-generated tags and classifications, known as **folksonomie
 title: "Economics Overview"
 description: "Understanding Intuition's token-curated knowledge graph economics"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/economics"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/economics"
 ---
 
 # Economics Overview
@@ -3962,7 +3962,7 @@ At the core are Atoms (entities) and Triples (relationships). As users publish, 
 title: "$TRUST Tokenomics"
 description: "Understanding the $TRUST token distribution and utility"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/economics/tokenomics"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/economics/tokenomics"
 ---
 
 # $TRUST Tokenomics
@@ -3988,7 +3988,7 @@ The $TRUST token serves as the fundamental economic unit within Intuition, enabl
 title: "Atom Best Practices"
 description: "Patterns and guidelines for creating high-quality, reusable Atoms in the Intuition ecosystem"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/best-practices"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/best-practices"
 ---
 
 # Atom Best Practices
@@ -4020,7 +4020,7 @@ Before creating new Atoms, search for existing canonical Atoms:
 title: "Atom Fundamentals"
 description: "Understanding Atoms - the fundamental units of data in the Intuition knowledge graph"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals"
 ---
 
 # Atom Fundamentals
@@ -4039,7 +4039,7 @@ A system facilitating the arrival at social consensus around globally persistent
 title: "Atom Structuring"
 description: "Advanced techniques for structuring Atoms effectively in the Intuition knowledge graph"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/structuring"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/structuring"
 ---
 
 # Atom Structuring
@@ -4064,7 +4064,7 @@ Problems with this approach:
 title: "Capturing Signal"
 description: "Advanced techniques for capturing and interpreting signal in the knowledge graph"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Signals/capturing"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Signals/capturing"
 ---
 
 # Capturing Signal
@@ -4097,7 +4097,7 @@ Higher TVL generally indicates:
 title: "Signal Fundamentals"
 description: "Understanding Signals - the trust and consensus layer of the knowledge graph"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals"
 ---
 
 # Signal Fundamentals
@@ -4114,7 +4114,7 @@ Signal, in the context of Intuition, refers to any action or indication that exp
 title: "Signal Rewards"
 description: "Understanding fee structures and reward distribution for signal participants"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Signals/rewards"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Signals/rewards"
 ---
 
 # Signal Rewards
@@ -4147,7 +4147,7 @@ A portion of fees goes to:
 title: "Triple Fundamentals"
 description: "Understanding Triples - semantic relationships that form the knowledge graph"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals"
 ---
 
 # Triple Fundamentals
@@ -4164,7 +4164,7 @@ A Triple is a fundamental data structure that expresses relationships between At
 title: "Nested Triples: Meta-Claims & Context"
 description: "Creating meta-claims and context through nested Triple structures"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/nested-triples"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/nested-triples"
 ---
 
 # Nested Triples: Meta-Claims & Context
@@ -4181,7 +4181,7 @@ Think of it as linguistic compression—instead of repeatedly expressing complex
 title: "Triple Structuring"
 description: "Advanced techniques for structuring effective Triples in the knowledge graph"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/structuring"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/structuring"
 ---
 
 # Triple Structuring
@@ -4221,7 +4221,7 @@ Establish hierarchical or categorical relationships.
 title: "Primitives Overview"
 description: "Understanding Intuition's core primitives - Atoms, Triples, and Signals - the building blocks of a decentralized knowledge graph"
 last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/primitives"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/primitives"
 ---
 
 # Primitives Overview
@@ -4240,7 +4240,7 @@ The basic entities or identifiers - unique decentralized identifiers for everyth
 title: "Trust Mechanisms Overview"
 description: "Understanding how trust and attestation work in the Intuition ecosystem"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-concepts/trust-mechanisms"
+source: "https://www.docs.intuition.systems/docs/intuition-concepts/trust-mechanisms"
 ---
 
 # Trust Mechanisms Overview
@@ -4269,7 +4269,7 @@ Direct attestations through staking:
 title: "Intuition Network"
 description: "Intuition Network architecture and infrastructure"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-network"
+source: "https://www.docs.intuition.systems/docs/intuition-network"
 ---
 
 # Intuition Network
@@ -4298,7 +4298,7 @@ Intuition leverages a multi-layer architecture designed for performance, cost-ef
 title: "Intuition Mainnet"
 description: "Welcome to the Intuition Mainnet — the live Intuition network for building on the knowledge graph."
 last_updated: "2026-06-22T14:32:12-04:00"
-source: "https://docs.intuition.systems/docs/intuition-network/mainnet"
+source: "https://www.docs.intuition.systems/docs/intuition-network/mainnet"
 ---
 
 # Intuition Mainnet
@@ -4327,7 +4327,7 @@ Visit the Intuition Mainnet Hub at:
 title: "Powered By Caldera"
 description: "The Intuition Network is powered by Caldera's Metalayer, a cross-chain infrastructure that enables seamless asset transfers between different blockchain networks."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-network/powered-by-caldera"
+source: "https://www.docs.intuition.systems/docs/intuition-network/powered-by-caldera"
 ---
 
 # Powered By Caldera
@@ -4352,7 +4352,7 @@ The Metalayer is Caldera's innovative cross-chain infrastructure that enables:
 title: "Remote Procedure Call (RPC)"
 description: "The Intuition RPC (Remote Procedure Call) service provides programmatic access to the Intuition network."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-network/rpc"
+source: "https://www.docs.intuition.systems/docs/intuition-network/rpc"
 ---
 
 # Remote Procedure Call (RPC)
@@ -4392,7 +4392,7 @@ RPC access requires authentication for production use:
 title: "Intuition Testnet"
 description: "Welcome to the Intuition Testnet - your development and testing environment for building on the Intuition Network."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-network/testnet"
+source: "https://www.docs.intuition.systems/docs/intuition-network/testnet"
 ---
 
 # Intuition Testnet
@@ -4420,7 +4420,7 @@ Intuition leverages **Caldera's Metalayer** infrastructure to provide seamless c
 title: "Run on Kubernetes Cluster"
 description: "A comprehensive Kubernetes-based deployment infrastructure for blockchain indexing and data services, managed with ArgoCD and Terraform."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-node/kubernetes"
+source: "https://www.docs.intuition.systems/docs/intuition-node/kubernetes"
 ---
 
 # Run on Kubernetes Cluster
@@ -4451,7 +4451,7 @@ This project deploys a complete blockchain indexing platform on Google Cloud Pla
 title: "Local Development Setup"
 description: "Set up your local environment for developing and testing Intuition node services."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-node/local-setup"
+source: "https://www.docs.intuition.systems/docs/intuition-node/local-setup"
 ---
 
 # Local Development Setup
@@ -4470,7 +4470,7 @@ Create local test data:
 title: "Overview"
 description: "Learn how to set up and run your own Intuition node to participate in the network using the official Rust implementation."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-node/overview"
+source: "https://www.docs.intuition.systems/docs/intuition-node/overview"
 ---
 
 # Overview
@@ -4491,7 +4491,7 @@ Running an Intuition node requires Docker, Rust toolchain, and proper environmen
 ---
 title: "Run an Intuition Node"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-node/run-an-intuition-node"
+source: "https://www.docs.intuition.systems/docs/intuition-node/run-an-intuition-node"
 ---
 
 # Run an Intuition Node
@@ -4539,7 +4539,7 @@ The system includes comprehensive logging capabilities:
 title: "Rust Backend"
 description: "The `intuition-rs` repository is organized as a Rust workspace, which provides several key benefits:"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/intuition-node/rust-backend"
+source: "https://www.docs.intuition.systems/docs/intuition-node/rust-backend"
 ---
 
 # Rust Backend
@@ -4566,12 +4566,12 @@ The workspace is structured into logical layers:
 title: "Working with Atoms"
 description: "Create and query atoms using the SDK"
 last_updated: "2026-08-05T22:31:29-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/atoms-guide"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide"
 ---
 
 # Working with Atoms
 
-**Conceptual overview:** [Atoms Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
+**Conceptual overview:** [Atoms Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
 
 Atoms are unique identifiers for any entity—people, concepts, smart contracts, or data. This guide covers all ways to create and query atoms using the SDK.
 
@@ -4581,8 +4581,8 @@ Atom creation helpers dynamically fetch and forward the required atom base cost.
 
 ## Table of Contents
 
-- [Creating from Strings](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-strings)
-- [Creating from Thing (JSON-LD)](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-thing)
+- [Creating from Strings](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-strings)
+- [Creating from Thing (JSON-LD)](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-thing)
 
 [... see full docs for complete content]
 
@@ -4590,7 +4590,7 @@ Atom creation helpers dynamically fetch and forward the required atom base cost.
 title: "Example: Batch Create Ethereum Accounts"
 description: "Create multiple identity atoms from Ethereum addresses in one transaction"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/batch-ethereum-accounts"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/batch-ethereum-accounts"
 ---
 
 # Example: Batch Create Ethereum Accounts
@@ -4603,14 +4603,14 @@ This example demonstrates creating multiple identity atoms from Ethereum address
 
 ## See Also
 
-- [batchCreateAtomsFromEthereumAccounts](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
-- [Batch Creation Guide](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [batchCreateAtomsFromEthereumAccounts](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [Batch Creation Guide](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
 
 ---
 title: "Example: Bulk Sync with Cost Estimation"
 description: "Use the experimental sync function to estimate costs for bulk operations"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/bulk-sync-cost-estimation"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/bulk-sync-cost-estimation"
 ---
 
 # Example: Bulk Sync with Cost Estimation
@@ -4624,13 +4624,13 @@ This example demonstrates using the experimental `sync` function to estimate cos
 ## See Also
 
 - sync Function (Experimental)
-- [Batch Creation](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [Batch Creation](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
 
 ---
 title: "Example: Create Atom from String"
 description: "Complete example of creating an atom from a text string"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/create-atom-from-string"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/create-atom-from-string"
 ---
 
 # Example: Create Atom from String
@@ -4647,15 +4647,15 @@ SDK reads default to the mainnet GraphQL API, so the example explicitly selects 
 
 ## See Also
 
-- [createAtomFromString](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
-- [getAtomDetails](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
-- [Quick Start Guide](https://docs.intuition.systems/docs/intuition-sdk/quick-start)
+- [createAtomFromString](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [getAtomDetails](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [Quick Start Guide](https://www.docs.intuition.systems/docs/intuition-sdk/quick-start)
 
 ---
 title: "Example: Create Triple Statement"
 description: "Complete example of creating a subject-predicate-object triple"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/create-triple-statement"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/create-triple-statement"
 ---
 
 # Example: Create Triple Statement
@@ -4668,14 +4668,14 @@ SDK reads default to the mainnet GraphQL API. This example configures the testne
 
 ## See Also
 
-- [createTripleStatement](https://docs.intuition.systems/docs/intuition-sdk/triples-guide)
-- [Create Atom Example](https://docs.intuition.systems/docs/intuition-sdk/examples/create-atom-from-string)
+- [createTripleStatement](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide)
+- [Create Atom Example](https://www.docs.intuition.systems/docs/intuition-sdk/examples/create-atom-from-string)
 
 ---
 title: "Example: Deposit into Vault"
 description: "Deposit assets into an atom vault and receive shares"
 last_updated: "2026-06-30T11:21:44-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/deposit-into-vault"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/deposit-into-vault"
 ---
 
 # Example: Deposit into Vault
@@ -4686,15 +4686,15 @@ This example demonstrates depositing assets into a vault and tracking share bala
 
 ## See Also
 
-- [deposit](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide)
-- [Vault Queries](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide)
-- [Vault Previews](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide)
+- [deposit](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide)
+- [Vault Queries](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide)
+- [Vault Previews](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide)
 
 ---
 title: "Example: Find Existing Entities"
 description: "Search for existing atoms and triples before creating new ones"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/find-existing-entities"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/find-existing-entities"
 ---
 
 # Example: Find Existing Entities
@@ -4707,16 +4707,16 @@ SDK reads default to the mainnet GraphQL API. This flow both reads and writes on
 
 ## See Also
 
-- [findAtomIds](https://docs.intuition.systems/docs/intuition-sdk/search-guide)
-- [findTripleIds](https://docs.intuition.systems/docs/intuition-sdk/search-guide)
-- [calculateAtomId](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
-- [calculateTripleId](https://docs.intuition.systems/docs/intuition-sdk/triples-guide)
+- [findAtomIds](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide)
+- [findTripleIds](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide)
+- [calculateAtomId](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [calculateTripleId](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide)
 
 ---
 title: "Example: Global Search"
 description: "Search across atoms, accounts, triples, and collections"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/global-search"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/global-search"
 ---
 
 # Example: Global Search
@@ -4729,14 +4729,14 @@ SDK reads use the mainnet GraphQL API by default. The example selects `API_URL_D
 
 ## See Also
 
-- [globalSearch](https://docs.intuition.systems/docs/intuition-sdk/search-guide)
-- [getAtomDetails](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide)
+- [globalSearch](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide)
+- [getAtomDetails](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide)
 
 ---
 title: "Example: Thing IPFS Pinning"
 description: "Create rich entities with JSON-LD and automatic IPFS pinning"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/examples/thing-ipfs-pinning"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/examples/thing-ipfs-pinning"
 ---
 
 # Example: Thing IPFS Pinning
@@ -4749,15 +4749,15 @@ SDK reads default to the mainnet GraphQL API, so this testnet write-and-read flo
 
 ## See Also
 
-- [createAtomFromThing](https://docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-thing)
-- [pinThing](https://docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs)
-- [IPFS Integration](https://docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs)
+- [createAtomFromThing](https://www.docs.intuition.systems/docs/intuition-sdk/atoms-guide#creating-from-thing)
+- [pinThing](https://www.docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs)
+- [IPFS Integration](https://www.docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs)
 
 ---
 title: "Installation & Setup"
 description: "Install the Intuition SDK and configure your development environment"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/installation-and-setup"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/installation-and-setup"
 ---
 
 # Installation & Setup
@@ -4788,7 +4788,7 @@ For a complete list of `0xintuition/protocol` functions and interfaces, see the 
 title: "IPFS Pinning"
 description: "Pin metadata to IPFS using the Intuition pinning service or direct Pinata uploads"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/integrations/pinata-ipfs"
 ---
 
 # IPFS Pinning
@@ -4810,7 +4810,7 @@ The SDK supports two IPFS paths:
 title: "React Integration"
 description: "Integrate the Intuition SDK with React applications using Wagmi hooks"
 last_updated: "2026-08-05T22:31:29-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/integrations/react"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/integrations/react"
 ---
 
 # React Integration
@@ -4837,7 +4837,7 @@ Pass the exported Wagmi `config` into the provider component:
 title: "TanStack Query Integration"
 description: "Use the Intuition SDK with TanStack Query for optimized data fetching and caching"
 last_updated: "2026-08-05T22:31:29-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/integrations/tanstack-query"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/integrations/tanstack-query"
 ---
 
 # TanStack Query Integration
@@ -4858,7 +4858,7 @@ SDK read helpers use the mainnet GraphQL API by default. If the mutation hooks b
 title: "SDK Migration V1 to V2"
 description: "Migrating SDK from v1.5 to v2.0"
 last_updated: "2026-08-05T22:31:29-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/migration-guide"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/migration-guide"
 ---
 
 # SDK Migration V1 to V2
@@ -4884,7 +4884,7 @@ The core smart contract has been upgraded from `EthMultiVault` to `MultiVault`, 
 title: "Quick Start"
 description: "Create your first atom and triple with the Intuition SDK in minutes"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/quick-start"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/quick-start"
 ---
 
 # Quick Start
@@ -4920,7 +4920,7 @@ In this quick start guide, you'll:
 title: "Search and Discovery"
 description: "Search atoms, triples, and perform advanced queries"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/search-guide"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/search-guide"
 ---
 
 # Search and Discovery
@@ -4931,10 +4931,10 @@ SDK reads use mainnet by default. Configure the endpoint once at startup; use `A
 
 ## Table of Contents
 
-- [Global Search](https://docs.intuition.systems/docs/intuition-sdk/search-guide#global-search)
-- [Searching Atoms](https://docs.intuition.systems/docs/intuition-sdk/search-guide#searching-atoms)
-- [Searching Triples](https://docs.intuition.systems/docs/intuition-sdk/search-guide#searching-triples)
-- [Advanced Queries](https://docs.intuition.systems/docs/intuition-sdk/search-guide#advanced-queries)
+- [Global Search](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide#global-search)
+- [Searching Atoms](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide#searching-atoms)
+- [Searching Triples](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide#searching-triples)
+- [Advanced Queries](https://www.docs.intuition.systems/docs/intuition-sdk/search-guide#advanced-queries)
 
 ## Global Search
 
@@ -4954,12 +4954,12 @@ Search across all entity types (atoms, accounts, triples, collections) with a si
 title: "Working with Triples"
 description: "Create and query triples using the SDK"
 last_updated: "2026-08-04T16:59:15-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/triples-guide"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide"
 ---
 
 # Working with Triples
 
-**Conceptual overview:** [Triples Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
+**Conceptual overview:** [Triples Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
 
 Triples are subject-predicate-object statements that connect three atoms to form relationships in the knowledge graph. This guide covers all ways to create and query triples using the SDK.
 
@@ -4967,10 +4967,10 @@ SDK read helpers use the mainnet GraphQL API by default. The write examples on t
 
 ## Table of Contents
 
-- [Creating Triples](https://docs.intuition.systems/docs/intuition-sdk/triples-guide#creating-triples)
-- [Batch Creation](https://docs.intuition.systems/docs/intuition-sdk/triples-guide#batch-creation)
-- [Querying Triples](https://docs.intuition.systems/docs/intuition-sdk/triples-guide#querying-triples)
-- [Counter-Triples](https://docs.intuition.systems/docs/intuition-sdk/triples-guide#counter-triples)
+- [Creating Triples](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide#creating-triples)
+- [Batch Creation](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide#batch-creation)
+- [Querying Triples](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide#querying-triples)
+- [Counter-Triples](https://www.docs.intuition.systems/docs/intuition-sdk/triples-guide#counter-triples)
 
 ## Creating Triples
 
@@ -4986,21 +4986,21 @@ Create a triple (subject-predicate-object statement) connecting three atoms in a
 title: "Working with Vaults"
 description: "Deposit, redeem, and query vaults using the SDK"
 last_updated: "2026-08-04T11:57:57-04:00"
-source: "https://docs.intuition.systems/docs/intuition-sdk/vaults-guide"
+source: "https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide"
 ---
 
 # Working with Vaults
 
-**Conceptual overview:** [Signals Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals)
+**Conceptual overview:** [Signals Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals)
 
 Vaults enable staking on atoms and triples through bonding curve-based share pricing. This guide covers deposits, redemptions, queries, and preview operations.
 
 ## Table of Contents
 
-- [Deposits](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide#deposits)
-- [Redemptions](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide#redemptions)
-- [Vault Queries](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide#vault-queries)
-- [Preview Operations](https://docs.intuition.systems/docs/intuition-sdk/vaults-guide#preview-operations)
+- [Deposits](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide#deposits)
+- [Redemptions](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide#redemptions)
+- [Vault Queries](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide#vault-queries)
+- [Preview Operations](https://www.docs.intuition.systems/docs/intuition-sdk/vaults-guide#preview-operations)
 
 ## Deposits
 
@@ -5024,7 +5024,7 @@ Deposit assets into a single vault.
 title: "Audit Reports"
 description: "Security audit reports for Intuition smart contracts"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/audit-reports"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/audit-reports"
 ---
 
 # Audit Reports
@@ -5057,14 +5057,14 @@ This page contains security audit reports for Intuition smart contracts.
 title: "Configurations & Fees"
 description: "The Intuition protocol smart contracts utilize a configuration system that allows for dynamic adjustment of various parameters effecting the behavior of the protocol. This document outlines the key..."
 last_updated: "2026-11-06T22:04:45+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/configuration"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/configuration"
 ---
 
 # Configurations & Fees
 
 The Intuition protocol smart contracts utilize a configuration system that allows for dynamic adjustment of various parameters effecting the behavior of the protocol. This document outlines the key configuration parameters and fees associated with the **mainnet Intuition protocol** deployment.
 
-The smart contract configurations and parameters can be adjusted onchain by the admin multisig, in many cases through a timelock, allowing for flexibility and adaptability as the protocol evolves. From v1.1.0, every MultiVault configuration change goes through the Parameters TimelockController (see [Who can change the configuration](https://docs.intuition.systems/docs/intuition-smart-contracts/configuration#who-can-change-the-configuration)).
+The smart contract configurations and parameters can be adjusted onchain by the admin multisig, in many cases through a timelock, allowing for flexibility and adaptability as the protocol evolves. From v1.1.0, every MultiVault configuration change goes through the Parameters TimelockController (see [Who can change the configuration](https://www.docs.intuition.systems/docs/intuition-smart-contracts/configuration#who-can-change-the-configuration)).
 
 ## MultiVault
 
@@ -5076,7 +5076,7 @@ The smart contract configurations and parameters can be adjusted onchain by the 
 title: "Contract Deployments"
 description: "The Intuition protocol contracts are deployed on both the Base Mainnet and the Intuition Layer 3 network, as well as their respective testnets. Below are the details of the deployed contracts,..."
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/deployments"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/deployments"
 ---
 
 # Contract Deployments
@@ -5089,12 +5089,12 @@ The Intuition protocol contracts are deployed on both the Base Mainnet and the I
 title: "FeeProxy.sol"
 description: "Documentation for the FeeProxy smart contract, which lets apps route deposits and atom/triple creation to MultiVault while charging their own fee"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/fee-proxy"
 ---
 
 # FeeProxy.sol
 
-FeeProxy lets an app (an **affiliate**) route a user's deposits and atom/triple creation to the [MultiVault](https://docs.intuition.systems/docs/intuition-smart-contracts/multivault) and keep a fee for itself. Referral apps, social-trading apps and any other front end can use it to earn from the activity they bring to the protocol, without custody of user funds.
+FeeProxy lets an app (an **affiliate**) route a user's deposits and atom/triple creation to the [MultiVault](https://www.docs.intuition.systems/docs/intuition-smart-contracts/multivault) and keep a fee for itself. Referral apps, social-trading apps and any other front end can use it to earn from the activity they bring to the protocol, without custody of user funds.
 
 The user stays the owner of record:
 
@@ -5107,7 +5107,7 @@ The user stays the owner of record:
 title: "Governance"
 description: "How veTRUST holders can veto protocol upgrades and parameter changes on Intuition Mainnet, and how to cast a veto"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/governance"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/governance"
 ---
 
 # Governance
@@ -5127,7 +5127,7 @@ The model is optimistic. The admin multisig proposes a change, and the change ca
 title: "Contract Architecture Overview"
 description: "Overview of Intuition's smart contract architecture and design patterns"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts"
 ---
 
 # Contract Architecture Overview
@@ -5148,7 +5148,7 @@ The contracts live on two chains:
 title: "MultiVault.sol"
 description: "Documentation for the MultiVault smart contract, including multicall, creating on behalf of another account, approvals and atom wallets"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/multivault"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/multivault"
 ---
 
 # MultiVault.sol
@@ -5164,7 +5164,7 @@ The MultiVault contract is the core economic engine of the Intuition protocol. I
 title: "TrustBonding.sol"
 description: "Documentation for the TrustBonding smart contract"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/intuition-smart-contracts/trust-bonding"
+source: "https://www.docs.intuition.systems/docs/intuition-smart-contracts/trust-bonding"
 ---
 
 # TrustBonding.sol
@@ -5183,7 +5183,7 @@ The TrustBonding contract requires users to wrap their TRUST tokens into Wrapped
 title: "Portal (Explorer) Guide"
 description: "Documentation for the Intuition Portal application - create identities, make claims, stake, and explore the knowledge graph"
 last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://docs.intuition.systems/docs/portal"
+source: "https://www.docs.intuition.systems/docs/portal"
 ---
 
 # Portal (Explorer) Guide
@@ -5198,7 +5198,7 @@ The Portal is Intuition's first Explorer (akin to a block explorer), which provi
 title: "Atom Functions"
 description: "API reference for MultiVault atom management functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/atoms"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/atoms"
 ---
 
 # Atom Functions
@@ -5225,7 +5225,7 @@ Create one or more atoms with optional initial deposits.
 
 ### Related Functions
 
-- [multiVaultGetAtomCost](https://docs.intuition.systems/docs/protocol/api-reference/multivault/atoms#multivaultgetatomcost) - Get atom creation cost
+- [multiVaultGetAtomCost](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/atoms#multivaultgetatomcost) - Get atom creation cost
 
 [... see full docs for complete content]
 
@@ -5233,7 +5233,7 @@ Create one or more atoms with optional initial deposits.
 title: "Configuration Queries"
 description: "API reference for querying protocol configuration parameters"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/configuration"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/configuration"
 ---
 
 # Configuration Queries
@@ -5292,7 +5292,7 @@ Get all configurations in a single multicall.
 
 ## See Also
 
-- [Configuration Guide](https://docs.intuition.systems/docs/protocol/getting-started/configuration)
+- [Configuration Guide](https://www.docs.intuition.systems/docs/protocol/getting-started/configuration)
 
 [... see full docs for complete content]
 
@@ -5300,7 +5300,7 @@ Get all configurations in a single multicall.
 title: "Share & Asset Conversions"
 description: "API reference for converting between shares and assets"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/conversions"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/conversions"
 ---
 
 # Share & Asset Conversions
@@ -5337,7 +5337,7 @@ Convert shares to expected assets.
 title: "Epochs & Utilization"
 description: "API reference for epoch and utilization tracking functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/epochs-utilization"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/epochs-utilization"
 ---
 
 # Epochs & Utilization
@@ -5382,7 +5382,7 @@ Get user's total utilization for an epoch.
 title: "Fee Calculations"
 description: "API reference for fee calculation functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/fees"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/fees"
 ---
 
 # Fee Calculations
@@ -5420,7 +5420,7 @@ Calculate exit fee for a redemption.
 title: "Triple Functions"
 description: "API reference for MultiVault triple management functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/triples"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/triples"
 ---
 
 # Triple Functions
@@ -5447,7 +5447,7 @@ Create one or more triples (subject-predicate-object statements).
 
 ### Related Functions
 
-- [multiVaultGetTriple](https://docs.intuition.systems/docs/protocol/api-reference/multivault/triples#multivaultgettriple) - Query triple details
+- [multiVaultGetTriple](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/triples#multivaultgettriple) - Query triple details
 
 [... see full docs for complete content]
 
@@ -5455,7 +5455,7 @@ Create one or more triples (subject-predicate-object statements).
 title: "Vault Queries"
 description: "API reference for vault query functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/vault-queries"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vault-queries"
 ---
 
 # Vault Queries
@@ -5494,7 +5494,7 @@ Get vault type (atom or triple).
 title: "Vault Operations"
 description: "API reference for vault deposit and redemption functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults"
 ---
 
 # Vault Operations
@@ -5530,7 +5530,7 @@ Deposit to multiple vaults in a single transaction.
 title: "Balance Queries"
 description: "API reference for Trust Bonding balance query functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/balances"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/balances"
 ---
 
 # Balance Queries
@@ -5572,7 +5572,7 @@ Get user's bonded balance at the end of an epoch.
 title: "Epoch Management"
 description: "API reference for Trust Bonding epoch management functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/epochs"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/epochs"
 ---
 
 # Epoch Management
@@ -5618,7 +5618,7 @@ Get the epoch number for a specific timestamp.
 title: "Lock Queries"
 description: "API reference for Trust Bonding lock query functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/lock-queries"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/lock-queries"
 ---
 
 # Lock Queries
@@ -5637,15 +5637,15 @@ Lock functionality may be implemented through the broader bonding mechanism. Use
 
 ## See Also
 
-- [Trust Bonding Balances](https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/balances)
-- [Vault Queries](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vault-queries)
-- [Share Conversions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/conversions)
+- [Trust Bonding Balances](https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/balances)
+- [Vault Queries](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vault-queries)
+- [Share Conversions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/conversions)
 
 ---
 title: "Reward Calculations"
 description: "API reference for Trust Bonding reward calculation functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards"
 ---
 
 # Reward Calculations
@@ -5690,7 +5690,7 @@ Get user's currently claimable rewards.
 title: "Staking Operations"
 description: "API reference for Trust Bonding staking operation functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/staking-operations"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/staking-operations"
 ---
 
 # Staking Operations
@@ -5705,7 +5705,7 @@ The Trust Bonding contract primarily tracks utilization and distributes rewards.
 
 Trust Bonding rewards are earned through:
 
-1. **Depositing to vaults** via [multiVaultDeposit](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults#multivaultdeposit)
+1. **Depositing to vaults** via [multiVaultDeposit](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults#multivaultdeposit)
 2. **Vault utilization** tracked by the protocol
 3. **Epoch-based rewards** calculated from utilization
 
@@ -5715,15 +5715,15 @@ Trust Bonding rewards are earned through:
 
 ## See Also
 
-- [Vault Operations](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
-- [Trust Bonding Rewards](https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards)
-- [Examples: Trust Bonding](https://docs.intuition.systems/docs/protocol/examples/trust-bonding)
+- [Vault Operations](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
+- [Trust Bonding Rewards](https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards)
+- [Examples: Trust Bonding](https://www.docs.intuition.systems/docs/protocol/examples/trust-bonding)
 
 ---
 title: "Wrapped Trust"
 description: "API reference for Wrapped Trust token functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/api-reference/wrapped-trust/overview"
+source: "https://www.docs.intuition.systems/docs/protocol/api-reference/wrapped-trust/overview"
 ---
 
 # Wrapped Trust
@@ -5761,7 +5761,7 @@ Withdraw wrapped TRUST to receive native TRUST.
 title: "Epochs & Utilization"
 description: "Understanding the epoch-based reward system and utilization tracking"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/core-concepts/epochs"
+source: "https://www.docs.intuition.systems/docs/protocol/core-concepts/epochs"
 ---
 
 # Epochs & Utilization
@@ -5798,7 +5798,7 @@ Get the epoch number for a specific time:
 title: "Vaults & Shares"
 description: "Understanding vault mechanics and share-based deposits in the Intuition Protocol"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/core-concepts/vaults"
+source: "https://www.docs.intuition.systems/docs/protocol/core-concepts/vaults"
 ---
 
 # Vaults & Shares
@@ -5832,7 +5832,7 @@ Deposit to multiple vaults in one transaction:
 title: "Atom Events"
 description: "API reference for atom event parsing functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/events/atom-events"
+source: "https://www.docs.intuition.systems/docs/protocol/events/atom-events"
 ---
 
 # Atom Events
@@ -5866,15 +5866,15 @@ Parse AtomDepositCreated events (atom creation with initial deposit).
 
 ## See Also
 
-- [Triple Events](https://docs.intuition.systems/docs/protocol/events/triple-events)
-- [Vault Events](https://docs.intuition.systems/docs/protocol/events/vault-events)
-- [Examples: Event Parsing](https://docs.intuition.systems/docs/protocol/examples/event-parsing)
+- [Triple Events](https://www.docs.intuition.systems/docs/protocol/events/triple-events)
+- [Vault Events](https://www.docs.intuition.systems/docs/protocol/events/vault-events)
+- [Examples: Event Parsing](https://www.docs.intuition.systems/docs/protocol/examples/event-parsing)
 
 ---
 title: "Triple Events"
 description: "API reference for triple event parsing functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/events/triple-events"
+source: "https://www.docs.intuition.systems/docs/protocol/events/triple-events"
 ---
 
 # Triple Events
@@ -5906,14 +5906,14 @@ Parse TripleDepositCreated events.
 
 ## See Also
 
-- [Atom Events](https://docs.intuition.systems/docs/protocol/events/atom-events)
-- [Vault Events](https://docs.intuition.systems/docs/protocol/events/vault-events)
+- [Atom Events](https://www.docs.intuition.systems/docs/protocol/events/atom-events)
+- [Vault Events](https://www.docs.intuition.systems/docs/protocol/events/vault-events)
 
 ---
 title: "Trust Bonding Events"
 description: "API reference for Trust Bonding event parsing functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/events/trust-bonding-events"
+source: "https://www.docs.intuition.systems/docs/protocol/events/trust-bonding-events"
 ---
 
 # Trust Bonding Events
@@ -5934,15 +5934,15 @@ For parsing any event from protocol contracts:
 
 ## See Also
 
-- [Atom Events](https://docs.intuition.systems/docs/protocol/events/atom-events)
-- [Vault Events](https://docs.intuition.systems/docs/protocol/events/vault-events)
-- [Examples: Event Parsing](https://docs.intuition.systems/docs/protocol/examples/event-parsing)
+- [Atom Events](https://www.docs.intuition.systems/docs/protocol/events/atom-events)
+- [Vault Events](https://www.docs.intuition.systems/docs/protocol/events/vault-events)
+- [Examples: Event Parsing](https://www.docs.intuition.systems/docs/protocol/examples/event-parsing)
 
 ---
 title: "Vault Events"
 description: "API reference for vault event parsing functions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/events/vault-events"
+source: "https://www.docs.intuition.systems/docs/protocol/events/vault-events"
 ---
 
 # Vault Events
@@ -5975,15 +5975,15 @@ Parse SharePriceChanged events.
 
 ## See Also
 
-- [Atom Events](https://docs.intuition.systems/docs/protocol/events/atom-events)
-- [Triple Events](https://docs.intuition.systems/docs/protocol/events/triple-events)
-- [Examples: Event Parsing](https://docs.intuition.systems/docs/protocol/examples/event-parsing)
+- [Atom Events](https://www.docs.intuition.systems/docs/protocol/events/atom-events)
+- [Triple Events](https://www.docs.intuition.systems/docs/protocol/events/triple-events)
+- [Examples: Event Parsing](https://www.docs.intuition.systems/docs/protocol/examples/event-parsing)
 
 ---
 title: "Batch Operations Examples"
 description: "Complete examples for batch creation and deposit operations"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/batch-operations"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/batch-operations"
 ---
 
 # Batch Operations Examples
@@ -6000,15 +6000,15 @@ Complete workflows for performing batch operations to save gas and improve effic
 
 ## See Also
 
-- [Atom Functions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
-- [Vault Operations](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
-- [Triple Functions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/triples)
+- [Atom Functions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
+- [Vault Operations](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
+- [Triple Functions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/triples)
 
 ---
 title: "Creating Atoms & Triples"
 description: "Complete examples for creating atoms and triples"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/creating-atoms-triples"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/creating-atoms-triples"
 ---
 
 # Creating Atoms & Triples
@@ -6029,16 +6029,16 @@ Complete workflows for creating atoms and triples with the Protocol package.
 
 ## See Also
 
-- [Atom Functions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
-- [Triple Functions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/triples)
-- [Atoms Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
-- [Triples Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
+- [Atom Functions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
+- [Triple Functions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/triples)
+- [Atoms Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
+- [Triples Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
 
 ---
 title: "Deposit & Redeem Examples"
 description: "Complete examples for vault deposits and redemptions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/deposit-redeem"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/deposit-redeem"
 ---
 
 # Deposit & Redeem Examples
@@ -6055,15 +6055,15 @@ Complete workflows for depositing to and redeeming from vaults.
 
 ## See Also
 
-- [Vault Operations](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
-- [Share Conversions](https://docs.intuition.systems/docs/protocol/api-reference/multivault/conversions)
-- [Core Concepts: Vaults](https://docs.intuition.systems/docs/protocol/core-concepts/vaults)
+- [Vault Operations](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
+- [Share Conversions](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/conversions)
+- [Core Concepts: Vaults](https://www.docs.intuition.systems/docs/protocol/core-concepts/vaults)
 
 ---
 title: "Event Parsing Examples"
 description: "Complete examples for parsing transaction events"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/event-parsing"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/event-parsing"
 ---
 
 # Event Parsing Examples
@@ -6078,15 +6078,15 @@ Complete workflows for parsing events from transaction receipts.
 
 ## See Also
 
-- [Atom Events](https://docs.intuition.systems/docs/protocol/events/atom-events)
-- [Vault Events](https://docs.intuition.systems/docs/protocol/events/vault-events)
-- [Triple Events](https://docs.intuition.systems/docs/protocol/events/triple-events)
+- [Atom Events](https://www.docs.intuition.systems/docs/protocol/events/atom-events)
+- [Vault Events](https://www.docs.intuition.systems/docs/protocol/events/vault-events)
+- [Triple Events](https://www.docs.intuition.systems/docs/protocol/events/triple-events)
 
 ---
 title: "Fee Calculations Examples"
 description: "Complete examples for calculating and estimating fees"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/fee-calculations"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/fee-calculations"
 ---
 
 # Fee Calculations Examples
@@ -6105,15 +6105,15 @@ Complete workflows for calculating fees and estimating costs.
 
 ## See Also
 
-- [Fee Calculations API](https://docs.intuition.systems/docs/protocol/api-reference/multivault/fees)
-- [Configuration](https://docs.intuition.systems/docs/protocol/api-reference/multivault/configuration)
-- [Vault Operations](https://docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
+- [Fee Calculations API](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/fees)
+- [Configuration](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/configuration)
+- [Vault Operations](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/vaults)
 
 ---
 title: "Trust Bonding Examples"
 description: "Complete examples for Trust Bonding and rewards"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/examples/trust-bonding"
+source: "https://www.docs.intuition.systems/docs/protocol/examples/trust-bonding"
 ---
 
 # Trust Bonding Examples
@@ -6128,15 +6128,15 @@ Complete workflows for tracking rewards and utilization in the Trust Bonding sys
 
 ## See Also
 
-- [Trust Bonding Rewards](https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards)
-- [Epoch Management](https://docs.intuition.systems/docs/protocol/api-reference/trust-bonding/epochs)
-- [Core Concepts: Epochs](https://docs.intuition.systems/docs/protocol/core-concepts/epochs)
+- [Trust Bonding Rewards](https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/rewards)
+- [Epoch Management](https://www.docs.intuition.systems/docs/protocol/api-reference/trust-bonding/epochs)
+- [Core Concepts: Epochs](https://www.docs.intuition.systems/docs/protocol/core-concepts/epochs)
 
 ---
 title: "Configuration"
 description: "Configure clients, networks, and contract addresses for the Intuition Protocol"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/protocol/getting-started/configuration"
+source: "https://www.docs.intuition.systems/docs/protocol/getting-started/configuration"
 ---
 
 # Configuration
@@ -6179,7 +6179,7 @@ The MultiVault is the main protocol contract for atoms, triples, and vaults:
 title: "Protocol Package Overview"
 description: "TypeScript SDK for interacting with the Intuition Protocol - atoms, triples, vaults, and bonding rewards"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/getting-started/overview"
+source: "https://www.docs.intuition.systems/docs/protocol/getting-started/overview"
 ---
 
 # Protocol Package Overview
@@ -6201,26 +6201,26 @@ The Protocol package is built on top of [viem](https://viem.sh), providing type-
 title: "Working with Primitives"
 description: "Create and interact with atoms, triples, and vaults using the Protocol package"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/protocol/working-with-primitives"
+source: "https://www.docs.intuition.systems/docs/protocol/working-with-primitives"
 ---
 
 # Working with Primitives
 
 This guide shows how to create and interact with atoms, triples, and vaults using the Protocol package (low-level contract interactions).
 
-**For conceptual understanding:** [Primitives Overview](https://docs.intuition.systems/docs/intuition-concepts/primitives)
+**For conceptual understanding:** [Primitives Overview](https://www.docs.intuition.systems/docs/intuition-concepts/primitives)
 
 ## Creating Atoms
 
 Atoms are unique identifiers for any entity. Here's how to create them with the Protocol package:
 
-**See also:** [Atoms Concept](https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
+**See also:** [Atoms Concept](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
 
 ## Creating Triples
 
 Triples connect three atoms to create structured claims:
 
-**See also:** [Triples Concept](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
+**See also:** [Triples Concept](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
 
 ## Vault Operations
 
@@ -6232,7 +6232,7 @@ Every atom and triple has an associated vault for staking:
 
 ### Querying Vault Details
 
-**See also:** [Signals Concept](https://docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals)
+**See also:** [Signals Concept](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Signals/fundamentals)
 
 ## Batch Operations
 
@@ -6242,7 +6242,7 @@ Every atom and triple has an associated vault for staking:
 title: "Contract Deployments"
 description: "The Intuition protocol contracts are deployed on both the Base Mainnet and the Intuition Layer 3 network, as well as their respective testnets. Below are the details of the deployed contracts,..."
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/quick-start/deployments"
+source: "https://www.docs.intuition.systems/docs/quick-start/deployments"
 ---
 
 # Contract Deployments
@@ -6273,7 +6273,7 @@ The Intuition protocol contracts are deployed on both the Base Mainnet and the I
 title: "Intuition Network & Explorers"
 description: "Interacting with the Intuition protocol requires connecting to the Intuition network - an L3 network that posts to [Base](https://base.org/)."
 last_updated: "2026-08-04T11:51:50-04:00"
-source: "https://docs.intuition.systems/docs/quick-start/network-details"
+source: "https://www.docs.intuition.systems/docs/quick-start/network-details"
 ---
 
 # Intuition Network & Explorers
@@ -6320,7 +6320,7 @@ You can visit the [Intuition Testnet faucet](https://testnet.hub.intuition.syste
 title: "Intuition Testnet Faucet"
 description: "You can visit the [Intuition Testnet faucet](https://testnet.hub.intuition.systems/) to get some $tTRUST tokens for testing."
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/quick-start/testnet-faucet"
+source: "https://www.docs.intuition.systems/docs/quick-start/testnet-faucet"
 ---
 
 # Intuition Testnet Faucet
@@ -6339,7 +6339,7 @@ If you have any questions visit the [Intuition Discord](https://discord.gg/RgBen
 title: "Using the SDK"
 description: "Get started building with Intuition in minutes."
 last_updated: "2026-11-16T14:26:47-08:00"
-source: "https://docs.intuition.systems/docs/quick-start/using-the-sdk"
+source: "https://www.docs.intuition.systems/docs/quick-start/using-the-sdk"
 ---
 
 # Using the SDK
@@ -6350,7 +6350,7 @@ Get started building with Intuition in minutes.
 
 This guide provides direct code snippets to create atoms, triples, and signal on them.
 
-Before starting development, we recommend adding the Intuition Testnet and Mainnet networks to your preferred wallet. You can find the networks in the [Network Details](https://docs.intuition.systems/docs/quick-start/network-details) page.
+Before starting development, we recommend adding the Intuition Testnet and Mainnet networks to your preferred wallet. You can find the networks in the [Network Details](https://www.docs.intuition.systems/docs/quick-start/network-details) page.
 
 ## Installation
 In most cases, you will only need to install the `@0xintuition/sdk` package. This package provides a high-level API for interacting with the Intuition protocol, plus exports the core `@0xintuition/protocol` and `@0xintuition/graphql` functionality.
@@ -6365,7 +6365,7 @@ The `@0xintuition/sdk` package is the only required package to get started.
 title: "Community & Support"
 description: "Connect with the Intuition community and get the support you need"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/resources/community-and-support"
+source: "https://www.docs.intuition.systems/docs/resources/community-and-support"
 ---
 
 # Community & Support
@@ -6398,7 +6398,7 @@ Connect with the Intuition community, get help, and stay updated with the latest
 title: "FAQ"
 description: "Frequently Asked Questions about Intuition"
 last_updated: "2026-02-11T09:19:02-05:00"
-source: "https://docs.intuition.systems/docs/resources/faq"
+source: "https://www.docs.intuition.systems/docs/resources/faq"
 ---
 
 # FAQ
@@ -6419,7 +6419,7 @@ Intuition is a decentralized protocol that enables the creation of trustful inte
 title: "Glossary"
 description: "Key terms and definitions for Intuition"
 last_updated: "2026-02-11T09:19:02-05:00"
-source: "https://docs.intuition.systems/docs/resources/glossary"
+source: "https://www.docs.intuition.systems/docs/resources/glossary"
 ---
 
 # Glossary
@@ -6432,7 +6432,7 @@ Comprehensive glossary of key terms used in Intuition documentation.
 
 A unique decentralized identifier for any entity, concept, or piece of data. Atoms are the fundamental building blocks of the knowledge graph.
 
-**See:** [Atoms Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
+**See:** [Atoms Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Atoms/fundamentals)
 
 **Example:** An atom representing "TypeScript" or an Ethereum address "0x742d35..."
 
@@ -6440,7 +6440,7 @@ A unique decentralized identifier for any entity, concept, or piece of data. Ato
 
 A verifiable claim or statement made on-chain using triples. Attestations can be supported or opposed through signals (staking).
 
-**See:** [Triples Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
+**See:** [Triples Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
 
 **Example:** `[Alice] [endorses] [Bob]` is an attestation that Alice endorses Bob.
 
@@ -6452,7 +6452,7 @@ A verifiable claim or statement made on-chain using triples. Attestations can be
 title: "Resources"
 description: "Additional resources and community support"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/resources"
+source: "https://www.docs.intuition.systems/docs/resources"
 ---
 
 # Resources
@@ -6461,15 +6461,15 @@ Find additional resources, support, and tools for building with Intuition.
 
 ## Documentation Resources
 
-[FAQ Frequently asked questions about Intuition. From basic concepts to advanced implementation details, get quick answers to common questions.](https://docs.intuition.systems/docs/resources/faq)
+[FAQ Frequently asked questions about Intuition. From basic concepts to advanced implementation details, get quick answers to common questions.](https://www.docs.intuition.systems/docs/resources/faq)
 
-[Glossary Comprehensive glossary of key terms and definitions. Master the essential terminology for working with Intuition.](https://docs.intuition.systems/docs/resources/glossary)
+[Glossary Comprehensive glossary of key terms and definitions. Master the essential terminology for working with Intuition.](https://www.docs.intuition.systems/docs/resources/glossary)
 
-[Tutorials Step-by-step guides for building with Intuition. Learn by doing with hands-on tutorials covering common use cases.](https://docs.intuition.systems/docs/tutorials/overview)
+[Tutorials Step-by-step guides for building with Intuition. Learn by doing with hands-on tutorials covering common use cases.](https://www.docs.intuition.systems/docs/tutorials/overview)
 
 ## Community & Support
 
-[Community Channels Connect with the Intuition community. Join Discord, Forum discussions, and follow us on Twitter for updates.](https://docs.intuition.systems/docs/resources/community-and-support)
+[Community Channels Connect with the Intuition community. Join Discord, Forum discussions, and follow us on Twitter for updates.](https://www.docs.intuition.systems/docs/resources/community-and-support)
 
 [... see full docs for complete content]
 
@@ -6477,7 +6477,7 @@ Find additional resources, support, and tools for building with Intuition.
 title: "Key Terms"
 description: "Essential terminology and concepts for the Intuition ecosystem"
 last_updated: "2026-11-18T15:21:37+01:00"
-source: "https://docs.intuition.systems/docs/resources/key-terms"
+source: "https://www.docs.intuition.systems/docs/resources/key-terms"
 ---
 
 # Key Terms
@@ -6504,7 +6504,7 @@ Core Primitives - Fundamental building blocks of the Intuition protocol
 title: "Optimizing Batch Operations"
 description: "Efficiently create multiple atoms and triples"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/tutorials/advanced/batch-operations"
+source: "https://www.docs.intuition.systems/docs/tutorials/advanced/batch-operations"
 ---
 
 # Optimizing Batch Operations
@@ -6527,9 +6527,9 @@ This tutorial will cover:
 
 See these resources:
 
-- [SDK Documentation](https://docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
-- [Protocol API Reference](https://docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
-- [Performance Best Practices](https://docs.intuition.systems/docs/intuition-sdk/quick-start)
+- [SDK Documentation](https://www.docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
+- [Protocol API Reference](https://www.docs.intuition.systems/docs/protocol/api-reference/multivault/atoms)
+- [Performance Best Practices](https://www.docs.intuition.systems/docs/intuition-sdk/quick-start)
 
 ## Quick Example
 
@@ -6541,7 +6541,7 @@ See these resources:
 title: "Working with Nested Triples"
 description: "Use triples as atoms for complex expressions"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/tutorials/advanced/nested-triples"
+source: "https://www.docs.intuition.systems/docs/tutorials/advanced/nested-triples"
 ---
 
 # Working with Nested Triples
@@ -6563,9 +6563,9 @@ This tutorial will cover:
 
 See these resources to learn about nested triples:
 
-- [Triples Fundamentals](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
-- [Nested Triples Concept](https://docs.intuition.systems/docs/intuition-concepts/primitives/Triples/nested-triples)
-- [SDK Documentation](https://docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
+- [Triples Fundamentals](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/fundamentals)
+- [Nested Triples Concept](https://www.docs.intuition.systems/docs/intuition-concepts/primitives/Triples/nested-triples)
+- [SDK Documentation](https://www.docs.intuition.systems/docs/intuition-sdk/installation-and-setup)
 
 ## Simple Example
 
@@ -6577,7 +6577,7 @@ See these resources to learn about nested triples:
 title: "Oracle Integration"
 description: "Use Intuition claims in smart contracts"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/tutorials/advanced/oracle-integration"
+source: "https://www.docs.intuition.systems/docs/tutorials/advanced/oracle-integration"
 ---
 
 # Oracle Integration
@@ -6607,7 +6607,7 @@ This tutorial will cover:
 title: "Building Curated Lists with Community Ranking"
 description: "Create token-curated registries with signal-based ranking"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/curated-lists"
+source: "https://www.docs.intuition.systems/docs/tutorials/curated-lists"
 ---
 
 # Building Curated Lists with Community Ranking
@@ -6637,7 +6637,7 @@ A curated list system featuring:
 title: "Building a Fraud Detection System"
 description: "Community-driven scam flagging with weighted voting"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/fraud-detection"
+source: "https://www.docs.intuition.systems/docs/tutorials/fraud-detection"
 ---
 
 # Building a Fraud Detection System
@@ -6673,7 +6673,7 @@ This creates a decentralized, community-curated database of known scams and safe
 title: "Tutorials"
 description: "Learn by building real applications with Intuition"
 last_updated: "2026-07-21T10:00:33-04:00"
-source: "https://docs.intuition.systems/docs/tutorials/overview"
+source: "https://www.docs.intuition.systems/docs/tutorials/overview"
 ---
 
 # Tutorials
@@ -6682,7 +6682,7 @@ Learn by building real applications with Intuition. Each tutorial is a complete,
 
 ## Building Applications
 
-### [ERC-8004 Agent Layer Partner Guide](https://docs.intuition.systems/docs/erc-8004-agent-layer)
+### [ERC-8004 Agent Layer Partner Guide](https://www.docs.intuition.systems/docs/erc-8004-agent-layer)
 
 Integrate a trust provider with ERC-8004 agents through Intuition's knowledge graph.
 
@@ -6695,7 +6695,7 @@ Integrate a trust provider with ERC-8004 agents through Intuition's knowledge gr
 
 **Time:** 1-2 hours | **Level:** Advanced
 
-### [Reputation System](https://docs.intuition.systems/docs/tutorials/reputation-system)
+### [Reputation System](https://www.docs.intuition.systems/docs/tutorials/reputation-system)
 
 Build a developer reputation platform with skills, endorsements, and verifiable credentials.
 
@@ -6710,7 +6710,7 @@ Build a developer reputation platform with skills, endorsements, and verifiable 
 title: "Building a Non-Resolving Prediction Market"
 description: "Create a forecasting platform with track records"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/prediction-market"
+source: "https://www.docs.intuition.systems/docs/tutorials/prediction-market"
 ---
 
 # Building a Non-Resolving Prediction Market
@@ -6740,7 +6740,7 @@ A prediction platform featuring:
 title: "Building User Activity Feeds"
 description: "Step-by-step guide to create user-specific activity streams"
 last_updated: "2026-01-05T17:16:01-08:00"
-source: "https://docs.intuition.systems/docs/tutorials/queries/building-user-activity-feeds"
+source: "https://www.docs.intuition.systems/docs/tutorials/queries/building-user-activity-feeds"
 ---
 
 # Building User Activity Feeds
@@ -6764,7 +6764,7 @@ Learn how to create personalized, real-time activity feeds that track user inter
 title: "Finding Related Claims"
 description: "A step-by-step guide to discover related triples and relationship patterns"
 last_updated: "2026-06-22T14:26:07-04:00"
-source: "https://docs.intuition.systems/docs/tutorials/queries/finding-related-claims"
+source: "https://www.docs.intuition.systems/docs/tutorials/queries/finding-related-claims"
 ---
 
 # Finding Related Claims
@@ -6789,7 +6789,7 @@ Learn how to find and navigate related claims in the Intuition knowledge graph b
 title: "Finding Top Dapps on Coinbase"
 description: "Step-by-step guide to query and rank top decentralized applications"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/queries/finding-top-dapps-on-coinbase"
+source: "https://www.docs.intuition.systems/docs/tutorials/queries/finding-top-dapps-on-coinbase"
 ---
 
 # Finding Top Dapps on Coinbase
@@ -6819,7 +6819,7 @@ This guide shows you how to progressively build queries to discover and rank the
 title: "Discovering Most Trusted Accounts"
 description: "Find and rank the ecosystem's most trusted accounts based on stake and activity"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/queries/discovering-most-trusted-accounts"
+source: "https://www.docs.intuition.systems/docs/tutorials/queries/discovering-most-trusted-accounts"
 ---
 
 # Discovering Most Trusted Accounts
@@ -6852,7 +6852,7 @@ Learn how to leverage the Intuition GraphQL API to find and rank the ecosystem's
 title: "Building a Reputation System"
 description: "Build a developer reputation platform with skills, endorsements, and verifiable credentials"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/reputation-system"
+source: "https://www.docs.intuition.systems/docs/tutorials/reputation-system"
 ---
 
 # Building a Reputation System
@@ -6881,7 +6881,7 @@ A developer reputation platform with:
 title: "Building a Social Attestation Platform"
 description: "Create a decentralized LinkedIn with portable identity"
 last_updated: "2026-02-19T15:00:01-05:00"
-source: "https://docs.intuition.systems/docs/tutorials/social-attestations"
+source: "https://www.docs.intuition.systems/docs/tutorials/social-attestations"
 ---
 
 # Building a Social Attestation Platform

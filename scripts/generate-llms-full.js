@@ -24,7 +24,7 @@ const { execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'docs', '_data');
 const STATIC_DIR = path.join(ROOT, 'static');
-const BASE_URL = 'https://docs.intuition.systems';
+const BASE_URL = 'https://www.docs.intuition.systems';
 const INDEX_SOURCE_PATH = path.join(__dirname, 'llms-index-source.md');
 // The curated source already ends with an `## Optional` section, so the
 // directory is emitted inside it rather than under a second heading.

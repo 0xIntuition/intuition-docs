@@ -241,7 +241,7 @@ Please ensure your code follows the project's coding standards and includes test
 
 - **[GitHub Repository](https://github.com/0xIntuition/intuition-mcp-server)**: Source code, issues, and contributions
 - **[Model Context Protocol](https://modelcontextprotocol.io)**: Learn more about the MCP specification
-- **[Intuition Protocol](https://docs.intuition.systems)**: Comprehensive protocol documentation
+- **[Intuition Protocol](https://www.docs.intuition.systems)**: Comprehensive protocol documentation
 
 ## License
 

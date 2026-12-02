@@ -262,7 +262,7 @@ function extractLinks(rawContent, filePath) {
   const links = [];
   const lines = content.split('\n');
 
-  // llms files use full URLs like https://docs.intuition.systems/docs/...
+  // llms files use full URLs like https://www.docs.intuition.systems/docs/...
   // Includes llms.txt, llms-full.txt, llms-medium.txt, llms-full-*.txt.
   const isLlmsTxt = /^llms(?:-[a-z0-9-]+)?\.txt$/i.test(path.basename(filePath));
 
@@ -284,12 +284,12 @@ function extractLinks(rawContent, filePath) {
     ];
 
     // llms files use full URLs:
-    // - Markdown links: [text](https://docs.intuition.systems/docs/...)
-    // - Metadata lines: source: "https://docs.intuition.systems/docs/..."
+    // - Markdown links: [text](https://www.docs.intuition.systems/docs/...)
+    // - Metadata lines: source: "https://www.docs.intuition.systems/docs/..."
     if (isLlmsTxt) {
       patterns.push(
-        /\]\(https:\/\/docs\.intuition\.systems(\/docs[^)\s#?"]*)/g,
-        /source:\s*["']?https:\/\/docs\.intuition\.systems(\/docs[^"'\s#?]*)["']?/g,
+        /\]\(https:\/\/(?:www\.)?docs\.intuition\.systems(\/docs[^)\s#?"]*)/g,
+        /source:\s*["']?https:\/\/(?:www\.)?docs\.intuition\.systems(\/docs[^"'\s#?]*)["']?/g,
       );
     }
 
