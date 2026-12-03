@@ -41,3 +41,29 @@ yarn-error.log*
 
 # Claude Code
 .claude/settings.local.json
+
+# Archon isolated worktrees
+/.archon/worktrees/
+# START AI Agent Symlinks
+.agents/skills/*.bak
+.claude/commands/
+.claude/skills
+.claude/skills.bak.*
+.claude/skills/
+.codex/config.toml
+.codex/skills
+.codex/skills.bak.*
+.cursor/mcp.json
+.cursor/skills/
+.github/copilot-instructions.md
+.github/copilot-instructions.md.bak.*
+.mcp.json
+.vscode/mcp.json
+AGENTS.md
+AGENTS.md.bak.*
+# END AI Agent Symlinks
+
+# Local planning, agent tooling, and nested source checkouts
+/.planning/
+/.archon/
+/.agents/
