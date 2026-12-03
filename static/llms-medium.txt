@@ -11,7 +11,7 @@ Condensed reference with metadata and prose, without code examples. For full con
 ---
 title: "Prepare transactions with the CLI"
 description: "Encode a MultiVault deposit, build its unsigned SDK envelope, and hand the exact transaction details to a human for review."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/agents/cli"
 ---
 
@@ -36,7 +36,7 @@ List the core write encoders for MultiVault. Look for `multiVaultDepositEncode`,
 ---
 title: "Docs for agents"
 description: "Find the right versioned text bundle, fetch individual Markdown pages, and resolve their package pins and prerequisites."
-last_updated: "2026-11-17T11:59:12-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/agents/docs-for-agents"
 ---
 
@@ -59,7 +59,7 @@ Start with the index for the documentation generation your project uses. V2 cove
 ---
 title: "Build with AI agents"
 description: "Give agents pinned sources, a clear reading order, identity invariants, and a human review boundary for protocol execution."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/agents"
 ---
 
@@ -80,7 +80,7 @@ Start an agent with a concrete outcome, the release manifest, and the relevant r
 ---
 title: "Install the agent skills"
 description: "Install Intuition's protocol and ERC-8004 agent skills, choose the right skill, and understand each planning boundary."
-last_updated: "2026-11-17T11:59:12-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/agents/skills"
 ---
 
@@ -102,7 +102,7 @@ Both skills work at the contract level and apply to the V1 and V2 documentation 
 ---
 title: "Build action plans and envelopes"
 description: "Prepare JSON-serializable action envelopes with explicit context, review their intent, and keep execution separate."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/action-plans"
 ---
 
@@ -127,7 +127,7 @@ Envelope builders in `@0xintuition/sdk/actions` are client-free: they accept cal
 ---
 title: "Compose an atom runtime"
 description: "Configure local plugins and memory caches, bound two kinds of concurrency, and inspect each classification outcome before disposing of the runtime."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/atom-runtime"
 ---
 
@@ -152,7 +152,7 @@ For your own project, follow [Install the packages](https://docs.intuition.syste
 ---
 title: "Batch writes"
 description: "Create many atoms and triples in dependency order, quote deposits after creation, and keep each confirmed transaction for recovery."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/batch-writes"
 ---
 
@@ -175,7 +175,7 @@ Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/
 ---
 title: "Classify and enrich atoms"
 description: "Separate parsing, classification, provider planning, execution, and field provenance with an offline fixture."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/classify-enrich"
 ---
 
@@ -200,7 +200,7 @@ The complete [processing source](https://github.com/0xIntuition/intuition-docs/b
 ---
 title: "Connect to a network"
 description: "Select a network, verify its RPC chain ID, and read the atom creation cost from the MultiVault deployed there."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/connect"
 ---
 
@@ -221,7 +221,7 @@ Use Node 22.21.0 and the dependencies in the [pinned install guide](https://docs
 ---
 title: "Create atoms"
 description: "Create an atom from exact bytes, attach optional URI context, and verify the creation against its transaction receipt."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/create-atoms"
 ---
 
@@ -240,7 +240,7 @@ Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/
 ---
 title: "Create triples"
 description: "Create an ordered relationship from existing term IDs and verify both its triple and counter-triple on MultiVault."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/create-triples"
 ---
 
@@ -263,7 +263,7 @@ Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/
 ---
 title: "Build creation forms"
 description: "Read typed creation fields, validate values, and preview an atom without confusing fields with graph relationships."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/creation-profiles"
 ---
 
@@ -288,7 +288,7 @@ A field value describes an atom. A relationship connects a subject atom, a predi
 ---
 title: "Deposit and redeem"
 description: "Quote a deposit in native wei or a redemption in shares, review the minimum output, and verify the holder’s position."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/deposit-redeem"
 ---
 
@@ -309,7 +309,7 @@ Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/
 ---
 title: "Derive IDs and IIDs"
 description: "Project a recording identifier and calculate the atom, ordered triple, and counter-triple IDs from the bytes you plan to use."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/derive-ids"
 ---
 
@@ -332,7 +332,7 @@ For your own project, follow [Install the packages](https://docs.intuition.syste
 ---
 title: "Route writes through the FeeProxy"
 description: "Inspect an affiliate, quote routed creation and deposits, and verify approval and payment steps individually."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/fee-proxy"
 ---
 
@@ -349,7 +349,7 @@ Route an atom creation or deposit through an affiliate’s FeeProxy and verify e
 ---
 title: "Build guides"
 description: "Choose a guide to model identities, process atom data, prepare on-chain writes, query your Core node, or connect a React application."
-last_updated: "2026-11-17T13:55:17-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build"
 ---
 
@@ -373,7 +373,7 @@ Choose a guide for the part of your application you are building. You can model 
 ---
 title: "Install and pin the packages"
 description: "Install exact package versions with ESM or CommonJS, TypeScript declarations, and compatible peers."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/install"
 ---
 
@@ -392,7 +392,7 @@ The compiled packages support ESM `import` and CommonJS `require()` on Node 20 o
 ---
 title: "Link identities with sameAs"
 description: "Review the evidence for two distinct recording atoms and prepare a sameAs claim while preserving both original payloads and IDs."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/link-identities"
 ---
 
@@ -417,7 +417,7 @@ For your own project, follow [Install the packages](https://docs.intuition.syste
 ---
 title: "Parse user input"
 description: "Interpret a URL, IID, or text label locally, retain warnings, and handle invalid identifiers and input size errors."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/parse-input"
 ---
 
@@ -440,7 +440,7 @@ For your own project, follow [Install the packages](https://docs.intuition.syste
 ---
 title: "Query a Core node"
 description: "Build the pinned Core source and read its graph through contract-backed HTTP operations."
-last_updated: "2026-11-17T16:04:43-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/query-core"
 ---
 
@@ -459,7 +459,7 @@ Read [indexing and querying](https://docs.intuition.systems/docs/concepts/indexi
 ---
 title: "Use React hooks"
 description: "Connect a React application to Intuition testnet, read an atom by term ID, and submit a reviewed creation through the connected wallet."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/react"
 ---
 
@@ -476,7 +476,7 @@ Use the same MultiVault deployment for a wallet-free atom lookup and a wallet-ap
 ---
 title: "The SDK read client"
 description: "Understand which V1 endpoints the pinned SDK read client calls and use Core for indexed V2 reads."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/read-with-sdk"
 ---
 
@@ -500,7 +500,7 @@ There is no V2 GraphQL endpoint yet; one is planned for Intuition Core. The V1 G
 ---
 title: "Suggest relationships and pick predicates"
 description: "Use a recording’s Creation Profile to choose a predicate, check a target classification, and prepare an ordered relationship for review."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/suggest-relationships"
 ---
 
@@ -525,7 +525,7 @@ For your own project, follow [Install the packages](https://docs.intuition.syste
 ---
 title: "Test locally"
 description: "Choose a funded testnet account or build a local Anvil deployment and follow its indexed atoms through your own Core node."
-last_updated: "2026-11-17T16:04:43-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/build/test-locally"
 ---
 
@@ -542,7 +542,7 @@ Test a contract interaction on Intuition testnet, or deploy on your own Anvil ch
 ---
 title: "Contribute to the docs"
 description: "Choose a documentation page, follow its template, verify the change locally and submit it for review."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/community/contributing"
 ---
 
@@ -563,7 +563,7 @@ Check existing issues and pull requests for the problem. Fork the documentation 
 ---
 title: "Ecosystem"
 description: "Explore Intuition’s Portal, agent integration and experimental applications in the V1 documentation."
-last_updated: "2026-11-17T15:01:50-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/community/ecosystem"
 ---
 
@@ -582,7 +582,7 @@ If you operate your own Core node, its built-in Explorer shows the health of you
 ---
 title: "Get help"
 description: "Find Intuition support, community discussions, project updates, and ways to share feedback."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/community"
 ---
 
@@ -611,7 +611,7 @@ Find the right project in the [ecosystem directory](https://docs.intuition.syste
 ---
 title: "Release notes"
 description: "Locate package release records, Core source history, and project release notes."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/community/release-notes"
 ---
 
@@ -629,7 +629,7 @@ Twenty compiled libraries now publish both ESM and CommonJS builds. SDK and prot
 ---
 title: "Atom classification"
 description: "Follow a plugin match through resolution and the canonical classification envelope. Decide which fields belong in a publishable representation."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/atom-classification"
 ---
 
@@ -648,7 +648,7 @@ Atom classification interprets an input using plugins. A classifier recognizes a
 ---
 title: "Atom parsing"
 description: "Recognize URLs, IIDs and free text locally. Learn which parse results require validation and when the parser makes a network request."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/atom-parsing"
 ---
 
@@ -667,7 +667,7 @@ Atom parsing turns a raw input string into a candidate that an application can i
 ---
 title: "Atom runtime and pipelines"
 description: "Compose parsing, classification and enrichment with reusable engines, bounded concurrency, circuit breakers and explicit cleanup."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/atom-runtime"
 ---
 
@@ -686,7 +686,7 @@ An atom runtime supplies configured classification and enrichment engines for a 
 ---
 title: "Atoms"
 description: "Learn how an atom represents an entity, which bytes determine its ID, and how to preserve text that looks like hexadecimal data."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/atoms"
 ---
 
@@ -705,7 +705,7 @@ An atom gives an app something to refer to. A catalog might need to refer to a r
 ---
 title: "Bonding curves"
 description: "Work through share conversion and rounding on a linear curve, then see how a flat-price curve can charge different fees across tiers."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/bonding-curves"
 ---
 
@@ -724,7 +724,7 @@ A bonding curve answers two questions for a vault at a particular moment. How ma
 ---
 title: "Classifications and Creation Profiles"
 description: "Use a classification to model a recording and its Creation Profile to choose fields, validation and suggested relationships."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/classifications"
 ---
 
@@ -743,7 +743,7 @@ A classification describes a kind of entity in Intuition. It gives that kind a s
 ---
 title: "Deterministic IDs"
 description: "Derive atom, predicate, triple and counter-triple IDs offline from the exact bytes and term order used by MultiVault."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/deterministic-ids"
 ---
 
@@ -762,7 +762,7 @@ An ID is deterministic when anyone following the same rule with the same inputs 
 ---
 title: "Enrichment"
 description: "Turn a classified atom and identifier hints into provider artifacts, then extract supported fields while retaining provenance and missing values."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/enrichment"
 ---
 
@@ -783,7 +783,7 @@ Enrichment adds evidence to a classified atom. A provider adapter can return an 
 ---
 title: "Fees, epochs and rewards"
 description: "Trace creation costs and affiliate fees, then learn how bonded balances and utilization determine rewards for a completed epoch."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/fees-and-rewards"
 ---
 
@@ -802,7 +802,7 @@ Creating a term, depositing assets and redeeming shares have different costs. Ro
 ---
 title: "The identity ladder"
 description: "Choose the strongest usable recording identifier, see when a name-only gen1 recipe fires, and preserve missing identity evidence."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/identity-ladder"
 ---
 
@@ -821,7 +821,7 @@ An identity ladder is an entity type’s ordered list of ways to identify one of
 ---
 title: "The IID registry"
 description: "Interpret an IID offline using its classification, ordered provider capabilities and identifier hints, including an unmapped result."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/iid-registry"
 ---
 
@@ -840,7 +840,7 @@ The IID registry package interprets an identifier for an application. Given an I
 ---
 title: "Schemes and canonical form"
 description: "Parse an IID, compare canonical values byte for byte, and distinguish registry-assigned, intrinsic and derived identifiers."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/iid-schemes"
 ---
 
@@ -859,7 +859,7 @@ A scheme owns the rules for one kind of identifier. It defines which raw values 
 ---
 title: "The Intuition Identifier (IID)"
 description: "Read an Intuition Identifier and tell which value names a recording and which value identifies its exact atom bytes."
-last_updated: "2026-11-17T11:42:29-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/iid"
 ---
 
@@ -878,7 +878,7 @@ An Intuition Identifier (IID) is a string of the form `int:<scheme>:<value>` tha
 ---
 title: "Concept map"
 description: "Follow the concept ladder from atoms and triples to identity, meaning, processing, protocol writes, and indexed reads on your own Core node."
-last_updated: "2026-11-17T11:47:49-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts"
 ---
 
@@ -895,7 +895,7 @@ Read each arrow from the prerequisite toward the concept that uses it. For examp
 ---
 title: "Indexing and querying"
 description: "Trace a protocol write from receipt to projection on a self-hosted Core node, and distinguish chain indexing from off-chain inserts and worker processing."
-last_updated: "2026-11-17T11:40:10-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/indexing-and-querying"
 ---
 
@@ -914,7 +914,7 @@ Indexing makes chain events available to readers of a Core node you run. Its ind
 ---
 title: "Predicates"
 description: "Distinguish a relationship’s registry key, label, serialized predicate data and deterministic atom ID before building a triple."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/predicates"
 ---
 
@@ -933,7 +933,7 @@ A predicate names the relationship between a triple’s subject and object. In I
 ---
 title: "Protocol writes"
 description: "Understand local plans, RPC reads, signing, submission, receipts, and indexing as separate steps."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/protocol-writes"
 ---
 
@@ -955,7 +955,7 @@ A protocol write changes on-chain state through a signed transaction. Building a
 ---
 title: "Representation profiles"
 description: "Choose the bytes that carry an IID, and separate stable identity from companion metadata and display enrichment."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/representation-profiles"
 ---
 
@@ -978,7 +978,7 @@ The canonical rules are [IID spec §7.2](https://github.com/0xIntuition/intuitio
 ---
 title: "sameAs and identity linking"
 description: "Create and inspect an offline sameAs claim between two recording atoms while preserving both original terms and their provenance."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/same-as"
 ---
 
@@ -997,7 +997,7 @@ A `sameAs` triple asserts that two atoms refer to the same real-world entity. Ea
 ---
 title: "schema.org vocabulary"
 description: "Trace a Creation Profile field to its schema.org property, including inherited properties and the types they describe."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/schema-org"
 ---
 
@@ -1016,7 +1016,7 @@ The schema.org vocabulary gives applications a shared meaning for names such as 
 ---
 title: "Signals"
 description: "Interpret deposits on atoms, triples and counter-triples using the side, curve, account and observation time."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/signals"
 ---
 
@@ -1035,7 +1035,7 @@ A deposit makes a signal observable by putting assets behind a particular term. 
 ---
 title: "Triples, counter-triples and nested triples"
 description: "Read an ordered subject, predicate and object as a claim, distinguish its counter-triple, and cite the claim inside a second triple."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/triples"
 ---
 
@@ -1054,7 +1054,7 @@ A triple expresses a claim in three ordered parts. The **subject** is what the c
 ---
 title: "Vaults, shares and positions"
 description: "Identify a vault by its term and curve, read a holder’s shares, and distinguish deposited assets from a redemption estimate."
-last_updated: "2026-11-17T11:31:00-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/concepts/vaults"
 ---
 
@@ -1073,7 +1073,7 @@ A vault holds assets against a particular term under a particular bonding curve.
 ---
 title: "Atom wallets"
 description: "Find an atom's smart account, collect the deposit fees it earns, and learn the four ways AtomWarden hands over ownership."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/atom-wallets"
 ---
 
@@ -1090,7 +1090,7 @@ Three contracts work together. `AtomWalletFactory` deploys wallets at determinis
 ---
 title: "Audits"
 description: "Find the audit reports, scope and reviewed revisions for the Intuition contracts."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/audits"
 ---
 
@@ -1106,7 +1106,7 @@ Use the report that covers the component and revision you are evaluating. Each r
 ---
 title: "Bonding curves"
 description: "Look up the registered bonding curves, their pricing formulas, the default curve and the extra steps a dynamic-fee curve needs."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/bonding-curves"
 ---
 
@@ -1126,7 +1126,7 @@ Every term has one vault per registered bonding curve. A curve is a pricing cont
 ---
 title: "Configuration and URI limits"
 description: "Read the active MultiVault creation costs, fee rates, minimums and byte limits for an atom and its context URIs."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/configuration"
 ---
 
@@ -1144,7 +1144,7 @@ Read configuration from the intended MultiVault on the intended chain. A quote b
 ---
 title: "Deployments"
 description: "Look up the pinned core, periphery, bridge asset and multicall addresses by chain ID."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/deployments"
 ---
 
@@ -1163,7 +1163,7 @@ Use the chain ID and contract name together when selecting an address. For an as
 ---
 title: "Emissions"
 description: "Compute any epoch's TRUST emissions and follow new supply from the Base mint to a bonder's claim and back."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/emissions"
 ---
 
@@ -1184,7 +1184,7 @@ New TRUST is minted on Base once per two-week epoch, bridged to Intuition and pa
 ---
 title: "Events and errors"
 description: "Identify term and vault events in receipts and choose the ABI that can decode a contract error."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/events-and-errors"
 ---
 
@@ -1205,7 +1205,7 @@ The fields in each row are in ABI order. For these events the indexed fields com
 ---
 title: "FeeProxy"
 description: "Register as an affiliate, set a fee on routed MultiVault deposits and creations, and trace approvals, payouts, refunds and stats."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/fee-proxy"
 ---
 
@@ -1225,7 +1225,7 @@ FeeProxy lets anyone who brings activity to Intuition earn a fee on it. A wallet
 ---
 title: "Governance"
 description: "Understand veTRUST vetoes, timelock execution, and the limits of governance on Intuition mainnet."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/governance"
 ---
 
@@ -1242,7 +1242,7 @@ The model is optimistic. The admin multisig proposes a change, and the change ca
 ---
 title: "Smart contracts"
 description: "Map every Intuition contract, from MultiVault and the curves to TRUST, bonding, emissions, FeeProxy and governance."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts"
 ---
 
@@ -1257,7 +1257,7 @@ Everything here is open to integrate with. You can create and stake through Mult
 ---
 title: "MultiVault"
 description: "Create atoms and triples, deposit and redeem across curves, approve delegates, batch calls and trace every fee MultiVault charges."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/multivault"
 ---
 
@@ -1278,7 +1278,7 @@ A **term** is an atom or a triple. Its ID is a `bytes32` computed from its conte
 ---
 title: "Periphery contracts"
 description: "Find the contracts around the core protocol: affiliate fee routing, the TRUST bridge, swap-and-bridge and emissions automation."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/periphery"
 ---
 
@@ -1295,7 +1295,7 @@ Periphery contracts sit around MultiVault and the emissions system. Most of them
 ---
 title: "TrustBonding"
 description: "Lock WTRUST for veTRUST, compute each epoch's reward from voting power and utilization, and claim it in time."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/trust-bonding"
 ---
 
@@ -1315,7 +1315,7 @@ TrustBonding is built on Curve's VotingEscrow. A lock's voting power starts at t
 ---
 title: "TRUST token"
 description: "Tell the three forms of TRUST apart: the ERC-20 on Base, native gas on Intuition, and WTRUST for bonding."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/contracts/trust-token"
 ---
 
@@ -1336,7 +1336,7 @@ TRUST exists in three forms. They represent the same asset at different points i
 ---
 title: "Architecture"
 description: "Trace a chain event through the event store, graph projections and processing workers to the Query API."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/architecture"
 ---
 
@@ -1353,7 +1353,7 @@ A successful receipt containing MultiVault’s `AtomCreated` log records the cre
 ---
 title: "Write a classification plugin"
 description: "Implement and fixture-test a deterministic classifier, then register it at the actual engine composition boundary."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/classification-plugin"
 ---
 
@@ -1376,7 +1376,7 @@ A classifier decides whether it recognizes input; a resolver produces canonical 
 ---
 title: "Configuration"
 description: "Find documented Core settings by service, default, and the environment where each takes effect."
-last_updated: "2026-11-17T14:57:06-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/configuration"
 ---
 
@@ -1394,7 +1394,7 @@ This reference covers the settings listed in the [configuration reference for th
 ---
 title: "Write an enrichment plugin"
 description: "Implement and test a provider with a fixture, then connect it to the enrichment preset in a Core fork."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/enrichment-plugin"
 ---
 
@@ -1411,7 +1411,7 @@ Use Node.js 22.21.0 and a checkout of the documentation repository containing th
 ---
 title: "Enrichment providers"
 description: "Find keyless enrichment sources and the optional credentials that enable additional provider coverage."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/enrichment-providers"
 ---
 
@@ -1430,7 +1430,7 @@ The following lookups are included in the stock `default` preset. External looku
 ---
 title: "Intuition Core"
 description: "Follow an event through Core and choose a guide to run a node, configure indexing, or extend atom processing."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core"
 ---
 
@@ -1445,7 +1445,7 @@ Intuition Core is a backend you run to build and query your own copy of the know
 ---
 title: "Scope what you index"
 description: "Choose what Core ingests, projects, enriches and exposes, and preview a scope before starting indexing."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/indexing-scope"
 ---
 
@@ -1468,7 +1468,7 @@ From the Core root, run:
 ---
 title: "Run a local devnet"
 description: "Run a local Anvil chain, deploy the contracts from source tooling and follow an indexed atom into Core."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/local-devnet"
 ---
 
@@ -1487,7 +1487,7 @@ Run an Anvil chain on your machine, deploy the real protocol contracts, and find
 ---
 title: "How Core uses the packages"
 description: "See which published libraries Core resolves and which parts of the system are implemented in its private workspaces."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/packages"
 ---
 
@@ -1506,7 +1506,7 @@ Core uses published libraries to interpret an atom and decide which providers ca
 ---
 title: "Releases"
 description: "Identify the Core source revision these guides cover and assess documented changes and limitations."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/releases"
 ---
 
@@ -1525,7 +1525,7 @@ Core source: [`a402f880600f92969dc8fb013ca0f69fc9a02420`](https://github.com/0xI
 ---
 title: "Run your own node"
 description: "Build Core from a pinned fork, check local services and enable indexing to read an on-chain atom."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/run-a-node"
 ---
 
@@ -1548,7 +1548,7 @@ Fork [Intuition Core](https://github.com/0xIntuition/intuition-core/tree/a402f88
 ---
 title: "Troubleshooting"
 description: "Diagnose common startup, indexing, authentication and enrichment problems in a self-hosted node."
-last_updated: "2026-11-17T14:57:06-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/core/troubleshooting"
 ---
 
@@ -1569,7 +1569,7 @@ Work in your Core fork. Keep the Compose file, profiles, host ports and deployme
 ---
 title: "Schema-backed atom creation form"
 description: "Generate a recording form from a Creation Profile, validate the fields, and see how a recording code changes the bytes used for its atom ID."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/atom-creation-form"
 ---
 
@@ -1590,7 +1590,7 @@ Build a recording form with a title, artist, album, recording code, and referenc
 ---
 title: "Read the graph from Core's Query API"
 description: "Read atoms, triples, and predicates from a local Core node with a typed client that checks HTTP errors, pagination, and response data."
-last_updated: "2026-11-17T13:38:09-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/core-query-api"
 ---
 
@@ -1611,7 +1611,7 @@ A Node CLI that reads one page of atoms, one page of triples and the predicate c
 ---
 title: "sameAs identity linking"
 description: "Review archived catalog data against three candidate atoms, then inspect the exact sameAs triple produced for the approved recording."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/identity-linking"
 ---
 
@@ -1632,7 +1632,7 @@ Review three candidates for an archived recording. One carries the same recordin
 ---
 title: "What you can build"
 description: "Choose a worked example for atom creation, predicates, identity, React wallet flows, indexed queries or catalog modeling."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples"
 ---
 
@@ -1650,7 +1650,7 @@ The packages supply shared identities and graph modeling tools. Core supplies st
 ---
 title: "Build a music catalog"
 description: "Model synthetic recordings, performers, and albums with explicit identities, predicates, and directed claims."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/music-catalog"
 ---
 
@@ -1667,7 +1667,7 @@ Build three local entity anchors and two directed claims: a recording **byArtist
 ---
 title: "Predicate picker with relationship suggestions"
 description: "Use a recording profile to filter a small catalog by relationship, resolve a predicate, and preview the ordered triple and its ID."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/predicate-picker"
 ---
 
@@ -1690,7 +1690,7 @@ Use Node.js 22.21.0. From the documentation repository root at the revision in *
 ---
 title: "React app with @0xintuition/react"
 description: "Mount a React 19 application, read atom bytes on Intuition testnet, and verify a reviewed wallet transaction against its receipt and the resulting atom."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/examples/react-app"
 ---
 
@@ -1711,7 +1711,7 @@ Build a page that reads an atom from its testnet term ID. Connect a wallet to cr
 ---
 title: "Choose your packages"
 description: "Match a development task to a pinned Intuition package and its public entry points."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/choose-packages"
 ---
 
@@ -1730,7 +1730,7 @@ Start with the operation your application needs. Install each package you import
 ---
 title: "Quickstart: your first on-chain write"
 description: "Create a unique atom on Intuition Testnet, deposit test TRUST into its vault, and read back your shares."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/first-write"
 ---
 
@@ -1753,7 +1753,7 @@ Use Node 22.18 or newer, npm, and a throwaway **testnet-only** account. You need
 ---
 title: "How the pieces fit"
 description: "Follow an entity from local bytes and identity through processing, protocol writes, and a self-hosted Core Query API."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/how-it-fits"
 ---
 
@@ -1772,7 +1772,7 @@ On the concept ladder, Protocol primitives form Tier 1, Intuition Identifier bel
 ---
 title: "Migrate from V1"
 description: "Move an intuition-ts integration to V2 packages while preserving stored identity and separating planning, writes, and Core reads."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/migrate-from-v1"
 ---
 
@@ -1793,7 +1793,7 @@ V1 covers the `intuition-ts` packages and `intuition-rs` services. V2 covers the
 ---
 title: "Quickstart: an atom ID and IID offline"
 description: "Derive canonical recording bytes and a deterministic atom ID locally, with no wallet, RPC, account, or API key."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/quickstart"
 ---
 
@@ -1814,7 +1814,7 @@ This is the packages' golden canonicalization fixture. It is separate from the s
 ---
 title: "Versions and release status"
 description: "Understand V1 and V2 generations, exact published package pins, the pinned Core source, and verified dist-tag hazards."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/get-started/versions"
 ---
 
@@ -1836,7 +1836,7 @@ The documented package release is published and stable. Install the exact versio
 ---
 title: "Conformance and test vectors"
 description: "Choose a conformance class, run the 170 published test vectors against your implementation and know what the version number promises."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/conformance"
 ---
 
@@ -1854,7 +1854,7 @@ You can implement the specification in any language. Decide which conformance cl
 ---
 title: "Entity types and identity ladders"
 description: "Look up the ratified entity types, what each one identifies and the ordered ladder of identifiers it mints from."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/entity-types"
 ---
 
@@ -1871,7 +1871,7 @@ Walk the rungs in order and stop at the first one that fires. [IID spec §5.2](h
 ---
 title: "The gen1 scheme"
 description: "Derive a Class C identifier from a recipe's normalized fields, reproduce the published hash and read what it does and does not identify."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/gen1"
 ---
 
@@ -1891,7 +1891,7 @@ A `gen1` IID looks like `int:gen1:movie:r4:fb681afe7d438cad73ae90a70f1cc55a`.
 ---
 title: "Governance and contributing"
 description: "Propose a scheme or ladder change, report an ambiguity, and learn how the freeze rule keeps every minted identifier stable."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/governance"
 ---
 
@@ -1906,7 +1906,7 @@ The Intuition Identifier is an open, MIT-licensed specification shaped by the pe
 ---
 title: "Grammar and comparison"
 description: "Parse an IID on its first two colons, validate its shape, scheme and canonical value, and compare identifiers byte for byte."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/grammar"
 ---
 
@@ -1929,7 +1929,7 @@ Every IID has the form `int:<scheme>:<value>`. This page lists the syntax, the p
 ---
 title: "Identity classes and openness tiers"
 description: "Tell registry-assigned, intrinsic and derived identifiers apart, rank them in a ladder and show their strength to users."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/identity-classes"
 ---
 
@@ -1947,7 +1947,7 @@ Not every identifier is equally strong. An ISBN is unique because a registration
 ---
 title: "Intuition Identifier"
 description: "Learn what the Intuition Identifier specification defines, how its parts fit together, and where to start implementing or contributing."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier"
 ---
 
@@ -1960,7 +1960,7 @@ The Intuition Identifier (IID) is an identifier you **compute** rather than **re
 ---
 title: "NORM-1 normalization"
 description: "Apply the frozen five-step NORM-1 algorithm to text before hashing, and learn what it deliberately leaves unchanged."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/normalization"
 ---
 
@@ -1977,7 +1977,7 @@ Apply the five steps in this order. **The step order is frozen.** A change to an
 ---
 title: "IID scheme catalog"
 description: "Look up canonical IID schemes, validation classes and normalization examples, plus the additional schemes in the published package."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/identifier/schemes"
 ---
 
@@ -1992,7 +1992,7 @@ An IID scheme tells you what a value identifies and which spellings count as the
 ---
 title: "Intuition developer docs"
 description: "Build shared identities and relationships, prepare protocol actions, and query a Core node with the V2 packages."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs"
 ---
 
@@ -2012,7 +2012,7 @@ An **atom** stores a chosen representation as bytes. Its **atom ID** identifies 
 ---
 title: "Atom services API"
 description: "Classify and enrich input through Core’s atom service and interpret batch, readiness, and error responses."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/atom-services-api"
 ---
 
@@ -2027,7 +2027,7 @@ Core’s atom service classifies input over HTTP and can run enrichment plugins 
 ---
 title: "Compatibility"
 description: "Check ESM and CommonJS support, Node and TypeScript requirements, package pins, contract artifacts, and Core source compatibility."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/compatibility"
 ---
 
@@ -2057,7 +2057,7 @@ Use exact package versions and public entry points listed in the [manifest](http
 ---
 title: "Core Query API"
 description: "Look up the methods, paths, credentials and response shapes exposed by a self-hosted Core Query API."
-last_updated: "2026-11-17T14:54:07-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/core-query-api"
 ---
 
@@ -2072,7 +2072,7 @@ The Query API serves the knowledge graph on your own Core node. Its default addr
 ---
 title: "Glossary"
 description: "Look up terms used in Intuition V2 and follow each definition to its underlying concept."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/glossary"
 ---
 
@@ -2091,7 +2091,7 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 ---
 title: "Reference"
 description: "Find a package, API, contract, network, or catalog entry by the question you need to answer."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference"
 ---
 
@@ -2115,7 +2115,7 @@ The [package index](https://docs.intuition.systems/docs/reference/packages) show
 ---
 title: "Testnet faucet"
 description: "Request tTRUST for Intuition testnet and check the balance on chain 13579."
-last_updated: "2026-11-17T11:48:21-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/networks/faucet"
 ---
 
@@ -2130,7 +2130,7 @@ After a transfer is confirmed, look up the receiving address in the [testnet exp
 ---
 title: "Networks"
 description: "Find the chain ID, native currency, RPC transports and explorer for each Intuition network."
-last_updated: "2026-12-03T09:42:51-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/networks"
 ---
 
@@ -2151,7 +2151,7 @@ Select the Intuition chain that holds the state you want to read. The deployment
 ---
 title: "@0xintuition/atom-classification"
 description: "Run an explicit plugin set and inspect canonical classifications, publishable fields, and resolver failures."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/atom-classification"
 ---
 
@@ -2172,7 +2172,7 @@ Use it to turn an input into typed identity data before enrichment or a creation
 ---
 title: "@0xintuition/atom-enrichment"
 description: "Execute selected providers, preserve partial artifacts and provenance, and extract classification fields."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/atom-enrichment"
 ---
 
@@ -2193,7 +2193,7 @@ Use it when you need provider metadata, a selected provider plan, or normalized 
 ---
 title: "@0xintuition/atom-parser"
 description: "Detect and normalize atom inputs locally, or explicitly inspect remote content under a bounded transport policy."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/atom-parser"
 ---
 
@@ -2214,7 +2214,7 @@ Use local detection before choosing a classification plugin or asking a reader t
 ---
 title: "@0xintuition/atom-runtime"
 description: "Compose and reuse classification and enrichment engines with explicit plugins, caches, and runtime configuration."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/atom-runtime"
 ---
 
@@ -2237,7 +2237,7 @@ Use ESM `import` or CommonJS `require()` and Promises on Node 20 or newer. See [
 ---
 title: "@0xintuition/classifications"
 description: "Use entity specifications, Creation Profiles, identity ladders, and validated descriptive atom data."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/classifications"
 ---
 
@@ -2258,7 +2258,7 @@ Use `/creation/<slug>` for a known creation flow; use root registry helpers for 
 ---
 title: "@0xintuition/cli"
 description: "Discover contract encoders and generate calldata without configuring a wallet or submitting transactions."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/cli"
 ---
 
@@ -2279,7 +2279,7 @@ Use it when a script or agent needs to discover an encoder or prepare a specific
 ---
 title: "@0xintuition/curves"
 description: "Calculate local curve previews and fee quotes using explicit integer units, state, and configuration."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/curves"
 ---
 
@@ -2302,7 +2302,7 @@ Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible bro
 ---
 title: "@0xintuition/deployments"
 description: "Select pinned chain metadata, contract addresses, ABIs, and separately imported bytecode."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/deployments"
 ---
 
@@ -2327,7 +2327,7 @@ Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible bro
 ---
 title: "@0xintuition/ids"
 description: "Hash exact atom bytes and ordered triple components into protocol IDs without creating on-chain terms."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/ids"
 ---
 
@@ -2350,7 +2350,7 @@ Use ESM `import` or CommonJS `require()` on Node 20+. Public subpaths work in bo
 ---
 title: "@0xintuition/iid-ladder"
 description: "Project supplied identifiers through strong-ID, provider-handle, and URL choices with an explicit fallback."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/iid-ladder"
 ---
 
@@ -2371,7 +2371,7 @@ Use it before atom construction when imports contain several candidate identifie
 ---
 title: "@0xintuition/iid-registry"
 description: "Map IIDs to classifications, ordered provider capabilities, and identifier hints offline."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/iid-registry"
 ---
 
@@ -2392,7 +2392,7 @@ Use it when a parsed identifier needs semantic meaning or an enrichment plan. A 
 ---
 title: "@0xintuition/iid-spec"
 description: "Read the packaged IID specification and conformance data alongside the canonical identifier specification."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/iid-spec"
 ---
 
@@ -2417,7 +2417,7 @@ The JSON artifacts can be read from Node; there is no root runtime export.
 ---
 title: "@0xintuition/iid"
 description: "Parse, canonicalize, validate, and derive identifier strings without network calls."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/iid"
 ---
 
@@ -2438,7 +2438,7 @@ Use `inspectIntuitionId` for a typed validity result and `SCHEMES` for explicit 
 ---
 title: "Packages"
 description: "Explore all 21 V2 packages by layer and see their direct runtime dependencies."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages"
 ---
 
@@ -2453,7 +2453,7 @@ An atom ID identifies exact bytes. An IID names an entity. A [triple](https://do
 ---
 title: "@0xintuition/periphery"
 description: "Use direct FeeProxy, router, and bridge wrappers with explicit deployment and execution boundaries."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/periphery"
 ---
 
@@ -2481,7 +2481,7 @@ Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible bro
 ---
 title: "@0xintuition/pipeline-runtime"
 description: "Bound Promise work, share cache contracts, handle cancellation, and observe provider requests."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/pipeline-runtime"
 ---
 
@@ -2502,7 +2502,7 @@ Use it when a host needs ordered concurrent work or a consistent outcome vocabul
 ---
 title: "@0xintuition/predicates"
 description: "Select canonical relationship keys, labels, serialized atom data, and deterministic predicate IDs."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/predicates"
 ---
 
@@ -2523,7 +2523,7 @@ Use a known predicate subpath for one relationship, or the root registry for dis
 ---
 title: "@0xintuition/primitives"
 description: "Build validated atom and triple blueprints, select IID representations, and compute their exact bytes and IDs offline."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/primitives"
 ---
 
@@ -2544,7 +2544,7 @@ Use `buildIidAnchor` for identifier-first atoms, descriptive `buildAtom` helpers
 ---
 title: "@0xintuition/protocol"
 description: "Choose explicit read, encode, or write behavior for core Intuition contracts using typed viem wrappers."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/protocol"
 ---
 
@@ -2565,7 +2565,7 @@ Use a read wrapper for RPC state, an `Encode` helper for calldata, or a write wr
 ---
 title: "@0xintuition/react"
 description: "Configure providers and use chain read, write, and transaction-flow hooks in a React application."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/react"
 ---
 
@@ -2586,7 +2586,7 @@ Use it inside an existing React application that needs atom, triple, vault, or p
 ---
 title: "@0xintuition/schema-org"
 description: "Look up pinned schema.org types, declared properties, and inherited property provenance offline."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/schema-org"
 ---
 
@@ -2607,7 +2607,7 @@ Use a direct type import when the type is known, or root lookup helpers for dyna
 ---
 title: "@0xintuition/sdk"
 description: "Prepare protocol actions and JSON-serializable envelopes with explicit inputs, effects, and execution boundaries."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/packages/sdk"
 ---
 
@@ -2628,7 +2628,7 @@ Use actions for a deposit, redemption, creation, FeeProxy, or TrustBonding workf
 ---
 title: "Predicate catalog"
 description: "Find a predicate’s key, status and deterministic atom ID in the published predicate registry."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/predicates"
 ---
 
@@ -2643,7 +2643,7 @@ A predicate names the relation a triple asserts between its subject and object. 
 ---
 title: "API client"
 description: "SDK declarations for api client. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/api"
 ---
 
@@ -2664,7 +2664,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 ---
 title: "Dynamic-fee curve actions"
 description: "SDK declarations for dynamic-fee curve actions. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/dynamic-fee-curve"
 ---
 
@@ -2685,7 +2685,7 @@ Reads every tier's manual fee override for a curve, in the shape the pure tier m
 ---
 title: "FeeProxy affiliate profile"
 description: "SDK declarations for feeproxy affiliate profile. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/fee-proxy-affiliate-profile"
 ---
 
@@ -2706,7 +2706,7 @@ Reads everything a builder dashboard shows for one affiliate in one batched read
 ---
 title: "FeeProxy plans and execution"
 description: "SDK declarations for feeproxy plans and execution. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/fee-proxy-builders"
 ---
 
@@ -2727,7 +2727,7 @@ Checks everything a FeeProxy deposit or create needs before it can land, mirrori
 ---
 title: "FeeProxy refund preparation"
 description: "SDK declarations for feeproxy refund preparation. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/fee-proxy-claim-refund-if-any"
 ---
 
@@ -2748,7 +2748,7 @@ Checks the pull-fallback refund ledger and builds a `claimRefundTo` transaction 
 ---
 title: "FeeProxy URI creation"
 description: "SDK declarations for feeproxy uri creation. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/fee-proxy"
 ---
 
@@ -2769,7 +2769,7 @@ Prepares a `createAtomsWithUrisVia` transaction routed through an affiliate: rea
 ---
 title: "SDK function reference"
 description: "Find public SDK functions, action envelopes, types, defaults, and effects at the pinned source revision."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk"
 ---
 
@@ -2791,7 +2791,7 @@ Each page lists exact inputs, return types, defaults, effects, and source lines.
 ---
 title: "MultiVault actions"
 description: "SDK declarations for multivault actions. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/multivault"
 ---
 
@@ -2812,7 +2812,7 @@ Resolves the base MultiVault will charge fees on for a deposit.
 ---
 title: "Bridge action envelopes"
 description: "SDK declarations for bridge action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/plans-base"
 ---
 
@@ -2837,7 +2837,7 @@ Encode approval and Base-to-Intuition TRUST bridge steps using supplied allowanc
 ---
 title: "Dynamic-fee action envelopes"
 description: "SDK declarations for dynamic-fee action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/plans-dynamic-fee-curve"
 ---
 
@@ -2858,7 +2858,7 @@ Builds a deposit plan into a dynamic-fee vault: resolves the curve from the regi
 ---
 title: "FeeProxy action envelopes"
 description: "SDK declarations for feeproxy action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/plans-fee-proxy"
 ---
 
@@ -2879,7 +2879,7 @@ Builds a `createAtomsWithUrisVia` plan routed through an affiliate: validates ev
 ---
 title: "MultiVault action envelopes"
 description: "SDK declarations for multivault action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/plans-multivault"
 ---
 
@@ -2904,7 +2904,7 @@ Build a JSON-serializable deposit envelope using caller-supplied vault, fee, and
 ---
 title: "TrustBonding action envelopes"
 description: "SDK declarations for trustbonding action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/plans-trust-bonding"
 ---
 
@@ -2929,7 +2929,7 @@ Build reward-claim steps from supplied epoch and claim state, without fetching o
 ---
 title: "Portfolio reads"
 description: "SDK declarations for portfolio reads. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/portfolio"
 ---
 
@@ -2948,7 +2948,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 ---
 title: "Create and validate action envelopes"
 description: "SDK declarations for create and validate action envelopes. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/schema-create-agent-action-envelope"
 ---
 
@@ -2973,7 +2973,7 @@ Convert a bigint to its decimal string representation for a JSON action envelope
 ---
 title: "Resolve action targets"
 description: "SDK declarations for resolve action targets. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/schema-resolve-agent-action-target"
 ---
 
@@ -2998,7 +2998,7 @@ Resolve a chain and contract intent through the deployment catalog. Unsupported 
 ---
 title: "Action envelope types"
 description: "SDK declarations for action envelope types. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/schema-types"
 ---
 
@@ -3019,7 +3019,7 @@ Signatures show the exact accepted inputs and return types. Named input/output s
 ---
 title: "TrustBonding actions"
 description: "SDK declarations for trustbonding actions. Inputs, return types, defaults, effects, and immutable source links."
-last_updated: "2026-12-02T13:59:08-08:00"
+last_updated: "2026-12-03T12:15:21-08:00"
 source: "https://docs.intuition.systems/docs/reference/sdk/trust-bonding"
 ---
 
