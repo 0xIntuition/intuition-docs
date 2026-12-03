@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "@0xintuition/atom-parser", "@0xintuition/atom-runtime", "@0xintuition/classifications", "@0xintuition/cli", "@0xintuition/curves", "@0xintuition/deployments", "@0xintuition/ids", "@0xintuition/iid", "@0xintuition/iid-ladder", "@0xintuition/iid-registry", "@0xintuition/iid-spec", "@0xintuition/periphery", "@0xintuition/pipeline-runtime", "@0xintuition/predicates", "@0xintuition/primitives", "@0xintuition/protocol", "@0xintuition/react", "@0xintuition/schema-org", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Install the smallest package set that supports your task and keep its exact versions in your lockfile.
 
 ## Before you start
@@ -119,3 +117,5 @@ Both commands print `int:isrc:USRC17607839`. They do not contact an RPC or submi
 ## Related
 
 [Build a music catalog](/docs/examples/music-catalog), [creation profiles](/docs/build/creation-profiles), and [action envelopes](/docs/build/action-plans) use these pins. Source: [release policy](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/release.md).
+
+<AppliesTo />

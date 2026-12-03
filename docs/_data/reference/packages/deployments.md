@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/deployments"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 The shared source of contract ABIs, deployment addresses, chain definitions, and bytecode consumed by the protocol packages. Address selection is a local lookup; it does not query or deploy a contract.
@@ -70,3 +68,5 @@ ABIs and bytecode have distinct uses. Metalayer `MetaERC20Hub`, `MetaERC20Spoke`
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/README.md), [lookup helpers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/helpers.ts), and [contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md).
+
+<AppliesTo />

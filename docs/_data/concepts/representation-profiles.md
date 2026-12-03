@@ -8,8 +8,6 @@ packages: ["@0xintuition/iid", "@0xintuition/primitives"]
 depends_on: ["iid", "atoms"]
 ---
 
-<AppliesTo />
-
 A representation profile describes the atom data that carries an IID. P0 stores the bare canonical identifier, P1 adds the evidence needed to interpret or re-derive it, and P2 adds descriptive fields. The IID names the entity; the atom ID identifies the exact stored bytes, so different representations of one IID can have different atom IDs.
 
 **Builds on:** [The Intuition Identifier](/docs/concepts/iid), [Atoms](/docs/concepts/atoms).
@@ -99,3 +97,5 @@ The labels are `p1` and `p2`. Both comparisons return `true`, and neither payloa
 ## Next
 
 [Protocol writes](/docs/concepts/protocol-writes) uses the selected bytes in a transaction plan. Keep them unchanged through review and submission.
+
+<AppliesTo />

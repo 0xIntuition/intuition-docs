@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/atom-classification","@0xintuition/atom-enrichment","@0xintuition/atom-parser","@0xintuition/atom-runtime","@0xintuition/classifications","@0xintuition/cli","@0xintuition/curves","@0xintuition/deployments","@0xintuition/ids","@0xintuition/iid","@0xintuition/iid-ladder","@0xintuition/iid-registry","@0xintuition/iid-spec","@0xintuition/periphery","@0xintuition/pipeline-runtime","@0xintuition/predicates","@0xintuition/primitives","@0xintuition/protocol","@0xintuition/react","@0xintuition/schema-org","@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Start with the operation your application needs. Install each package you import directly, even when another package includes it as a dependency. The linked references include exact install commands and supported entry points.
 
 | I want to… | Install | Then read |
@@ -38,3 +36,5 @@ Start with the operation your application needs. Install each package you import
 To read the **indexed graph**, run a Core node and use its Query API. For a first local project, the offline quickstart needs just the primitives package. [Query your Core node](/docs/build/query-core) · [Offline quickstart](/docs/get-started/quickstart) · [Install compatible packages](/docs/build/install)
 
 Sources include the [package task guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md) and the [package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md).
+
+<AppliesTo />

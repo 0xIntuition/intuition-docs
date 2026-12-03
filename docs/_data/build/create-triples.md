@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/protocol", "@0xintuition/sdk", "@0xintuition/ids"]
 ---
 
-<AppliesTo />
-
 Create a relationship from three existing term IDs and verify the base triple and its counter on the default curve.
 
 ## Before you start
@@ -89,3 +87,5 @@ If a slot is missing, finish that term’s creation and check its receipt first.
 ## Related
 
 [Triples](/docs/concepts/triples) · [Batch writes](/docs/build/batch-writes) · [SDK MultiVault actions](/docs/reference/sdk/multivault)
+
+<AppliesTo />

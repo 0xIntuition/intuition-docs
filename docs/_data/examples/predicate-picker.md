@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/predicates", "@0xintuition/classifications", "@0xintuition/ids"]
 ---
 
-<AppliesTo />
-
 **Time:** 15 minutes · **Steps:** 3
 
 ## What you'll build
@@ -174,3 +172,5 @@ The runner also checks that swapping the group and recording produces a differen
 ## Next steps
 
 Adapt the [relationship suggestion guide](/docs/build/suggest-relationships) to your own catalog, or use [identity linking](/docs/examples/identity-linking) to review two representations of the same recording.
+
+<AppliesTo />

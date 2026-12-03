@@ -8,8 +8,6 @@ packages: ["@0xintuition/iid-spec", "@0xintuition/iid"]
 depends_on: ["atoms", "deterministic-ids"]
 ---
 
-<AppliesTo />
-
 An Intuition Identifier (IID) is a string of the form `int:<scheme>:<value>` that names an entity. An atom can carry that string in its data. The protocol derives a separate 32-byte atom ID from the entire payload. You can compare IIDs to check whether two records carry the same name, and compare atom IDs to check whether they address the same atom.
 
 **Builds on:** [Atoms](/docs/concepts/atoms), [Deterministic IDs](/docs/concepts/deterministic-ids).
@@ -44,3 +42,5 @@ Encoding the same IID inside a JSON object adds bytes. That representation has i
 - Read [Schemes and canonical form](/docs/concepts/iid-schemes) to compare source spellings and [Representation profiles](/docs/concepts/representation-profiles) to choose the stored bytes.
 - See how [Classifications](/docs/concepts/classifications) select identity rules and how [Atom parsing](/docs/concepts/atom-parsing) handles raw input.
 - Use [sameAs](/docs/concepts/same-as) to express a claim about two existing atoms.
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/iid-spec"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 This package distributes IID specification documents and machine-readable conformance fixtures. It has no JavaScript runtime API; the canonical authority for these docs is the separate Intuition Identifier specification.
@@ -75,3 +73,5 @@ The canonical specification is version 0.1.0. Its §7.8 distinguishes identity d
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec/README.md).
 
 [Canonical specification](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/00-overview.md) · [Canonical registry governance](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md) · [Packaged representation profiles](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec/spec/07-representation-profiles.md).
+
+<AppliesTo />

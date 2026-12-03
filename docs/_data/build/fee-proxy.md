@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/periphery", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Route an atom creation or deposit through an affiliate’s FeeProxy and verify each approval and routed payment separately.
 
 ## Before you start
@@ -116,3 +114,5 @@ If a fee rises above the encoded guard, the proxy pauses, the recipient rejects 
 ## Related
 
 [Deposit and redeem](/docs/build/deposit-redeem) · [Batch writes](/docs/build/batch-writes) · [Affiliate profile fields](/docs/reference/sdk/fee-proxy-affiliate-profile)
+
+<AppliesTo />

@@ -19,9 +19,9 @@ const rows = loadLaunchRoutes(
 
 // Adapted from #112's complete-document navigation check. The authored sidebar
 // now has a normative phase order and may not generate category index pages.
-test('authored navigation covers the exact 134 launch routes once in launch order', () => {
+test('authored navigation covers the exact 135 launch routes once in launch order', () => {
   assert.deepEqual(Object.keys(sidebars), ['docs']);
-  assert.equal(docs.length, 134);
+  assert.equal(docs.length, 135);
   assert.deepEqual(
     new Set(docs.map((doc) => doc.route)),
     new Set(rows.map((row) => row.route)),

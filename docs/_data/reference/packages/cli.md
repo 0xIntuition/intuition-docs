@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/cli"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 An `intuition` executable for encoder discovery and deterministic calldata generation, plus library exports for encoders and compatibility plan aliases. It does not own public clients, wallets, simulation, or submission.
@@ -60,3 +58,5 @@ Review [action plans](/docs/build/action-plans) before handing encoded output to
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md), [network support matrix](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/docs/network-support-matrix.md), and [executable source](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/src/bin).
+
+<AppliesTo />

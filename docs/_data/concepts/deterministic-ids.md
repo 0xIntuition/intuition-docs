@@ -8,8 +8,6 @@ packages: ["@0xintuition/ids", "@0xintuition/primitives"]
 depends_on: ["atoms", "triples"]
 ---
 
-<AppliesTo />
-
 An ID is deterministic when anyone following the same rule with the same inputs gets the same result. Two catalogs can derive the ID of a recording independently and agree on which claim to reference before either opens a connection to a chain.
 
 **Builds on:** [Atoms](/docs/concepts/atoms), [Triples, counter-triples and nested triples](/docs/concepts/triples).
@@ -72,3 +70,5 @@ All four comparisons print `true`. The text and its UTF-8 encoding describe the 
 ## Next
 
 [Intuition Identifiers](/docs/concepts/iid) addresses the real-world naming problem. [Protocol writes](/docs/concepts/protocol-writes) explains how a known ID becomes part of an on-chain operation.
+
+<AppliesTo />

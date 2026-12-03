@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-parser"]
 ---
 
-<AppliesTo />
-
 Turn a pasted URL, IID, or text label into a local candidate that your application can inspect before classification.
 
 ## Before you start
@@ -90,3 +88,5 @@ All four returned candidates in this run have an empty warnings list, including 
 ## Related
 
 [Atom parser package](/docs/reference/packages/atom-parser), [detection order](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/detect.ts), [remote inspection and byte checks](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/parse.ts), and [IID result fields](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/iid.ts).
+
+<AppliesTo />

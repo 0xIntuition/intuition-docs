@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/sdk", "@0xintuition/protocol", "@0xintuition/ids", "@0xintuition/predicates", "@0xintuition/primitives", "@0xintuition/cli"]
 ---
 
-<AppliesTo />
-
 Move an existing integration to the V2 package boundaries without silently changing historical atom bytes, IDs, claims, or positions.
 
 ## Before you start
@@ -295,3 +293,5 @@ The following mapping comes from the version switcher's equivalence data. Other 
 {/* generated:end */}
 
 Sources: [SDK migration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/migration.md), [protocol API](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md).
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/primitives", "@0xintuition/iid", "@0xintuition/iid-registry"]
 ---
 
-<AppliesTo />
-
 **Time:** 10 minutes · **Steps:** 6
 
 ## What you'll build
@@ -148,3 +146,5 @@ The last line is an atom ID, not an IID string. The assertions run before any ou
 - [Protocol writes](/docs/concepts/protocol-writes) explains the separate transaction lifecycle.
 
 Sources: [Getting started](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md), [golden anchor tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/__tests__/anchor.test.ts).
+
+<AppliesTo />

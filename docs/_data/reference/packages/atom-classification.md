@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-classification"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 A plugin engine that classifies input and resolves canonical envelopes in client-only, progressive, or server-only modes. It executes classification logic; the classifications package owns the canonical entity specifications.
@@ -146,3 +144,5 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/README.md), [canonical output contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [plugin authoring](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/plugin-authoring.md), and [engine implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/src/engine.ts).
+
+<AppliesTo />

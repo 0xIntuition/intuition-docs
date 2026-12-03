@@ -95,10 +95,11 @@ test('footer recognizes native trailing-slash landings and preserves fallback pr
 
 test('noscript links the eight launch section landings and required version/agent files', () => {
   const source = fs.readFileSync(
-    path.join(ROOT, 'src/pages/index.jsx'),
+    path.join(ROOT, 'src/pages/index.tsx'),
     'utf8',
   );
-  assert.match(source, /<Redirect to="\/docs" \/>/);
+  assert.match(source, /<FilmPage \/>/);
+  assert.match(source, /landingGateScript\(\)/);
   const noscript = source.match(/<noscript>[\s\S]*?<\/noscript>/)[0];
   assert.deepEqual(
     [...noscript.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
@@ -138,7 +139,7 @@ test('actual current tree drives five V2 footer links and top-level noscript cov
   assert.deepEqual(links[3], initialLinks[3]);
   for (const { href } of links) assert.ok(allRoutes.has(href), href);
   const source = fs.readFileSync(
-    path.join(ROOT, 'src/pages/index.jsx'),
+    path.join(ROOT, 'src/pages/index.tsx'),
     'utf8',
   );
   const noscript = source.match(/<noscript>[\s\S]*?<\/noscript>/)[0];
@@ -170,7 +171,7 @@ test('all src docs destinations pass the shared codemod matcher', (t) => {
     for (const { target } of checkContent(fs.readFileSync(file, 'utf8'), {
       version: 'src',
       launchRoutes,
-      excludeNoscript: relative === 'src/pages/index.jsx',
+      excludeNoscript: relative === 'src/pages/index.tsx',
     }))
       failures.push(`${relative}: ${target}`);
   }

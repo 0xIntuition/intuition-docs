@@ -7,8 +7,6 @@ reader: ["plugin"]
 packages: ["@0xintuition/atom-enrichment"]
 ---
 
-<AppliesTo />
-
 Turn a classified album URL into a title with a traceable source, test the plugin offline, and add it to the enrichment preset in your Core fork.
 
 ## Before you start
@@ -170,3 +168,5 @@ Look for `status: "success"`, `artifacts[0].data.title` equal to `Night Train`, 
 - [Enrichment providers](/docs/core/enrichment-providers)
 - [Write a classification plugin](/docs/core/classification-plugin)
 - [Classify and enrich input](/docs/build/classify-enrich)
+
+<AppliesTo />

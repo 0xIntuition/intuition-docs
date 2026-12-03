@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/protocol"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Typed wrappers, encoders, ABIs, and receipt parsers for core contracts including MultiVault, TrustBonding, WrappedTrust, and emissions controllers. It reads and writes chain state; it does not serve the indexed graph from a Core node.
@@ -79,3 +77,5 @@ Receipt parsers fetch and filter logs. Supply the expected emitter where support
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md), [root exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/index.ts), [deposit encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/deposit-encode.ts), and [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts).
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-parser"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Detect and normalize IIDs, text, JSON objects and arrays, URLs, IPFS URIs, addresses, names, and ISBNs into a `ParseResult`. Parsing identifies the input's shape; it does not resolve the entity, assign a canonical classification, or create an atom on-chain.
@@ -84,3 +82,5 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/README.md), [public parser](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/parse.ts), and [pinned-transport test](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/__tests__/pinned-transport.test.ts).
+
+<AppliesTo />

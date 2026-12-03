@@ -570,10 +570,10 @@ function assertDocHtml(
         if (
           applies.length !== 1 ||
           headerIndex !== 0 ||
-          bodyElements[headerIndex + 1] !== applies[0]
+          bodyElements.at(-1) !== applies[0]
         )
           errors.push(
-            'AppliesTo must be the first body element after the title header',
+            'AppliesTo must be the last body element after the page content',
           );
         else if (visibleText(applies[0]) !== expected)
           errors.push(
@@ -584,7 +584,7 @@ function assertDocHtml(
           'Pages without packages must not render AppliesTo metadata',
         );
       if (doc.id === 'reference/sdk/api') {
-        const warning = bodyElements[headerIndex + 2];
+        const warning = bodyElements[headerIndex + 1];
         const expected = SDK_API_WARNING.replace(
           /\[([^\]]+)\]\([^)]+\)/g,
           '$1',
@@ -601,7 +601,7 @@ function assertDocHtml(
           ).length
         )
           errors.push(
-            'SDK API warning must immediately follow AppliesTo in the built body',
+            'SDK API warning must immediately follow the title header in the built body',
           );
       }
       if (/graphql/i.test(bodyText) && !GRAPHQL_PAGES.has(doc.id))

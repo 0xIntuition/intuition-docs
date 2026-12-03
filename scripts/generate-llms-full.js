@@ -539,19 +539,19 @@ function cleanContent(
     };
     preserveInlineCode(parsed.tree);
 
-    const first = parsed.tree.children[0];
+    const last = parsed.tree.children.at(-1);
     if (
       packages.length &&
-      first?.type === 'mdxJsxFlowElement' &&
-      first.name === 'AppliesTo' &&
-      !first.attributes.length &&
+      last?.type === 'mdxJsxFlowElement' &&
+      last.name === 'AppliesTo' &&
+      !last.attributes.length &&
       /^<AppliesTo\s*\/>$/.test(
-        content.slice(first.position.start.offset, first.position.end.offset),
+        content.slice(last.position.start.offset, last.position.end.offset),
       )
     ) {
       replacements.push({
-        start: first.position.start.offset,
-        end: first.position.end.offset,
+        start: last.position.start.offset,
+        end: last.position.end.offset,
         text: appliesToMarkdown(packages, manifest),
       });
     }

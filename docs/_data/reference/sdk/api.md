@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk"]
 generated_by: scripts/generate-package-reference.js
 ---
 
-<AppliesTo />
-
 This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](/docs/build/read-with-sdk).
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts).
@@ -196,3 +194,5 @@ type GraphqlSuccess<TData> = {
   errors?: Array<{ message?: string }>;
 };
 ```
+
+<AppliesTo />

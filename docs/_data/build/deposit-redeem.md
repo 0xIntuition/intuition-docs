@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/sdk", "@0xintuition/protocol", "@0xintuition/curves"]
 ---
 
-<AppliesTo />
-
 Deposit native assets into a term’s vault or redeem its shares for a payout, using a fresh quote for your selected curve and account.
 
 ## Before you start
@@ -91,3 +89,5 @@ A paused contract, insufficient shares, missing approval, minimum deposit, prohi
 ## Related
 
 [Create atoms](/docs/build/create-atoms) · [Batch writes](/docs/build/batch-writes) · [SDK MultiVault reference](/docs/reference/sdk/multivault)
+
+<AppliesTo />

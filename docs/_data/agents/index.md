@@ -7,8 +7,6 @@ reader: ["agent"]
 packages: ["@0xintuition/cli", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Start an agent with a concrete outcome, the release manifest, and the relevant recipe. Have it produce data for review or an unsigned plan, then verify the result against the pinned public APIs.
 
 ## Read in this order
@@ -68,3 +66,5 @@ Next action:
 ```
 
 Source: [SDK action envelopes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md).
+
+<AppliesTo />

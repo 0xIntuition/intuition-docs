@@ -7,8 +7,6 @@ reader: ["app", "operator"]
 packages: ["@0xintuition/protocol"]
 ---
 
-<AppliesTo />
-
 Filter receipt logs by the emitting contract address before decoding them. Indexed fields can be filtered as topics. The remaining fields come from the log data. For example, a FeeProxy deposit can produce both a MultiVault deposit event and a FeeProxy routing event in one receipt.
 
 ## Decode events
@@ -41,3 +39,5 @@ A custom error has a selector and, for errors that take arguments, ABI-encoded d
 A MultiVault call can also propagate an error from a curve or its registry, such as `BondingCurveRegistry_InvalidCurveId()`. Use `MultiVaultWithRevertsAbi` to decode those cases. The packages library constructs this composite by adding distinct external error signatures to `MultiVaultAbi`. It keeps the published MultiVault ABI available separately.
 
 [MultiVault events](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVault.sol) · [FeeProxy errors](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IFeeProxy.sol) · [TrustBonding events and errors](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/ITrustBonding.sol) · [Composite ABI source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/abis/multivault-reverts-abi.ts)
+
+<AppliesTo />

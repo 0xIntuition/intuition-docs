@@ -8,8 +8,6 @@ packages: ["@0xintuition/schema-org"]
 depends_on: ["classifications"]
 ---
 
-<AppliesTo />
-
 The schema.org vocabulary gives applications a shared meaning for names such as `MusicRecording`, `byArtist` and `name`. Intuition packages use a pinned copy so two applications using the same release can look up the same definitions offline. A classification chooses which of those properties its Creation Profile exposes.
 
 **Builds on:** [Classifications](/docs/concepts/classifications).
@@ -42,3 +40,5 @@ Reading only the recording’s direct properties would miss the inherited title 
 ## Next
 
 Explore the [schema.org package reference](/docs/reference/packages/schema-org) for the lookup functions and generated type modules.
+
+<AppliesTo />

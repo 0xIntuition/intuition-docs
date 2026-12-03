@@ -8,8 +8,6 @@ packages: ["@0xintuition/predicates"]
 depends_on: ["triples", "classifications"]
 ---
 
-<AppliesTo />
-
 A predicate names the relationship between a triple’s subject and object. In Intuition it is itself an atom. The predicate registry connects a stable lookup key and a human-readable label to the canonical atom data and its deterministic ID. A triple uses that ID in the middle position.
 
 **Builds on:** [Triples](/docs/concepts/triples), [Classifications](/docs/concepts/classifications).
@@ -62,3 +60,5 @@ For the pinned predicate, `byArtistId` is `0x13d5d4ad6ae3a4e1b5043141b6ce4633c2d
 ## Next
 
 Use [sameAs and identity linking](/docs/concepts/same-as) to see how another registered predicate connects two representations.
+
+<AppliesTo />

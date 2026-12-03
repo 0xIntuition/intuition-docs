@@ -32,7 +32,7 @@ Choose a kind that fits the reader’s task. For a how-to, state the goal in one
 
 For a tutorial, show the estimated time and step count, then explain what the reader will build and how to run it. For a concept, follow a neighboring concept page’s structure and link its prerequisites. For a reference, organize the facts around what a reader needs to look up. Use a page of the same kind and section as your starting point.
 
-Set `title`, `sidebar_label`, a description of up to 160 characters, `kind`, `reader` and `packages` in front matter. Write lists as single-line JSON arrays. For example, `reader: ["app"]` addresses application developers. Use `packages: []` when no specific package applies. Otherwise list the relevant manifest package names and place `<AppliesTo />` immediately after the front matter. Pages under `concepts/` also declare `depends_on`. The file path determines the route, and the title supplies the page heading.
+Set `title`, `sidebar_label`, a description of up to 160 characters, `kind`, `reader` and `packages` in front matter. Write lists as single-line JSON arrays. For example, `reader: ["app"]` addresses application developers. Use `packages: []` when no specific package applies. Otherwise list the relevant manifest package names and place `<AppliesTo />` at the end of the page, after all content and related links. Pages under `concepts/` also declare `depends_on`. The file path determines the route, and the title supplies the page heading.
 
 ### 3. Update the source and its navigation
 

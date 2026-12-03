@@ -60,8 +60,7 @@ function validateConcept(doc, page, rows, shipped, fail) {
   const intro = page.prose
     .slice(0, page.headings[0]?.start)
     .trim()
-    .replace(/^(?:import[^\n]*\n\s*)*/, '')
-    .replace(/^<AppliesTo\s*\/>\s*/, '');
+    .replace(/^(?:import[^\n]*\n\s*)*/, '');
   const fields = intro.match(
     /^([\s\S]+?)\n+\*\*Builds on:\*\*[ \t]*(.*?)\n+\*\*Implemented by:\*\*[ \t]*(.*)$/,
   );

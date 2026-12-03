@@ -38,7 +38,7 @@ const READ_CLIENT_PAGES = new Set([
   'reference/sdk/api',
   'get-started/migrate-from-v1',
 ]);
-const PHASE_COUNTS = [3, 61, 95, 114, 134];
+const PHASE_COUNTS = [3, 61, 95, 114, 135];
 const SDK_API_WARNING = `This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](${versions.current.routeBase}/build/read-with-sdk).`;
 const GRAPHQL_NOTE = `There is no V2 GraphQL endpoint yet; one is planned for Intuition Core. The V1 GraphQL API is documented in the [V1 docs](${versions.v1.routeBase}/graphql-api/overview).`;
 const IID_OPERATION = '/api/iids/{iid}/atoms';
@@ -223,11 +223,6 @@ function validateDocs(
       if (manifest)
         for (const name of fm.packages)
           if (!packages.has(name)) fail(`unknown manifest package: ${name}`);
-      if (
-        fm.packages.length &&
-        !/^\s*(?:import[^\n]*\n\s*)*<AppliesTo\s*\/>/.test(body)
-      )
-        fail('AppliesTo must be the first body element for package pages');
     }
     if (Array.isArray(fm.depends_on))
       for (const slug of fm.depends_on) {
@@ -243,6 +238,17 @@ function validateDocs(
     } catch (error) {
       fail(error.message);
       continue;
+    }
+    if (fm.packages?.length) {
+      const applies = parsed.tree.children.filter(
+        (node) => node.type === 'mdxJsxFlowElement' && node.name === 'AppliesTo',
+      );
+      if (
+        applies.length !== 1 ||
+        parsed.tree.children.at(-1) !== applies[0] ||
+        applies[0].attributes.length
+      )
+        fail('AppliesTo must be the last body element for package pages');
     }
     if (/^\s{0,3}#(?:\s|$)/m.test(withoutFences(parsed)) || /<h1\b/i.test(body))
       fail('body H1 headings are forbidden');
@@ -327,9 +333,9 @@ function validateDocs(
       );
     if (
       id === 'reference/sdk/api' &&
-      !body.trimStart().startsWith(`<AppliesTo />\n\n${SDK_API_WARNING}`)
+      !body.trimStart().startsWith(SDK_API_WARNING)
     )
-      fail('generated SDK API warning must immediately follow AppliesTo');
+      fail('generated SDK API warning must be the first body paragraph');
     if (
       ['build/read-with-sdk', 'concepts/indexing-and-querying'].includes(id) &&
       !body.includes(GRAPHQL_NOTE)
@@ -337,7 +343,7 @@ function validateDocs(
       fail('the required V1 GraphQL overview note is missing');
     if (id === 'build/read-with-sdk') {
       const firstParagraph = body
-        .replace(/^\s*<AppliesTo\s*\/>\s*/, '')
+        .trimStart()
         .split(/\n\s*\n/)[0];
       if (
         !firstParagraph.includes(
@@ -706,7 +712,7 @@ if (require.main === module) {
     const result = run(parseArguments(process.argv.slice(2)));
     if (result.errors.length) throw new Error(result.errors.join('\n'));
     console.log(
-      `V2 structure PASS: ${result.count} docs; 134 planned routes; ${result.initialized ? 'shipped route permanence checked' : 'pre-foundation main recognized'}.`,
+      `V2 structure PASS: ${result.count} docs; 135 planned routes; ${result.initialized ? 'shipped route permanence checked' : 'pre-foundation main recognized'}.`,
     );
   } catch (error) {
     console.error(error.message);

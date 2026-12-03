@@ -8,8 +8,6 @@ packages: ["@0xintuition/classifications"]
 depends_on: ["atoms", "iid", "identity-ladder"]
 ---
 
-<AppliesTo />
-
 A classification describes a kind of entity in Intuition. It gives that kind a stable slug, a type and a set of fields, and can declare an identity ladder. A Creation Profile brings together the fields an app should show and the relationships it can suggest when someone enters an entity of that kind.
 
 **Builds on:** [Atoms](/docs/concepts/atoms), [The Intuition Identifier](/docs/concepts/iid), [The identity ladder](/docs/concepts/identity-ladder).
@@ -47,3 +45,5 @@ With just the title, the name field satisfies the form’s required-field rule. 
 - Look up field meanings in [schema.org vocabulary](/docs/concepts/schema-org) and relationship terms in [Predicates](/docs/concepts/predicates).
 - Use [The IID registry](/docs/concepts/iid-registry) to classify an identifier, or [Atom classification](/docs/concepts/atom-classification) to classify parsed input.
 - Follow [Protocol writes](/docs/concepts/protocol-writes) when a reviewed result is ready to submit.
+
+<AppliesTo />

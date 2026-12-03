@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/sdk", "@0xintuition/cli"]
 ---
 
-<AppliesTo />
-
 Prepare a serializable action envelope that an application or agent can review before a separate executor submits it.
 
 ## Before you start
@@ -76,3 +74,5 @@ Use SDK envelope exports for new code. For example, the old CLI `buildMultiVault
 ## Related
 
 [Protocol writes](/docs/concepts/protocol-writes), [SDK](/docs/reference/packages/sdk), [CLI](/docs/reference/packages/cli), and [action schema](/docs/reference/sdk/schema-types). Source: [action plan ownership and alias map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md).
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "operator"]
 packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "@0xintuition/atom-parser", "@0xintuition/atom-runtime", "@0xintuition/classifications", "@0xintuition/cli", "@0xintuition/curves", "@0xintuition/deployments", "@0xintuition/ids", "@0xintuition/iid", "@0xintuition/iid-ladder", "@0xintuition/iid-registry", "@0xintuition/iid-spec", "@0xintuition/periphery", "@0xintuition/pipeline-runtime", "@0xintuition/predicates", "@0xintuition/primitives", "@0xintuition/protocol", "@0xintuition/react", "@0xintuition/schema-org", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Use exact package versions and public entry points listed in the [manifest](/intuition-release.json). V2 names the package generation; it does not make npm, contract, and Core versions interchangeable.
 
 ## Package pins
@@ -101,3 +99,5 @@ The default stack starts Query API and processing services; it does not start ch
 - [Versions and release status](/docs/get-started/versions).
 - [Migrate from V1](/docs/get-started/migrate-from-v1).
 - [Source workflow prerequisites](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/run-your-own-node.md).
+
+<AppliesTo />

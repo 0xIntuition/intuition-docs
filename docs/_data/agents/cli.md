@@ -7,8 +7,6 @@ reader: ["agent"]
 packages: ["@0xintuition/cli", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 Turn a proposed testnet deposit into calldata and a serializable `AgentActionEnvelope`. The CLI executable encodes the call. The SDK builds the plan that an application can present to a human.
 
 ## Before you start
@@ -89,3 +87,5 @@ When changing targets, check the support matrix. FeeProxy and dynamic-fee curve 
 - [Action plans and envelopes](/docs/build/action-plans) covers other operations and their required inputs.
 - [First on-chain write](/docs/get-started/first-write) walks a human through two reviewed testnet transactions.
 - [CLI reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md) and [SDK action plan reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md) describe the executable and the SDK builders.
+
+<AppliesTo />

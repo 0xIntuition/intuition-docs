@@ -7,8 +7,6 @@ reader: ["app","agent"]
 packages: ["@0xintuition/iid-spec","@0xintuition/iid"]
 ---
 
-<AppliesTo />
-
 An IID scheme tells you what a value identifies and which spellings count as the same identifier. For example, the Wikidata scheme accepts `q42` and returns `int:wd:Q42`. It rejects `Q042` because leading zeros are invalid. A successful check gives you a name you can compare byte for byte. To establish that this Wikidata item describes the person in your catalog, you still need evidence connecting the two records. [Wikidata scheme and examples](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/wd.md#test-vectors)
 
 ## Read a scheme row
@@ -73,3 +71,5 @@ The packaged text omits canonical §7.8, which separates identity bytes from com
 {/* generated:end */}
 
 If you have several candidate identifiers for one entity, its identity ladder orders them by the evidence available. For a social account, the strong platform ID comes before the handle. Once you have selected an IID, choose the representation profile that can carry the necessary evidence. [Social account ladder](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/entity-types/social-media-account.md) · [Identity ladders](/docs/concepts/identity-ladder) · [Representation profiles](/docs/concepts/representation-profiles)
+
+<AppliesTo />

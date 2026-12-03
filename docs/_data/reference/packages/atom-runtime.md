@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-runtime"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 A server composition layer for classification and enrichment engines, shared caches, presets, and configuration fingerprints. It does not provide graph storage, worker scheduling, or an automatically offline pipeline.
@@ -93,3 +91,5 @@ See also [How the pieces fit](/docs/get-started/how-it-fits), [Classify and enri
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/README.md), [runtime implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [public runtime tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/__tests__/public-runtime.test.ts).
+
+<AppliesTo />

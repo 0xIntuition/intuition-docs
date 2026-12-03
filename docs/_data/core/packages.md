@@ -7,8 +7,6 @@ reader: ["operator", "plugin"]
 packages: ["@0xintuition/atom-runtime", "@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "@0xintuition/iid"]
 ---
 
-<AppliesTo />
-
 ## How it works
 
 Core uses published libraries to interpret an atom and decide which providers can enrich it. Its services own HTTP requests, worker leases and the database writes that persist the results. To trace a behavior in a fork, start with the service that handles the input.
@@ -47,3 +45,5 @@ The URI suite creates an isolated consumer from the installed dependencies. Node
 
 - [Core architecture](/docs/core/architecture) follows one atom through storage and processing.
 - [Package reference](/docs/reference/packages) lists the libraries available to applications and plugins.
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/deployments", "@0xintuition/protocol", "@0xintuition/primitives"]
 ---
 
-<AppliesTo />
-
 **Time:** 10 minutes · **Steps:** 8
 
 ## What you'll build
@@ -173,3 +171,5 @@ Position (shares): <your share balance>
 - [Prepare action plans](/docs/build/action-plans) shows how to hand unsigned operations to a separate executor.
 
 The [package getting-started guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md#move-from-offline-data-to-a-transaction), [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts), and [MultiVault contract](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVault.sol) define the calls used here.
+
+<AppliesTo />

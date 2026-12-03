@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/classifications", "@0xintuition/primitives"]
 ---
 
-<AppliesTo />
-
 Use a Creation Profile to collect typed fields, validate values, and preview the identity your application will create.
 
 ## Before you start
@@ -91,3 +89,5 @@ Valid synthetic input returns `ok: true` with a preview; omitting required `name
 ## Related
 
 [Representation profiles](/docs/concepts/representation-profiles), [classifications](/docs/reference/packages/classifications), and [primitives](/docs/reference/packages/primitives). Source: [Creation Profile types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts), [generated form model](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/hackathon-quickstart/src/generated-ui-model.ts), and [validation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/atom-data.ts).
+
+<AppliesTo />

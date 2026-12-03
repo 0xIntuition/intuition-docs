@@ -45,6 +45,8 @@ Use the [SDK function reference](/docs/reference/sdk) to check a signature, its 
 
 Choose a contract in the [contracts overview](/docs/reference/contracts). Look up the responsibilities of [MultiVault](/docs/reference/contracts/multivault), [FeeProxy](/docs/reference/contracts/fee-proxy) and [TrustBonding](/docs/reference/contracts/trust-bonding).
 
+[Governance](/docs/reference/contracts/governance) explains veTRUST vetoes, timelock execution, and retained multisig powers.
+
 Before a write, check [Configuration and URI limits](/docs/reference/contracts/configuration), [Deployments](/docs/reference/contracts/deployments) and [Audits](/docs/reference/contracts/audits). To interpret a receipt or revert, use [Events and errors](/docs/reference/contracts/events-and-errors).
 
 Find chain IDs, RPC URLs and explorers in [Networks](/docs/reference/networks). The [testnet faucet guide](/docs/reference/networks/faucet) explains how to request test tokens.

@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-enrichment"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Run provider plugins against classified input and collect typed artifacts with provenance. Extraction can turn those artifacts into classification fields; neither operation changes an existing atom's identity bytes.
@@ -142,3 +140,5 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/README.md), [provider payload documentation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/docs/README.md), [plugin contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/plugins.ts), and [partial-result tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/__tests__/engine.integration.test.ts).
+
+<AppliesTo />

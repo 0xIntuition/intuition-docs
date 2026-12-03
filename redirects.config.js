@@ -23,7 +23,11 @@ const legacyRedirects = [
 // ===== V2 RENAMES =====
 // Add permanent redirects here when an already shipped V2 route moves.
 const v2Renames = [];
-const redirects = [...legacyRedirects, ...v2Renames];
+// Published on main after the V1 freeze; its maintained reference is in V2.
+const governanceRedirects = [
+  { from: `${current}/intuition-smart-contracts/governance`, to: `${current}/reference/contracts/governance` },
+];
+const redirects = [...legacyRedirects, ...governanceRedirects, ...v2Renames];
 
 function createRedirects(route) {
   return route.startsWith(`${v1}/`)

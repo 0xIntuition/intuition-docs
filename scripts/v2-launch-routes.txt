@@ -106,6 +106,7 @@
 /docs/reference/contracts/multivault	3
 /docs/reference/contracts/fee-proxy	3
 /docs/reference/contracts/trust-bonding	3
+/docs/reference/contracts/governance	5
 /docs/reference/contracts/configuration	3
 /docs/reference/contracts/deployments	3
 /docs/reference/contracts/events-and-errors	3

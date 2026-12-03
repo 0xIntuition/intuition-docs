@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/iid-registry"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 The registry maps identifier schemes and values to known classifications, provider capability names, and provider hints. These are pure local lookups, not fetched provider responses.
@@ -73,3 +71,5 @@ See also [Classify and enrich atoms](/docs/build/classify-enrich).
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/README.md).
 
 [Canonical registry governance](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md) · [Canonical scheme registry](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/registry.json) · [Classification mapping](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/classification.ts) · [Provider plans](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/providers.ts).
+
+<AppliesTo />

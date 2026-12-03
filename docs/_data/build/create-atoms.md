@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/protocol", "@0xintuition/sdk", "@0xintuition/deployments"]
 ---
 
-<AppliesTo />
-
 Create an atom on a selected MultiVault deployment and use its receipt to verify the bytes and any context URIs you registered.
 
 ## Before you start
@@ -77,3 +75,5 @@ A duplicate atom, oversized payload, exceeded URI count or byte length, insuffic
 ## Related
 
 [Create triples](/docs/build/create-triples) · [Deposit and redeem](/docs/build/deposit-redeem) · [URI creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts)
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/react", "@0xintuition/protocol", "@0xintuition/deployments"]
 ---
 
-<AppliesTo />
-
 **Time:** 20 minutes · **Steps:** 4
 
 ## What you'll build
@@ -159,3 +157,5 @@ Open `http://127.0.0.1:4173`. You should see **Read and create an atom** and a f
 ## Next steps
 
 [Use React hooks in your own host](/docs/build/react) · [Create atoms with URI context](/docs/build/create-atoms) · [Interpret vault totals](/docs/concepts/vaults)
+
+<AppliesTo />

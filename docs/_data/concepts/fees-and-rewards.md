@@ -8,8 +8,6 @@ packages: ["@0xintuition/protocol", "@0xintuition/sdk", "@0xintuition/curves", "
 depends_on: ["vaults", "bonding-curves"]
 ---
 
-<AppliesTo />
-
 Creating a term, depositing assets and redeeming shares have different costs. Routing a transaction through FeeProxy can add an affiliate fee. Epoch rewards come from a separate contract, TrustBonding, which uses locked balances and protocol utilization to allocate emissions over time.
 
 **Builds on:** [Vaults, shares and positions](/docs/concepts/vaults), [Bonding curves](/docs/concepts/bonding-curves).
@@ -41,3 +39,5 @@ For rewards, suppose the current epoch is 8. A claim in that epoch targets epoch
 ## Next
 
 Use the [FeeProxy reference](/docs/reference/contracts/fee-proxy) for routing and the [TrustBonding reference](/docs/reference/contracts/trust-bonding) for locks and claims.
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["operator","plugin"]
 packages: ["@0xintuition/atom-enrichment"]
 ---
 
-<AppliesTo />
-
 Core can enrich a book identified by ISBN, a public repository or a web page without a provider account. For other inputs, a credential can unlock additional fields or access to a specific service. Coverage depends on the plugins in the selected preset, the classified input each plugin accepts, and the transport it can use.
 
 ## Sources available without credentials
@@ -102,3 +100,5 @@ Use the plugin ID, error code, retry flag and redacted message for diagnostics. 
 
 - [Write an enrichment plugin](/docs/core/enrichment-plugin)
 - [Classify and enrich input](/docs/build/classify-enrich)
+
+<AppliesTo />

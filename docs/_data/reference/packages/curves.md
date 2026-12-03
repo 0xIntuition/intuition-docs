@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/curves"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Pure math for linear, progressive, and offset-progressive curves, fee calculations, and dynamic-fee distributions. It computes from supplied state and parameters without RPC, wallets, or deployment selection.
@@ -73,3 +71,5 @@ See also [How the pieces fit](/docs/get-started/how-it-fits).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/README.md), [linear math](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/src/linear-curve.ts), and [fee helpers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/src/fees.ts).
+
+<AppliesTo />

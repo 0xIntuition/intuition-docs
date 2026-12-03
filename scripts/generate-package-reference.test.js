@@ -177,7 +177,8 @@ test('outputs source-faithful declarations, defaults, types, metadata, absolute 
     path.join(f.repoRoot, 'docs/_data/reference/sdk/api.md'),
     'utf8',
   );
-  assert.ok(api.includes(`<AppliesTo />\n\n${R15_WARNING}`));
+  assert.ok(api.includes(`---\n\n${R15_WARNING}`));
+  assert.ok(api.trimEnd().endsWith('<AppliesTo />'));
   assert.match(api, /function readValue\(value\?: number\): number;/);
   assert.match(api, /Defaults: `value = 1`/);
   assert.match(api, /Module-local helper; not a public export/);

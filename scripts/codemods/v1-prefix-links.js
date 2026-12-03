@@ -80,7 +80,7 @@ function run({ root = ROOT, check = false } = {}) {
     const launchRoutes = new Set(fs.readFileSync(launchFile, 'utf8').split(/\r?\n/).filter((line) => line && !line.startsWith('#')).map((line) => line.split(/\s+/)[0]));
     for (const file of walkFiles(path.join(root, 'src')).filter((file) => /\.(?:[cm]?[jt]sx?|html|mdx?)$/.test(file))) {
       for (const { target } of checkContent(fs.readFileSync(file, 'utf8'), {
-        version: 'src', launchRoutes, excludeNoscript: path.relative(root, file).replace(/\\/g, '/') === 'src/pages/index.jsx',
+        version: 'src', launchRoutes, excludeNoscript: path.relative(root, file).replace(/\\/g, '/') === 'src/pages/index.tsx',
       })) failures.push(`${path.relative(root, file)}: ${target}`);
     }
   }

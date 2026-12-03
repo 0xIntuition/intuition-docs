@@ -8,8 +8,6 @@ packages: ["@0xintuition/iid-ladder", "@0xintuition/iid"]
 depends_on: ["iid-schemes"]
 ---
 
-<AppliesTo />
-
 An identity ladder is an entity type’s ordered list of ways to identify one of its members. Start at the strongest rung for which all required facts are valid. A registered identifier can distinguish recordings with the same title. A fallback recipe based only on that title gives the same result for both.
 
 **Builds on:** [Schemes and canonical form](/docs/concepts/iid-schemes).
@@ -44,3 +42,5 @@ Artist credit and album title are useful catalog fields. Neither enters this nam
 ## Next
 
 See how [Classifications and Creation Profiles](/docs/concepts/classifications) tell a recording form which fields to collect and which identity ladder to use.
+
+<AppliesTo />

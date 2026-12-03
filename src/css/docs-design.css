@@ -501,7 +501,7 @@ html[data-theme='dark']
 .docs-shell .markdown a:hover {
   text-decoration-color: currentColor;
 }
-.docs-shell .markdown > p:first-of-type {
+.docs-shell .markdown > p:first-of-type:not([data-applies-to]) {
   font-size: 1.125rem;
   line-height: 1.65;
 }
@@ -929,7 +929,7 @@ html[data-theme='dark']
   .docs-hero {
     padding-block: 2rem 2.5rem;
   }
-  .docs-shell .markdown > p:first-of-type {
+  .docs-shell .markdown > p:first-of-type:not([data-applies-to]) {
     font-size: 1rem;
   }
   .docs-page-actions {

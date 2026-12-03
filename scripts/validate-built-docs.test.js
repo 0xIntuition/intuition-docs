@@ -48,7 +48,7 @@ test('built assertions separate permitted V1 chrome from V2 body text', () => {
     [],
   );
 });
-test('built package metadata is exact and directly follows the native header', () => {
+test('built package metadata is exact and follows all page content', () => {
   const manifest = require('../static/intuition-release.json');
   const page = {
     id: 'reference/packages/iid',
@@ -58,15 +58,18 @@ test('built package metadata is exact and directly follows the native header', (
     (pkg) => pkg.name === '@0xintuition/iid',
   ).version;
   const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/iid</code> ${version}</p>`;
-  const html = htmlV2.replace('</header>', `</header>${strip}`);
+  const html = htmlV2.replace('</p></div></div>', `</p></div>${strip}</div>`);
   const options = { version: versions.current, doc: page, manifest };
   assert.deepEqual(assertDocHtml(html, options), []);
-  assert.match(
-    assertDocHtml(html.replace(strip, `<p>Preface</p>${strip}`), options).join(
-      '\n',
-    ),
-    /first body element/,
-  );
+  for (const misplaced of [
+    htmlV2.replace('</header>', `</header>${strip}`),
+    html.replace(strip, `${strip}<p>More content</p>`),
+    html.replace(strip, `${strip}${strip}`),
+  ])
+    assert.match(
+      assertDocHtml(misplaced, options).join('\n'),
+      /last body element/,
+    );
   assert.match(
     assertDocHtml(html.replace(version, '0.0.1'), options).join('\n'),
     /differ from the manifest/,
@@ -94,7 +97,7 @@ test('built package metadata is exact and directly follows the native header', (
   );
 });
 
-test('built SDK API warning follows metadata before all generated declarations', () => {
+test('built SDK API warning precedes all generated declarations and footer metadata', () => {
   const manifest = require('../static/intuition-release.json');
   const version = manifest.packages.find(
     (pkg) => pkg.name === '@0xintuition/sdk',
@@ -102,7 +105,9 @@ test('built SDK API warning follows metadata before all generated declarations',
   const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> ${version}</p>`;
   const warning =
     '<p>This client calls the hosted V1 GraphQL API and is not a V2 read path; see <a href="/docs/build/read-with-sdk">The SDK read client</a>.</p>';
-  const html = htmlV2.replace('</header>', `</header>${strip}${warning}`);
+  const html = htmlV2
+    .replace('</header>', `</header>${warning}`)
+    .replace('</p></div></div>', `</p></div>${strip}</div>`);
   const options = {
     version: versions.current,
     doc: {
@@ -136,7 +141,7 @@ test('built SDK landing scans visible client text while allowing its API navigat
   const strip = `<p data-applies-to="V2">Applies to V2 · <code>@0xintuition/sdk</code> ${version}</p>`;
   const link = '<a href="/docs/reference/sdk/api">API client</a>';
   const html = htmlV2
-    .replace('</header>', `</header>${strip}`)
+    .replace('</p></div></div>', `</p></div>${strip}</div>`)
     .replace('Useful body.', link);
   const options = {
     version: versions.current,

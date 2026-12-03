@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/protocol"]
 ---
 
-<AppliesTo />
-
 Read configuration from the intended MultiVault on the intended chain. A quote based on an earlier block can change before creation.
 
 | Getter | What to read |
@@ -29,3 +27,5 @@ To estimate a creation that also buys shares, use `previewAtomCreate(termId, ass
 For a creation with two atoms, supply two URI lists in the same order as the payloads. An empty list attaches no context to that atom. MultiVault emits opaque URI bytes for a nonempty list. It does not fetch a resource, validate its contents, or store its bytes as part of the atom's identity.
 
 The protocol package exposes `multiVaultGetAtomCost` and `multiVaultGetAtomUriConfig` for these reads. [Configuration structures](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVaultCore.sol) · [Cost calculations](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVaultCore.sol) · [Effective URI limits](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVault.sol) · [URI validation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/libraries/MultiVaultLib.sol)
+
+<AppliesTo />

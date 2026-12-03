@@ -8,8 +8,6 @@ packages: ["@0xintuition/ids", "@0xintuition/primitives", "@0xintuition/protocol
 depends_on: []
 ---
 
-<AppliesTo />
-
 An atom gives an app something to refer to. A catalog might need to refer to a recording, its artist, or its liner notes. For each one, the app chooses data, encodes it as bytes, and derives a 32-byte atom ID. Other apps can refer to those same bytes by ID. The real-world recording, the chosen bytes, and the resulting ID play different roles.
 
 **Builds on:** Nothing; this is the base of the ladder.
@@ -59,3 +57,5 @@ export function preserveAtom(data: string) {
 - [Vaults](/docs/concepts/vaults) hold positions in a term.
 - [Intuition Identifiers](/docs/concepts/iid) name entities. [Representation profiles](/docs/concepts/representation-profiles) determine which identifying bytes reach the protocol.
 - [Classifications](/docs/concepts/classifications) define shared fields for an entity type. [Atom parsing](/docs/concepts/atom-parsing) begins with an input whose format may be unknown.
+
+<AppliesTo />

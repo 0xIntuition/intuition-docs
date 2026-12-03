@@ -444,8 +444,7 @@ test('V2 text exports exact AppliesTo versions, literal snippets and generated t
     path.join(root, 'static/intuition-release.json'),
     JSON.stringify(manifest),
   );
-  const literal =
-    'In your page, place `<AppliesTo />` immediately after the front matter.';
+  const literal = 'In your page, place `<AppliesTo />` at the end of the page.';
   const snippet =
     '~~~~ts\nconst tag = "<AppliesTo />";\nconst value: Array<string> = ["<!-- keep -->"];\n~~~~';
   const version = manifest.packages.find(
@@ -456,16 +455,15 @@ test('V2 text exports exact AppliesTo versions, literal snippets and generated t
     root,
     versions.current,
     'index.md',
-    `---\ntitle: Current\npackages: ["@0xintuition/iid"]\n---\n<AppliesTo />\n\n${literal}\n\n{/* example:start quickstart/quickstart.ts#example */}\n${snippet}\n{/* example:end */}\n\n{/* generated:start release-pins */}\n${table}\n{/* generated:end */}\n`,
+    `---\ntitle: Current\npackages: ["@0xintuition/iid"]\n---\n\n${literal}\n\n{/* example:start quickstart/quickstart.ts#example */}\n${snippet}\n{/* example:end */}\n\n{/* generated:start release-pins */}\n${table}\n{/* generated:end */}\n\n<AppliesTo />\n`,
   );
   const [section] = parseSections('current', { rootDir: root });
-  assert.ok(
-    section.contentFull.startsWith(
-      'Applies to V2 · `@0xintuition/iid` ' + version,
-    ),
-  );
-  for (const content of [section.contentFull, section.contentMedium])
+  for (const content of [section.contentFull, section.contentMedium]) {
+    assert.ok(
+      content.endsWith('Applies to V2 · `@0xintuition/iid` ' + version),
+    );
     assert.ok(content.includes(literal));
+  }
   assert.equal(
     cleanContent(literal, 'Contributing', { version: 'current' }),
     literal,

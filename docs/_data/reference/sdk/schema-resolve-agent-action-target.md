@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk"]
 generated_by: scripts/generate-package-reference.js
 ---
 
-<AppliesTo />
-
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/resolve-agent-action-target.ts).
 
 Import from `@0xintuition/sdk/actions`.
@@ -36,3 +34,5 @@ Public import locations and the definitions used by these signatures and helper 
 | ------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `AgentActionTarget`       | `import type { AgentActionTarget } from '@0xintuition/sdk/actions'`       | [AgentActionTarget](/docs/reference/sdk/schema-types#agentactiontarget)             |
 | `AgentActionTargetIntent` | `import type { AgentActionTargetIntent } from '@0xintuition/sdk/actions'` | [AgentActionTargetIntent](/docs/reference/sdk/schema-types#agentactiontargetintent) |
+
+<AppliesTo />

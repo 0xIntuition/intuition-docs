@@ -8,8 +8,6 @@ packages: ["@0xintuition/primitives", "@0xintuition/predicates"]
 depends_on: ["iid", "triples", "predicates"]
 ---
 
-<AppliesTo />
-
 A `sameAs` triple asserts that two atoms refer to the same real-world entity. Each endpoint keeps its own atom ID, payload and history. The edge records a claim that others can evaluate. It takes evidence about the entity to decide whether to accept that claim.
 
 **Builds on:** [The Intuition Identifier](/docs/concepts/iid), [Triples](/docs/concepts/triples), [Predicates](/docs/concepts/predicates).
@@ -73,3 +71,5 @@ This computes a triple blueprint in memory. Neither URL is fetched, and a succes
 ## Next
 
 Follow the [music catalog example](/docs/examples/music-catalog) to compare recording, artist and album terms and their directed claims.
+
+<AppliesTo />

@@ -147,7 +147,7 @@ const SDK_REFERENCE_FILES = [
 const R15_WARNING =
   'This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](/docs/build/read-with-sdk).';
 function frontMatter(title, description) {
-  return `---\ntitle: ${JSON.stringify(title)}\nsidebar_label: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nkind: reference\nreader: ["app", "agent"]\npackages: ["@0xintuition/sdk"]\ngenerated_by: ${SDK_REFERENCE_GENERATOR}\n---\n\n<AppliesTo />\n\n`;
+  return `---\ntitle: ${JSON.stringify(title)}\nsidebar_label: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nkind: reference\nreader: ["app", "agent"]\npackages: ["@0xintuition/sdk"]\ngenerated_by: ${SDK_REFERENCE_GENERATOR}\n---\n\n`;
 }
 async function formatPage(markdown) {
   // Keep FR-32's single-line JSON arrays intact: Prettier's YAML formatter
@@ -155,10 +155,13 @@ async function formatPage(markdown) {
   const header = markdown.match(/^---\n[\s\S]*?\n---\n\n/)[0];
   return (
     header +
-    (await prettier.format(markdown.slice(header.length), {
-      parser: 'mdx',
-      singleQuote: true,
-    }))
+    (await prettier.format(
+      markdown.slice(header.length).trimEnd() + '\n\n<AppliesTo />\n',
+      {
+        parser: 'mdx',
+        singleQuote: true,
+      },
+    ))
   );
 }
 function managedFields(manifest) {

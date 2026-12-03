@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-docs.intuition.systems-brightgreen)](https://docs.intuition.systems)
-[![Node Version](https://img.shields.io/badge/node-%3E%3D22.18.0-brightgreen)](https://nodejs.org)
+[![Node Version](https://img.shields.io/badge/node-22.22%2B%20%7C%2024.13%2B-brightgreen)](https://nodejs.org)
 
 Welcome to the official documentation repository for **Intuition** — the world's first open, semantic, and decentralized knowledge graph. This repository contains comprehensive guides, API references, and developer resources for building with the trust protocol that's revolutionizing how we create, verify, and share knowledge online.
 
@@ -50,7 +50,7 @@ These primitives work together to create a structured, queryable, and economical
 
 ### Prerequisites
 
-- **Node.js** >= 22.18.0 (< 25.0.0)
+- **Node.js** 22.22.0+ (22.x) or 24.13.0+ (24.x)
 - **npm** or **yarn** package manager
 - **Git** for version control
 
@@ -138,7 +138,7 @@ intuition-docs/
 - `docs/_data/` contains only V2 pages. File paths determine routes, with `index.md` serving as a section landing page.
 - `_data_versioned_docs/version-v1/` contains the preserved V1 snapshot, served under `/docs/v1` with its frozen sidebar.
 - `docs-versions.config.js` is the shared source for version names, labels, content directories, route bases, agent-bundle locations, search tags, and the V1 snapshot commit. The site configuration and scripts read it.
-- `sidebars.js` lists the 134 V2 pages in the order recorded in `scripts/v2-launch-routes.txt`. Check the complete inventory and page templates with `node scripts/validate-v2-structure.js --launch --templates`.
+- `sidebars.js` lists the 135 V2 pages in the order recorded in `scripts/v2-launch-routes.txt`. Check the complete inventory and page templates with `node scripts/validate-v2-structure.js --launch --templates`.
 
 ## Available Scripts
 

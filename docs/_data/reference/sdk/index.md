@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk"]
 generated_by: scripts/generate-package-reference.js
 ---
 
-<AppliesTo />
-
 Look up declarations for `@0xintuition/sdk@4.1.0`. For indexed graph reads, start with [Query a Core node](/docs/build/query-core). For transactions, start with [Prepare and send transactions](/docs/build/action-plans).
 
 Each page lists exact inputs, return types, defaults, effects, and source lines. These declarations describe the API; executable usage examples live in the build guides. Module-local helper types are distinguished from public imports.
@@ -39,3 +37,5 @@ Each page lists exact inputs, return types, defaults, effects, and source lines.
 Amounts and shares use `bigint` base units. Term IDs are protocol IDs, not IID strings. Use each page’s public import paths; source directories do not add package entry points. Optional dependency parameters are customization and testing hooks. Quotes can become stale before execution.
 
 Review [SDK packages](/docs/reference/packages/sdk), [Compatibility](/docs/reference/compatibility), [the SDK read client](/docs/build/read-with-sdk), and [action envelopes](/docs/build/action-plans) before integrating.
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Application-level protocol actions, quote preparation, wallet workflows, and JSON-serializable action envelopes. It combines lower-level contracts and math into explicit workflows without owning your application's storage or transaction authorization.
@@ -91,3 +89,5 @@ See also [migration guide](/docs/get-started/migrate-from-v1).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/README.md), [action plans](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md), [envelope implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts), and [root export migration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/migration.md). The upstream README's “v1 design” terminology names its integration design, not this site's V1 documentation generation.
+
+<AppliesTo />

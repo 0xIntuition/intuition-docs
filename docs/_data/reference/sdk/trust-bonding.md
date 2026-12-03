@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk"]
 generated_by: scripts/generate-package-reference.js
 ---
 
-<AppliesTo />
-
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts).
 
 Import from `@0xintuition/sdk/actions`.
@@ -470,3 +468,5 @@ type TrustBondingTimelineDeps = {
   getSystemUtilizationRatio: typeof trustBondingGetSystemUtilizationRatio;
 };
 ```
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/react"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 React hooks for protocol reads, writes, and transaction lifecycle state. The hooks query contracts through wagmi; they do not query the indexed graph from Intuition Core.
@@ -105,3 +103,5 @@ For writes, supply your application's connected wallet and handle promise reject
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/index.ts), [atom hooks](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-atom.ts), and [creation flow](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-create-atom-flow.ts).
+
+<AppliesTo />

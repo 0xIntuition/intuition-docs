@@ -7,8 +7,6 @@ reader: ["app", "operator"]
 packages: ["@0xintuition/atom-runtime", "@0xintuition/pipeline-runtime"]
 ---
 
-<AppliesTo />
-
 Process a batch of labels through one configured runtime and return an outcome for each input.
 
 ## Before you start
@@ -100,3 +98,5 @@ The example prints `cache: 'memory'`, `sameEngine: true`, and `plugins: 0` for t
 ## Related
 
 [Classify and enrich](/docs/build/classify-enrich), [runtime configuration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/config.ts), [engine and cache lifetimes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [bounded concurrency](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).
+
+<AppliesTo />

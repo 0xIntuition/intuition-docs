@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/classifications"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Canonical classification specifications define entity types, recommended fields, identity ladders, and relationship metadata. Creation Profiles package the field labels, schema provenance, predicate IDs, and allowed object targets needed to model a creation form.
@@ -87,3 +85,5 @@ See also [Build creation forms](/docs/build/creation-profiles), [music catalog](
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/README.md).
 
 [Creation Profile types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts) · [Recording profile](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/creation/music-recording.ts) · [Validation and serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/atom-data.ts).
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/ids", "@0xintuition/iid", "@0xintuition/iid-ladder", "@0xintuition/primitives"]
 ---
 
-<AppliesTo />
-
 Turn recording metadata into a canonical Intuition Identifier (IID), then calculate the atom and claim IDs an application can compare before a write.
 
 ## Before you start
@@ -105,3 +103,5 @@ The empty fixture prints `no-identifier`. If two records yield different atom ID
 ## Related
 
 [Representation profiles](/docs/concepts/representation-profiles), [ladder selection](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/src/ladder.ts), [atom ID derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts), and [triple and counter derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).
+
+<AppliesTo />

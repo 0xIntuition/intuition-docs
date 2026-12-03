@@ -8,8 +8,6 @@ packages: ["@0xintuition/iid-spec", "@0xintuition/iid"]
 depends_on: ["iid"]
 ---
 
-<AppliesTo />
-
 A scheme owns the rules for one kind of identifier. It defines which raw values are acceptable, how to spell them canonically and what they identify. Once the scheme has produced a canonical IID, equality is a byte-for-byte comparison.
 
 **Builds on:** [The Intuition Identifier](/docs/concepts/iid).
@@ -51,3 +49,5 @@ By comparison, the text recipe maps `"  Inception  "` to `"inception"`. These ar
 ## Next
 
 Use [The identity ladder](/docs/concepts/identity-ladder) to select the strongest usable scheme. Use [The IID registry](/docs/concepts/iid-registry) to interpret the resulting value.
+
+<AppliesTo />

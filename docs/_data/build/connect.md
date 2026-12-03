@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/deployments", "@0xintuition/protocol"]
 ---
 
-<AppliesTo />
-
 Connect a read-only client to Intuition mainnet, testnet, or local Anvil and verify the MultiVault by reading its atom creation cost.
 
 ## Before you start
@@ -133,3 +131,5 @@ The CLI prints `chainId`, `multiVault` and a decimal string named `atomCostWei`.
 ## Related
 
 [Protocol writes](/docs/concepts/protocol-writes) explains what changes when you introduce a signer. To read indexed atoms and triples, [query your own Core node](/docs/build/query-core).
+
+<AppliesTo />

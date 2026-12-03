@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/predicates", "@0xintuition/classifications"]
 ---
 
-<AppliesTo />
-
 Build a relationship picker that proposes a recording’s artist using the Creation Profile and the predicate registry.
 
 ## Before you start
@@ -81,3 +79,5 @@ For the group, the helper prints the recording ID as subject, the group ID as ob
 ## Related
 
 [Build creation forms](/docs/build/creation-profiles), [recording relationship definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/metadata-predicate-matrix.ts), and [predicate registry lookups](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/predicates.ts).
+
+<AppliesTo />

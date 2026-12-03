@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk", "@0xintuition/protocol", "@0xintuition/periphery"
 depends_on: ["deterministic-ids", "vaults", "representation-profiles", "classifications"]
 ---
 
-<AppliesTo />
-
 A protocol write changes on-chain state through a signed transaction. Building atom bytes or an action envelope can happen locally; reading a quote needs contract state; submission requires an authorized signer. A prepared request is not a transaction, a transaction hash is not a successful receipt, and a receipt does not prove a Core node has indexed the change.
 
 **Builds on:** [Deterministic IDs](/docs/concepts/deterministic-ids), [Vaults](/docs/concepts/vaults), [Representation profiles](/docs/concepts/representation-profiles), [Classifications](/docs/concepts/classifications).
@@ -99,3 +97,5 @@ The caller must handle an existing atom and current creation costs. The same nam
 [Build action plans and envelopes](/docs/build/action-plans) for review. After confirmation, [Indexing and querying](/docs/concepts/indexing-and-querying) explains how the write becomes visible to readers who [query a Core node](/docs/build/query-core). Its default source stack requires explicit indexing configuration before it ingests chain events.
 
 Sources: [Action-plan ownership](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md), [MultiVault actions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts), [FeeProxy execution](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts).
+
+<AppliesTo />

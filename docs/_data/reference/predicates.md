@@ -7,8 +7,6 @@ reader: ["app","agent"]
 packages: ["@0xintuition/predicates"]
 ---
 
-<AppliesTo />
-
 A predicate names the relation a triple asserts between its subject and object. To say that two catalog entries refer to the same real-world entity, look up the key `sameAs`. Its label is “same as” and its predicate atom ID is `0x1908b7994ca437c84c67a4799ae710355591790a726bf5890277f3aa70828c0a`. That ID belongs in the middle of the triple. Looking it up is a local operation. Submitting the claim takes a separate transaction, and deciding whether to accept it takes evidence about both entries. [Registry definition of sameAs](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/generated/specs/sameAs.ts) · [Identity claims](/docs/concepts/same-as)
 
 ## Read a predicate row
@@ -160,3 +158,5 @@ The table pairs each entry in `PREDICATE_RECORDS` with the full ID from `PREDICA
 | `worseThan` | worse than | proposed | `0xbd3a5761ee94d989d602dfc45ed6946d4b242746b8999aac2b67acce8a840736` |
 
 {/* generated:end */}
+
+<AppliesTo />

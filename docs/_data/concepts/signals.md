@@ -8,8 +8,6 @@ packages: ["@0xintuition/sdk", "@0xintuition/react"]
 depends_on: ["vaults", "bonding-curves"]
 ---
 
-<AppliesTo />
-
 A deposit makes a signal observable by putting assets behind a particular term. A position on an atom can draw attention to an entity. A position on a triple or its counter-triple can back one side of a specific claim. Its economic weight depends on the amount and the vault. Establishing the claim itself takes evidence.
 
 **Builds on:** [Vaults, shares and positions](/docs/concepts/vaults), [Bonding curves](/docs/concepts/bonding-curves).
@@ -37,3 +35,5 @@ The same figures could arise from one large positive position or several smaller
 ## Next
 
 To show a holder the position behind a signal, see the [React package](/docs/reference/packages/react). To read indexed terms and relationships, see [Query a Core node](/docs/build/query-core).
+
+<AppliesTo />

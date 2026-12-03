@@ -43,6 +43,7 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 | [Object](/docs/concepts/triples) | The third term in a claim. In “recording, by artist, Mira,” Mira’s term ID occupies the object slot. |
 | [Position](/docs/concepts/vaults) | An account’s share balance for one term and bonding curve on one deployment. |
 | [Predicate](/docs/concepts/predicates) | The relation between the subject and object. A registry key such as `byArtist` selects a definition whose atom ID goes in the middle of the triple. |
+| [Proposal](/docs/reference/contracts/governance) | An action or set of actions submitted by the admin multisig for execution through the governance DAO. veTRUST holders can veto this path; the multisig retains direct timelock execution. |
 | [Projection](/docs/concepts/indexing-and-querying) | The step that turns a Core node’s recorded chain events into graph records. Once a node has projected an atom creation event, a reader can look up the atom through that self-hosted node’s [Query API](/docs/build/query-core). |
 | [Protocol fee](/docs/concepts/fees-and-rewards) | A charge MultiVault applies under the deployment’s fee configuration. An operation can also have entry, exit or other fees. |
 | [Protocol write](/docs/concepts/protocol-writes) | A transaction that changes on-chain state when it succeeds. A local action plan describes the intended write, and a receipt records its execution outcome. |
@@ -63,3 +64,5 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 | [Term](/docs/concepts/vaults) | An atom or a triple that the protocol can reference by ID. A term can have vaults on more than one curve. |
 | [Triple](/docs/concepts/triples) | An ordered subject, predicate and object that together express one claim. The triple has its own ID, so another triple can refer to that claim. |
 | [Vault](/docs/concepts/vaults) | The assets and shares MultiVault accounts for under one term ID and one curve ID. A different curve on the same term has separate balances. |
+| [veTRUST](/docs/reference/contracts/trust-bonding) | Time-weighted voting power from locking TRUST. Governance vetoes use the balance at the proposal snapshot. |
+| [Voting](/docs/reference/contracts/governance#voting-power) | A veto weighted by veTRUST at the snapshot. Reaching the threshold blocks execution through the governance plugin. |

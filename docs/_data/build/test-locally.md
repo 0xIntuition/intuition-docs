@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/deployments"]
 ---
 
-<AppliesTo />
-
 Test a contract interaction on Intuition testnet, or deploy on your own Anvil chain and trace a new atom into Core.
 
 ## Before you start
@@ -101,3 +99,5 @@ atom_id=$(printf '%s\n' "$page" | jq -er '.data[0].id | strings | select(test("^
 ## Related
 
 [Query a Core node](/docs/build/query-core) covers host ports, read policies and graph operations. The pinned [local devnet guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/local-devnet.md) describes Anvil state persistence.
+
+<AppliesTo />

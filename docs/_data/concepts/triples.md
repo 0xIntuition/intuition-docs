@@ -8,8 +8,6 @@ packages: ["@0xintuition/ids", "@0xintuition/primitives", "@0xintuition/protocol
 depends_on: ["atoms"]
 ---
 
-<AppliesTo />
-
 A triple expresses a claim in three ordered parts. The **subject** is what the claim concerns, the **predicate** names the relationship, and the **object** is what stands on the other side of that relationship. Each part is a term ID. The triple gets an ID of its own, so a second claim can cite the first one.
 
 **Builds on:** [Atoms](/docs/concepts/atoms).
@@ -45,3 +43,5 @@ To create the second row on-chain, its three terms must already exist on that Mu
 
 - [Deterministic IDs](/docs/concepts/deterministic-ids) derives the ID of each side. [Vaults](/docs/concepts/vaults) explains where their positions live.
 - [Predicates](/docs/concepts/predicates) covers the registry. [sameAs](/docs/concepts/same-as) uses a predicate to link two representations of an entity.
+
+<AppliesTo />

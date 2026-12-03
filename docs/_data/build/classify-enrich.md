@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "@0xintuition/iid-registry"]
 ---
 
-<AppliesTo />
-
 Interpret input, plan provider work, and preserve evidence without silently rewriting an atom's identity.
 
 ## Before you start
@@ -158,3 +156,5 @@ Fixture enrichment: 1 artifact; unmatched input: 0 artifacts
 [Build a music catalog](/docs/examples/music-catalog), [classification plugins](/docs/core/classification-plugin), [atom enrichment](/docs/reference/packages/atom-enrichment), and [Query a Core node](/docs/build/query-core). Processing alone does not persist graph records.
 
 Sources: [canonical classification output](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [IID registry planning](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/README.md), [enrichment engine](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/engine.ts), and [field extraction](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/extraction/extract.ts).
+
+<AppliesTo />

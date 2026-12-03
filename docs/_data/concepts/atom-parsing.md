@@ -8,8 +8,6 @@ packages: ["@0xintuition/atom-parser"]
 depends_on: ["atoms", "iid"]
 ---
 
-<AppliesTo />
-
 Atom parsing turns a raw input string into a candidate that an application can inspect. The parser keeps the original input, trims outer ASCII whitespace for detection, and returns a kind with fields specific to that kind. A catalog can use those fields to decide whether to validate an identifier, inspect a URL, or ask the user what a title refers to.
 
 **Builds on:** [Atoms](/docs/concepts/atoms), [The Intuition Identifier (IID)](/docs/concepts/iid).
@@ -43,3 +41,5 @@ The second row uses the synthetic recording in [Classify and enrich atoms](/docs
 ## Next
 
 [Atom classification](/docs/concepts/atom-classification) explains how plugins use evidence to assign a type.
+
+<AppliesTo />

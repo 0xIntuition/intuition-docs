@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/primitives", "@0xintuition/predicates", "@0xintuition/iid"]
 ---
 
-<AppliesTo />
-
 Prepare a `sameAs` triple when two existing atoms refer to the same recording and a reviewer has checked the evidence.
 
 ## Before you start
@@ -91,3 +89,5 @@ The accepted fixture prints two distinct atom IDs and the claim ID `0x84c9260e71
 ## Related
 
 [Identity ladders](/docs/concepts/identity-ladder), [equivalence and candidate review](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/08-equivalence.md), [IID inspection](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/src/parse.ts), and [triple blueprints](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/triple.ts).
+
+<AppliesTo />

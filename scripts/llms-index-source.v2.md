@@ -15,6 +15,8 @@ Start with the system overview and offline quickstart, then follow the guides fo
 - [Versions and release status](https://docs.intuition.systems/docs/get-started/versions): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
 - [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1): Compare APIs and locate replacement pages
 
+- [Governance](https://docs.intuition.systems/docs/reference/contracts/governance): Understand veTRUST vetoes, timelocks, and retained multisig powers
+
 ## Learn the model
 
 - [Concept map](https://docs.intuition.systems/docs/concepts): Follow the reading order and distinguish identity, meaning, processing, and writes

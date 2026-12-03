@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/sdk", "@0xintuition/protocol"]
 ---
 
-<AppliesTo />
-
 Create several terms and seed their vaults in dependency order, checking the result of each transaction before pricing the next one.
 
 ## Before you start
@@ -108,3 +106,5 @@ If confirmation times out or the wallet replaces a transaction, resolve its orig
 ## Related
 
 [Build action plans and envelopes](/docs/build/action-plans) · [Route writes through the FeeProxy](/docs/build/fee-proxy) · [Protocol write lifecycle](/docs/concepts/protocol-writes)
+
+<AppliesTo />

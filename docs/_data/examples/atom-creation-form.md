@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/classifications", "@0xintuition/primitives", "@0xintuition/ids"]
 ---
 
-<AppliesTo />
-
 **Time:** 15 minutes · **Steps:** 3
 
 ## What you'll build
@@ -196,3 +194,5 @@ Missing required field "name".
 ## Next steps
 
 Use [Creation Profiles](/docs/build/creation-profiles) to choose the fields for another type. To model an artist as a separate atom and connect it to the recording, build the [predicate picker](/docs/examples/predicate-picker).
+
+<AppliesTo />

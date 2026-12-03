@@ -8,8 +8,6 @@ packages: ["@0xintuition/atom-classification"]
 depends_on: ["atom-parsing", "classifications"]
 ---
 
-<AppliesTo />
-
 Atom classification interprets an input using plugins. A classifier recognizes a pattern, such as a tagged term or a service URL. An eligible resolver can then describe the entity and the evidence for its type. A type match may tell you how to display an input while leaving the identity of a particular recording or artist unresolved.
 
 **Builds on:** [Atom parsing](/docs/concepts/atom-parsing), [Classifications and Creation Profiles](/docs/concepts/classifications).
@@ -37,3 +35,5 @@ Compare the title `One More Time` in the [catalog example](/docs/build/classify-
 ## Next
 
 [Enrichment](/docs/concepts/enrichment) uses classification and identifier hints to gather provider evidence. [Atom runtime and pipelines](/docs/concepts/atom-runtime) shows how to reuse engines and bound their work.
+
+<AppliesTo />

@@ -8,8 +8,6 @@ packages: ["@0xintuition/atom-enrichment"]
 depends_on: ["atom-classification", "iid-registry"]
 ---
 
-<AppliesTo />
-
 Enrichment adds evidence to a classified atom. A provider adapter can return an artifact, such as a catalog record with a title and artist credit. A separate extraction step selects fields for the classification and records their sources. An application can refresh these descriptions while retaining the IID and exact atom bytes it already uses.
 
 **Builds on:** [Atom classification](/docs/concepts/atom-classification), [The IID registry](/docs/concepts/iid-registry).
@@ -37,3 +35,5 @@ The recording extractor returns an empty `values` object and lists `name` in `mi
 ## Next
 
 [Atom runtime and pipelines](/docs/concepts/atom-runtime) explains how a host shares engines, limits concurrent work, and releases resources.
+
+<AppliesTo />

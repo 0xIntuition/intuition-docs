@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/periphery"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Direct wrappers and encoders for FeeProxy, the swap-and-bridge router, and meta-bridge contracts. It also exposes their shared artifacts and address helpers.
@@ -73,3 +71,5 @@ See also [Build action plans and envelopes](/docs/build/action-plans).
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/README.md), [refund encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/claim-refund-to-encode.ts), and [router lookup](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/utils/get-trust-swap-and-bridge-router-address-from-chain-id.ts).
+
+<AppliesTo />

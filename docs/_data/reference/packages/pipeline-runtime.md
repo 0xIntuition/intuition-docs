@@ -7,8 +7,6 @@ reader: ["app", "plugin"]
 packages: ["@0xintuition/pipeline-runtime"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Promise utilities for bounded concurrency, cancellation, circuit breaking, caching, and provider observation. It supplies shared execution contracts; it does not store a graph or start a processing service.
@@ -101,3 +99,5 @@ See also [How the pieces fit](/docs/get-started/how-it-fits), [Classify and enri
 ## Source
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/package.json), and [concurrency implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).
+
+<AppliesTo />

@@ -8,8 +8,6 @@ packages: ["@0xintuition/atom-runtime", "@0xintuition/pipeline-runtime"]
 depends_on: ["atom-classification", "enrichment"]
 ---
 
-<AppliesTo />
-
 An atom runtime supplies configured classification and enrichment engines for a host application. The host can parse inputs, pass the results through those engines, and choose when to cache, cancel, or retry work. Pipeline helpers bound concurrent requests and isolate repeated provider failures. Core adds the workers and durable records a self-hosted node needs.
 
 **Builds on:** [Atom classification](/docs/concepts/atom-classification), [Enrichment](/docs/concepts/enrichment).
@@ -37,3 +35,5 @@ If the caller cancels the import, the parent abort signal stops queued work and 
 ## Next
 
 [Indexing and querying](/docs/concepts/indexing-and-querying) follows chain events and processing results into a Core node's Query API.
+
+<AppliesTo />

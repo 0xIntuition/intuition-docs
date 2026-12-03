@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/primitives", "@0xintuition/classifications", "@0xintuition/iid", "@0xintuition/iid-registry", "@0xintuition/predicates"]
 ---
 
-<AppliesTo />
-
 **Time:** 15 minutes · **Steps:** 4
 
 ## What you'll build
@@ -180,3 +178,5 @@ Assertions check deduplication, profile selection, predicate identity, triple di
 ## Next steps
 
 Explore [representation profiles](/docs/concepts/representation-profiles), [predicate helpers](/docs/reference/packages/predicates), [action envelopes](/docs/build/action-plans), and [Core reads](/docs/build/query-core).
+
+<AppliesTo />

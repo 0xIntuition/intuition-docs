@@ -130,7 +130,7 @@ export function StoryTimeline({
       aria-valuemax={seconds(duration)}
       aria-valuenow={seconds(time)}
       aria-valuetext={valueText}
-      className="flex min-w-0 flex-1 cursor-pointer touch-none gap-1 outline-none"
+      className="flex min-w-0 flex-1 cursor-pointer touch-none gap-1 rounded-sm outline-offset-2 outline-graphite-900 focus-visible:outline-2"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

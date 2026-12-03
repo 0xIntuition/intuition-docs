@@ -8,8 +8,6 @@ packages: ["@0xintuition/iid-registry"]
 depends_on: ["iid-schemes", "classifications"]
 ---
 
-<AppliesTo />
-
 The IID registry package interprets an identifier for an application. Given an IID, it can return a classification, an ordered list of provider capabilities and hints extracted from the value. Each answers a different question about what an application could do next.
 
 **Builds on:** [Schemes and canonical form](/docs/concepts/iid-schemes), [Classifications](/docs/concepts/classifications).
@@ -42,3 +40,5 @@ Now compare a composition identifier, `int:iswc:T0345246801`. It is valid, but t
 ## Next
 
 Read [Enrichment](/docs/concepts/enrichment) to see how a configured provider can return fields with provenance.
+
+<AppliesTo />

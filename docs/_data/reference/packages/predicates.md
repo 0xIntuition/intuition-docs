@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/predicates"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 The predicate registry provides reusable relationship vocabulary and the atom data that gives each predicate its deterministic ID. It also supplies semantic flags, display helpers, and optional enrichment-document builders.
@@ -82,3 +80,5 @@ See also [music catalog](/docs/examples/music-catalog).
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/README.md).
 
 [byArtist specification](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/generated/specs/byArtist.ts) · [Standalone export](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/standalone/byArtist.ts) · [Predicate serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/predicate-id.ts).
+
+<AppliesTo />

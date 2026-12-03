@@ -182,6 +182,7 @@ module.exports = {
             'reference/contracts/multivault',
             'reference/contracts/fee-proxy',
             'reference/contracts/trust-bonding',
+            'reference/contracts/governance',
             'reference/contracts/configuration',
             'reference/contracts/deployments',
             'reference/contracts/events-and-errors',

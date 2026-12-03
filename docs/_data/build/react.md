@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/react", "@0xintuition/protocol", "@0xintuition/deployments"]
 ---
 
-<AppliesTo />
-
 Use the same MultiVault deployment for a wallet-free atom lookup and a wallet-approved creation in your React application.
 
 ## Before you start
@@ -111,3 +109,5 @@ If the cost is unavailable, retry the contract read and keep submission disabled
 ## Related
 
 [Build the React app](/docs/examples/react-app) · [React package reference](/docs/reference/packages/react) · [Query indexed data on your Core node](/docs/build/query-core)
+
+<AppliesTo />

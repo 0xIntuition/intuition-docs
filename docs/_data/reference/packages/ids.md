@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/ids"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 IDs computes deterministic protocol atom, predicate, triple, and counter-triple IDs. The result identifies exact bytes or ordered components; it does not determine whether two descriptions refer to the same real-world entity.
@@ -82,3 +80,5 @@ Triple hashing uses **subject, predicate, object** in that order. A reversed tri
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/README.md).
 
 [Atom hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts) · [Ordered triple and counter-triple hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).
+
+<AppliesTo />

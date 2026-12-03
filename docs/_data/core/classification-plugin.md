@@ -7,8 +7,6 @@ reader: ["plugin"]
 packages: ["@0xintuition/atom-classification"]
 ---
 
-<AppliesTo />
-
 Recognize a deliberate input pattern and emit a canonical classification through an explicitly registered plugin.
 
 ## Before you start
@@ -132,3 +130,5 @@ The offline helper validates the manifest and prints a publishable `DefinedTerm`
 [Classify and enrich atoms](/docs/build/classify-enrich) and [atom classification](/docs/reference/packages/atom-classification).
 
 Sources: [plugin authoring contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/plugin-authoring.md), [external plugin example](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/atom-classification-plugin/src/index.ts), [runtime override contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/consumers.ts), and [Core classification guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/writing-a-classification-plugin.md).
+
+<AppliesTo />

@@ -7,7 +7,9 @@ reader: ["app"]
 packages: ["@0xintuition/protocol", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
+## Governance voting power
+
+On Intuition mainnet, veTRUST also gives holders veto weight in [governance](/docs/reference/contracts/governance). The weight is the holder's balance at the proposal snapshot, one second before creation. Adding a lock later does not change that proposal's weight. A veto blocks the DAO execution path; the admin multisig retains direct timelock execution.
 
 TrustBonding locks a token balance for a chosen duration. The principal stays locked while its voting power declines toward zero as the unlock time approaches. Rewards use epoch-end voting power and protocol activity.
 
@@ -30,3 +32,5 @@ System utilization determines the epoch emissions available for distribution. Th
 `claimRewards(recipient)` claims for the caller and sends the reward to the specified nonzero recipient. During epoch 8, for example, it can claim epoch 7 once. There is no claim during epoch 0 and no parameter to claim an older missed epoch. A successful claim emits `RewardsClaimed(user, recipient, amount)`. The SDK exposes `trustBondingGetClaimActionState` for applications deciding whether to show the claim action.
 
 [TrustBonding implementation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/emissions/TrustBonding.sol) · [Lock accounting](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/external/curve/VotingEscrow.sol) · [Protocol wrappers](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/trustbonding) · [SDK actions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts)
+
+<AppliesTo />

@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/primitives"]
 ---
 
-<AppliesTo />
-
 ## What it's for
 
 Primitives turns classification values into validated atom or triple blueprints. The anchor builder returns the selected representation, exact data bytes, deterministic atom ID, and separate companion URI context.
@@ -118,3 +116,5 @@ See also [Build creation forms](/docs/build/creation-profiles), [offline quickst
 [Package README at the pinned release](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/README.md).
 
 [Canonical representation profiles and companion metadata](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/07-representation-profiles.md) · [Anchor implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/anchor.ts) · [BuildResult and anchor types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/types.ts).
+
+<AppliesTo />

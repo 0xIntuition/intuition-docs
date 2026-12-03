@@ -8,8 +8,6 @@ packages: ["@0xintuition/protocol", "@0xintuition/sdk"]
 depends_on: ["atoms", "triples"]
 ---
 
-<AppliesTo />
-
 A vault holds assets against a particular term under a particular bonding curve. Depositing assets gives the receiver shares in that vault. A position is the number of those shares an account holds. To locate one, identify the deployment, term, curve and account.
 
 **Builds on:** [Atoms](/docs/concepts/atoms), [Triples, counter-triples and nested triples](/docs/concepts/triples).
@@ -45,3 +43,5 @@ On curve A, 10 shares represent `10 × 120 / 100 = 12` asset units before fees. 
 
 - [Bonding curves](/docs/concepts/bonding-curves) explains conversion and rounding. [Signals](/docs/concepts/signals) explains what the position says about a claim.
 - [Fees, epochs and rewards](/docs/concepts/fees-and-rewards) follows the economic flows. [Protocol writes](/docs/concepts/protocol-writes) traces the steps from a quote to a receipt.
+
+<AppliesTo />

@@ -8,8 +8,6 @@ packages: ["@0xintuition/curves", "@0xintuition/protocol"]
 depends_on: ["vaults"]
 ---
 
-<AppliesTo />
-
 A bonding curve answers two questions for a vault at a particular moment. How many shares will a deposit buy? How many assets will a redemption return? The curve defines the conversion rule. Some curves also charge fees that depend on how much is already in the vault or when a holder acquired shares.
 
 **Builds on:** [Vaults, shares and positions](/docs/concepts/vaults).
@@ -53,3 +51,5 @@ The `n` suffix denotes a JavaScript `bigint`. These small values illustrate inte
 ## Next
 
 [Signals](/docs/concepts/signals) interprets positions priced by these curves. [Fees, epochs and rewards](/docs/concepts/fees-and-rewards) distinguishes the charges on a transaction from a holder’s eligibility for emissions.
+
+<AppliesTo />

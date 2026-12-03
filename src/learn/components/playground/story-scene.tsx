@@ -799,9 +799,10 @@ export function StoryScene(props: StorySceneProps): ReactNode {
     }
     // One object for the life of the canvas: its fields change, it does not.
     const state = latest.current;
-    const isStill = window.matchMedia(
+    const motionPreference = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
-    ).matches;
+    );
+    let isStill = motionPreference.matches;
     const ink = readToken('--learn-fg');
     // The page's own color: the words on a name's badge.
     const page = readToken('--learn-bg');
@@ -4093,6 +4094,28 @@ export function StoryScene(props: StorySceneProps): ReactNode {
       requestTick();
     }
 
+    // The canvas effect stays mounted while the reader changes this setting.
+    // Stop any motion already in flight as well as gating future gestures.
+    function handleMotionChange(): void {
+      isStill = motionPreference.matches;
+      if (isStill) {
+        cancelAnimationFrame(state.frame);
+        state.frame = 0;
+        state.lastTick = 0;
+        state.spin.speed = 0;
+        state.drift = { x: 0, y: 0 };
+        if (state.returning !== null) {
+          state.returning = null;
+          state.turn = IDENTITY_ROTATION;
+          state.pan = { x: 0, y: 0 };
+        }
+      }
+      draw();
+      if (!isStill && isMoving()) {
+        requestTick();
+      }
+    }
+
     function resize(): void {
       const ratio = Math.min(window.devicePixelRatio, 2);
       for (const target of [canvas, planeCanvas, farCanvas]) {
@@ -4215,6 +4238,7 @@ export function StoryScene(props: StorySceneProps): ReactNode {
     state.returnToFilm = returnToFilm;
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    motionPreference.addEventListener('change', handleMotionChange);
     canvas.addEventListener('pointerdown', handlePointerDown);
     canvas.addEventListener('pointermove', handlePointerMove);
     canvas.addEventListener('pointerup', handlePointerUp);
@@ -4227,6 +4251,7 @@ export function StoryScene(props: StorySceneProps): ReactNode {
       state.refresh = null;
       state.returnToFilm = null;
       observer.disconnect();
+      motionPreference.removeEventListener('change', handleMotionChange);
       canvas.removeEventListener('pointerdown', handlePointerDown);
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerup', handlePointerUp);

@@ -46,12 +46,12 @@ const phaseOne = [
   doc('agents/skills.md', { kind: 'how-to', reader: '["agent"]' }),
   doc('community/index.md', { kind: 'reference' }),
 ];
-test('normative launch tree contains 134 ordered routes and cumulative phase totals', () => {
+test('normative launch tree contains 135 ordered routes and cumulative phase totals', () => {
   assert.deepEqual(
     [1, 2, 3, 4, 5].map(
       (phase) => rows.filter((row) => row.phase <= phase).length,
     ),
-    [3, 61, 95, 114, 134],
+    [3, 61, 95, 114, 135],
   );
   assert.deepEqual(
     rows.filter((row) => row.phase === 1).map((row) => row.route),
@@ -124,7 +124,7 @@ test('source-mode Core identity and M-7 follow the immutable vendored contract',
   );
 });
 
-test('SDK API source warning is adjacent and read-client recipes remain forbidden', () => {
+test('SDK API source warning leads the content and read-client recipes remain forbidden', () => {
   const manifest = require('../static/intuition-release.json');
   const fields = { kind: 'reference', packages: '["@0xintuition/sdk"]' };
   const validate = (page) =>
@@ -132,7 +132,7 @@ test('SDK API source warning is adjacent and read-client recipes remain forbidde
   const api = doc(
     'reference/sdk/api.md',
     fields,
-    `<AppliesTo />\n\n${SDK_API_WARNING}\n\nAPI declarations.`,
+    `${SDK_API_WARNING}\n\nAPI declarations.\n\n<AppliesTo />`,
   );
   assert.deepEqual(validate(api), []);
   assert.match(
@@ -140,12 +140,12 @@ test('SDK API source warning is adjacent and read-client recipes remain forbidde
       doc(
         'reference/sdk/api.md',
         fields,
-        `<AppliesTo />\n\nExtra paragraph.\n\n${SDK_API_WARNING}`,
+        `Extra paragraph.\n\n${SDK_API_WARNING}\n\n<AppliesTo />`,
       ),
     ).join('\n'),
-    /immediately follow/,
+    /first body paragraph/,
   );
-  const body = `<AppliesTo />\n\nUse [Core](${versions.current.routeBase}/build/query-core) for V2 reads.\n\n${GRAPHQL_NOTE}\n\nThe client is not a V2 read path. The endpoints are https://mainnet.intuition.sh/v1/graphql and https://testnet.intuition.sh/v1/graphql.`;
+  const body = `Use [Core](${versions.current.routeBase}/build/query-core) for V2 reads.\n\n${GRAPHQL_NOTE}\n\nThe client is not a V2 read path. The endpoints are https://mainnet.intuition.sh/v1/graphql and https://testnet.intuition.sh/v1/graphql.\n\n<AppliesTo />`;
   assert.deepEqual(validate(doc('build/read-with-sdk.md', fields, body)), []);
   assert.match(
     validate(
@@ -168,7 +168,7 @@ test('SDK API source warning is adjacent and read-client recipes remain forbidde
     /must not call/,
   );
   const sdkBody =
-    '<AppliesTo />\n\n## Entry points\n\n| Subpath | Purpose |\n| --- | --- |\n| `./api` | Legacy read client |\n\nThe `@0xintuition/sdk/api` entry point calls the V1 GraphQL API; see [The SDK read client](/docs/build/read-with-sdk).\n\n## Example\n\n```ts\nconst action = 1;\n```';
+    '## Entry points\n\n| Subpath | Purpose |\n| --- | --- |\n| `./api` | Legacy read client |\n\nThe `@0xintuition/sdk/api` entry point calls the V1 GraphQL API; see [The SDK read client](/docs/build/read-with-sdk).\n\n## Example\n\n```ts\nconst action = 1;\n```\n\n<AppliesTo />';
   assert.deepEqual(
     validate(doc('reference/packages/sdk.md', fields, sdkBody)),
     [],
@@ -192,7 +192,7 @@ test('SDK landing navigation does not permit visible hosted read-client guidance
   const navigation = `| Reference |\n| --- |\n| [API client](${target}) |`;
   const validate = (body) =>
     validateDocs(
-      [doc('reference/sdk/index.md', fields, `<AppliesTo />\n\n${body}`)],
+      [doc('reference/sdk/index.md', fields, `${body}\n\n<AppliesTo />`)],
       { launchRows: rows, manifest },
     );
   assert.deepEqual(validate(navigation), []);

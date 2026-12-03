@@ -7,8 +7,6 @@ reader: ["app", "agent"]
 packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "@0xintuition/atom-parser", "@0xintuition/atom-runtime", "@0xintuition/classifications", "@0xintuition/cli", "@0xintuition/curves", "@0xintuition/deployments", "@0xintuition/ids", "@0xintuition/iid", "@0xintuition/iid-ladder", "@0xintuition/iid-registry", "@0xintuition/iid-spec", "@0xintuition/periphery", "@0xintuition/pipeline-runtime", "@0xintuition/predicates", "@0xintuition/primitives", "@0xintuition/protocol", "@0xintuition/react", "@0xintuition/schema-org", "@0xintuition/sdk"]
 ---
 
-<AppliesTo />
-
 These stable packages separate vocabulary, identity, local construction, processing, and protocol operations. Each reference lists its exact install pin, public entry points, runtime dependencies, and peers. [Choose packages for your task](/docs/get-started/choose-packages), or start with [installation](/docs/build/install) or the [offline quickstart](/docs/get-started/quickstart).
 
 An atom ID identifies exact bytes. An IID names an entity. A [triple](/docs/concepts/triples) records the subject, predicate, and object term IDs in that order. Each position can refer to an atom or an existing triple, including a counter-triple. Local construction does not create on-chain terms. Indexed V2 graph reads use the [Query API of a Core node you run](/docs/build/query-core).
@@ -130,3 +128,5 @@ graph TD
 ## Source
 
 [Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#package-layers) · [Package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md) · [Runtime dependency graph](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/dependency-graph.md).
+
+<AppliesTo />

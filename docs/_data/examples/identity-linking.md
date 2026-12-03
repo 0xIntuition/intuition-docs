@@ -7,8 +7,6 @@ reader: ["app"]
 packages: ["@0xintuition/primitives", "@0xintuition/predicates", "@0xintuition/iid"]
 ---
 
-<AppliesTo />
-
 **Time:** 15 minutes · **Steps:** 3
 
 ## What you'll build
@@ -150,3 +148,5 @@ The subject is the archived JSON atom. The object is the bare recording IID atom
 ## Next steps
 
 Use [Derive IDs](/docs/build/derive-ids) to trace a single recording from identifier to term ID, or follow the [music catalog tutorial](/docs/examples/music-catalog) to model artist and album relationships.
+
+<AppliesTo />
