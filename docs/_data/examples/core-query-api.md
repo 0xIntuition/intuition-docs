@@ -13,6 +13,21 @@ packages: []
 
 A Node CLI that reads one page of atoms, one page of triples and the predicate catalog from your own Core node. It prints the number of rows returned and the first record from each collection. Those records expose the atom's processing status, the three terms of a directed claim, and the predicate's human-readable label.
 
+<AgentPrompt goal="Generate a typed client for the data your app needs">
+
+```text
+Goal: write a typed client for the Core Query API that fetches only what my app needs.
+Read https://docs.intuition.systems/docs/examples/core-query-api.md and https://docs.intuition.systems/docs/reference/core-query-api.md.
+My app needs: [for example atoms with their labels, and triples for one predicate].
+Request only those fields, one bounded page at a time, with explicit pagination.
+Check the HTTP status and response shape, and return structured errors instead of throwing on bad data.
+Point it at my own Core node and use read operations only.
+Add a small CLI or test that prints the row count and first record of each collection.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node 22.21.0 and [the pinned example dependencies](/docs/build/install). Fork and build Core at `a402f880600f92969dc8fb013ca0f69fc9a02420` using [Query a Core node](/docs/build/query-core). Run the CLI on the host with the API at `http://localhost:3000` and the default `public-read` policy. An empty local database is enough to test the client. To read on-chain terms, enable indexing for your deployment and allow projections to catch up. [Pinned Core setup](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/run-your-own-node.md).

@@ -9,6 +9,21 @@ packages: ["@0xintuition/deployments"]
 
 Test a contract interaction on Intuition testnet, or deploy on your own Anvil chain and trace a new atom into Core.
 
+<AgentPrompt goal="Trace a local atom from Anvil into Core">
+
+```text
+Goal: set up a local test loop that deploys on Anvil, creates an atom and watches it appear in my own Core node.
+Read https://docs.intuition.systems/docs/build/test-locally.md, https://docs.intuition.systems/docs/core/local-devnet.md and https://docs.intuition.systems/docs/build/query-core.md.
+Use the pinned Core source revision and exact package versions from https://docs.intuition.systems/intuition-release.json.
+Deploy MultiVault on Anvil, then read the addresses and start block from the deployment state file instead of guessing them.
+Point the Core indexer at that chain, deployment and start block.
+Use only Anvil development accounts. Never use a key that holds real funds.
+Create one atom, then query Core until it appears or a timeout passes. Report the atom ID and how long indexing took.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Choose testnet to exercise a shared deployment or Anvil to control the chain, deployment and indexing start block. Review [package installation](/docs/build/install) and [how indexing works](/docs/concepts/indexing-and-querying). Testnet writes require a throwaway account you control. For Anvil, use a trusted development machine with Git, Docker Compose v2, Bun 1.3.11, Node 20 or newer, `curl`, `jq`, and at least 5 GiB free. The first build needs network access for dependencies and images.

@@ -9,6 +9,21 @@ packages: ["@0xintuition/protocol", "@0xintuition/sdk", "@0xintuition/deployment
 
 Create an atom on a selected MultiVault deployment and use its receipt to verify the bytes and any context URIs you registered.
 
+<AgentPrompt goal="Prepare an atom creation and verify its receipt">
+
+```text
+Goal: create one atom on Intuition testnet and verify the result from its receipt.
+Read https://docs.intuition.systems/docs/build/create-atoms.md, https://docs.intuition.systems/docs/contracts/multivault.md and https://docs.intuition.systems/docs/contracts/configuration.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: the atom data [exact bytes or the builder input] and optional context URIs.
+Resolve MultiVault for chain 13579 and check the RPC chain ID first. Read the current atom cost and URI limits, and check the data and URIs against them.
+Prepare the call, then stop. Show me the chain, contract, signer, data, URIs, value and expected atom ID, and wait for my approval. Never sign or send it yourself.
+After I submit it, read the receipt and confirm that the atom ID, stored bytes and any context URIs match what I approved.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Follow [Install and pin the packages](/docs/build/install) and the [first on-chain write](/docs/get-started/first-write) for an interactive testnet setup. Use a funded signing account, a public client and a wallet client configured for the same chain. Resolve MultiVault with `getMultiVaultAddressFromChainId` from `@0xintuition/deployments` or supply your compatible local deployment. Check the selected address and chain against your deployment record. [Contract deployments](/docs/contracts/deployments)

@@ -15,6 +15,22 @@ Build three local entity anchors and two directed claims: a recording **byArtist
 
 “One More Time”, “Daft Punk”, “Discovery”, and the accompanying identifiers are **synthetic test fixtures** adapted from package tests, not verified real-world records. The separate golden ISRC quickstart does not identify this synthetic recording. A recording is not its composition or remix, a performing identity is not necessarily a legal person, and a release-group is not one specific release edition.
 
+<AgentPrompt goal="Model your own catalog the same way">
+
+```text
+Goal: model my own catalog the way the music catalog example does, offline.
+Read https://docs.intuition.systems/docs/examples/music-catalog.md, https://docs.intuition.systems/docs/concepts/representation-profiles.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Domain: [for example books, authors and series].
+Choose an entity type and identity ladder for each kind of record, and explain any identifier you could not use.
+Build the atoms and at least two directed claims. Print each atom's bytes, IID, profile and atom ID, and each claim's IDs.
+Use synthetic fixtures and keep entity levels distinct: a work is not an edition, and a person is not an account.
+Do not store anything or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node 22.18 or newer. No wallet, RPC, API key, or running Core node is needed for the offline catalog. See [installation](/docs/build/install) for ESM and peer setup.

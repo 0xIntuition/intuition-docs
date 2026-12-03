@@ -73,6 +73,24 @@ test('unwraps fragments and unknown containers without losing their children', (
   assert.doesNotMatch(output, /<\/?(?:Fragment|Callout)\b|<DecorativeWidget/);
 });
 
+test('labels an agent prompt with its goal and keeps the fenced prompt', () => {
+  const input = [
+    '<AgentPrompt goal="Derive IDs offline">',
+    '',
+    '```text',
+    'Goal: derive IDs.',
+    '```',
+    '',
+    '</AgentPrompt>',
+  ].join('\n');
+
+  const output = serializeMdxComponents(input);
+
+  assert.match(output, /^\*\*Prompt for your agent:\*\* Derive IDs offline$/m);
+  assert.match(output, /```text\nGoal: derive IDs\.\n```/);
+  assert.doesNotMatch(output, /<\/?AgentPrompt\b/);
+});
+
 test('drops BrowserOnly executable diagram blocks', () => {
   const input = [
     'Before diagram',

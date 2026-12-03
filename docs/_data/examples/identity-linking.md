@@ -13,6 +13,21 @@ packages: ["@0xintuition/primitives", "@0xintuition/predicates", "@0xintuition/i
 
 Review three candidates for an archived recording. One carries the same recording identifier, one is a review article, and one has only a matching title. The result is an offline plan containing a directed `sameAs` triple for the approved pair and a reason for each skipped candidate.
 
+<AgentPrompt goal="Run the sameAs review on your own records">
+
+```text
+Goal: run the sameAs review from this example on my own records.
+Read https://docs.intuition.systems/docs/examples/identity-linking.md and https://docs.intuition.systems/docs/build/link-identities.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: [one archived record and its candidate atoms, with their exact bytes].
+Preserve the historical bytes. For each candidate, record the evidence and approve or skip it with a reason. A matching title alone is not enough.
+Output an offline plan with the directed sameAs triple for each approved pair.
+Do not create triples or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node.js 22.21.0. From the documentation repository root at the revision in **Full source**, install the example workspace once. npm needs registry access for installation. The runner uses only local data.

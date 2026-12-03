@@ -13,6 +13,22 @@ packages: ["@0xintuition/classifications", "@0xintuition/primitives", "@0xintuit
 
 Build a recording form with a title, artist, album, recording code, and reference URLs. Enter the synthetic title **Paper Moon Demo** and ISRC `US-RC1-26-00001` to preview the exact atom data. Then change the title and remove the recording code to see which edits change the atom ID.
 
+<AgentPrompt goal="Generate the form for a different entity type">
+
+```text
+Goal: adapt the schema-backed creation form to a different entity type.
+Read https://docs.intuition.systems/docs/examples/atom-creation-form.md and https://docs.intuition.systems/docs/build/creation-profiles.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Entity type: [for example Book or Movie].
+Generate the controls from that type's Creation Profile, validate the draft and preview the exact atom data and atom ID.
+Add a check that shows which field edits change the atom ID and which do not.
+Mount the form in my app with accessible labels and inline field errors.
+Do not create atoms or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node.js 22.21.0. From the documentation repository root at the revision in **Full source**, install the example workspace once. npm needs registry access for installation. The runner uses only local data.

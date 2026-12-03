@@ -9,6 +9,21 @@ packages: ["@0xintuition/sdk", "@0xintuition/protocol"]
 
 Create several terms and seed their vaults in dependency order, checking the result of each transaction before pricing the next one.
 
+<AgentPrompt goal="Run batch writes in dependency order">
+
+```text
+Goal: create many atoms and triples from my dataset in dependency order, one reviewed stage at a time.
+Read https://docs.intuition.systems/docs/build/batch-writes.md, https://docs.intuition.systems/docs/build/create-atoms.md and https://docs.intuition.systems/docs/build/create-triples.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: [my CSV or JSON of entities and relationships].
+Derive every ID offline first and skip terms that already exist. Put atoms before the triples that use them, and keep each stage within the MultiVault batch limit.
+For each stage, prepare the call and stop. Show me the stage contents, value and expected IDs, and wait for my approval. Never sign or send anything yourself.
+Save every confirmed receipt so a failed run can resume after the last confirmed stage. Quote deposits only after their terms exist.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Follow [Install and pin the packages](/docs/build/install), [Create atoms](/docs/build/create-atoms) and [Create triples](/docs/build/create-triples). Use a compatible MultiVault, a funded signer and the same interactive session for each stage. Set aside gas for **each** transaction. The example’s signer creates the terms and receives the seed shares. [Complete stage helper](https://github.com/0xIntuition/intuition-docs/blob/d928b7692bdee7f3c9e24f65bf0c38e8c26bc152/examples/v2/first-write/src/batch-writes-guide.ts)

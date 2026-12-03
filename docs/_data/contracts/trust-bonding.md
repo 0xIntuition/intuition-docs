@@ -64,6 +64,21 @@ Values were read at Intuition mainnet block 12,026,592, during epoch 28. The Par
 
 A successful claim emits `RewardsClaimed(user, recipient, amount)`. The SatelliteEmissionsController pays it in native TRUST. The SDK exposes `trustBondingGetClaimActionState` for applications deciding whether to show the claim action.
 
+<AgentPrompt goal="Build a read-only reward status checker">
+
+```text
+Goal: build a read-only checker that shows the reward status of a TrustBonding account.
+Read https://docs.intuition.systems/docs/contracts/trust-bonding.md and https://docs.intuition.systems/docs/contracts/emissions.md.
+Network: Intuition mainnet, chain 1155. Check the RPC chain ID first.
+Input: an account address.
+Show the current epoch and when it ends, the lock amount and end, the reward claimable now for the previous epoch, and whether it was already claimed.
+Explain the system and personal utilization ratios that apply, using the lower bounds read from the contract.
+Read only. Do not prepare or send a claim.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Pausing
 
 When TrustBonding is paused, new locks, lock changes and reward claims revert. `withdraw()` keeps working, so an expired lock can always be recovered.

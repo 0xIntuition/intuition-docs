@@ -454,6 +454,18 @@ function serializeMdxComponents(content) {
       continue;
     }
 
+    // An agent prompt keeps its goal as a label above the fenced prompt.
+    const agentPromptMatch = trimmed.match(/^<AgentPrompt\b([^>]*)>$/);
+    if (agentPromptMatch) {
+      const goal = getHtmlAttribute(agentPromptMatch[1], 'goal');
+      output.push(
+        goal
+          ? `**Prompt for your agent:** ${textFromHtml(goal)}`
+          : '**Prompt for your agent:**',
+      );
+      continue;
+    }
+
     // React fragments and named Fragment wrappers carry structure only.
     if (/^(?:<>|<\/>)$/.test(trimmed)) {
       continue;

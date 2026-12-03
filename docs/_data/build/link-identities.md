@@ -9,6 +9,22 @@ packages: ["@0xintuition/primitives", "@0xintuition/predicates", "@0xintuition/i
 
 Prepare a `sameAs` triple when two existing atoms refer to the same recording and a reviewer has checked the evidence.
 
+<AgentPrompt goal="Review the evidence and plan a sameAs claim">
+
+```text
+Goal: decide whether two atoms describe the same recording and, if they do, plan a sameAs claim.
+Read https://docs.intuition.systems/docs/build/link-identities.md, https://docs.intuition.systems/docs/concepts/same-as.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: the exact original bytes of both atoms and the source records behind them.
+Compare entity level and identifiers, not titles alone. Record each piece of evidence and the decision.
+If the evidence supports a link, output the planned sameAs triple with its IDs. Otherwise output the reason for not linking.
+Preserve both original payloads and IDs. Never rebuild either atom under a new profile.
+Do not create the triple or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Retain the exact original bytes for both atoms, their entity levels, and the source records used to identify them. Read [sameAs](/docs/concepts/same-as) and [triples](/docs/concepts/triples).

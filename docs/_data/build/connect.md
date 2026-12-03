@@ -9,6 +9,21 @@ packages: ["@0xintuition/deployments", "@0xintuition/protocol"]
 
 Connect a read-only client to Intuition mainnet, testnet, or local Anvil and verify the MultiVault by reading its atom creation cost.
 
+<AgentPrompt goal="Verify a network and read its atom creation cost">
+
+```text
+Goal: write a read-only script that proves my app is talking to the right Intuition network.
+Read https://docs.intuition.systems/docs/build/connect.md, https://docs.intuition.systems/docs/reference/networks.md and https://docs.intuition.systems/docs/contracts/deployments.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Network: Intuition testnet, chain 13579, unless I say otherwise. Resolve the MultiVault address for that chain from the deployments package.
+Before any contract call, read the RPC chain ID and stop with a clear error if it does not match.
+Then read getAtomCost and getAtomUriConfig from MultiVault and print them, with the cost in both wei and TRUST.
+Make no writes and request no signatures.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node 22.21.0 and the dependencies in the [pinned install guide](/docs/build/install). The commands below run from a checkout of the docs repository containing the example. Install its dependencies with `npm ci --prefix examples/v2 --ignore-scripts`. For Anvil, complete the deployment step in [Test locally](/docs/build/test-locally) first. The helper needs only the public RPC and contract address. [Complete connection helper](https://github.com/0xIntuition/intuition-docs/blob/bb420395aff3432f1f5da08cb76ac75a99945bff/examples/v2/first-write/src/connect-guide.ts).

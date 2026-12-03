@@ -9,6 +9,22 @@ packages: ["@0xintuition/ids", "@0xintuition/iid", "@0xintuition/iid-ladder", "@
 
 Turn recording metadata into a canonical Intuition Identifier (IID), then calculate the atom and claim IDs an application can compare before a write.
 
+<AgentPrompt goal="Derive IIDs, atom IDs and triple IDs offline">
+
+```text
+Goal: derive deterministic identifiers for recordings, offline.
+Read https://docs.intuition.systems/docs/build/derive-ids.md, https://docs.intuition.systems/docs/concepts/deterministic-ids.md and https://docs.intuition.systems/docs/reference/packages/ids.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: an ISRC and the recording metadata I provide.
+Output: the canonical IID, the exact atom bytes as hex, the atom ID, and the triple and counter-triple IDs for one example claim about the recording.
+Keep subject, predicate and object in order. Never use an IID where a 32-byte term ID is expected.
+Add tests: two spellings of the same ISRC give the same bytes and ID, and swapping subject and object changes the triple ID.
+Make no network calls and send no transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 A provider’s identifier describes an entity, while an atom ID names one exact sequence of bytes. A triple ID names an ordered claim connecting three terms. See [deterministic IDs](/docs/concepts/deterministic-ids) and the [identity ladder](/docs/concepts/identity-ladder).

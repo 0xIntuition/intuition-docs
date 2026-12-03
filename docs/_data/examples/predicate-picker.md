@@ -13,6 +13,21 @@ packages: ["@0xintuition/predicates", "@0xintuition/classifications", "@0xintuit
 
 Give a catalog editor two choices for **Paper Moon Demo**. Choosing **by artist** offers the group **Night Shift Trio**. Choosing **in album** offers the album **After Hours**. The preview displays the selected subject, predicate, object, and calculated triple ID.
 
+<AgentPrompt goal="Adapt the predicate picker to your data">
+
+```text
+Goal: adapt the predicate picker to my catalog.
+Read https://docs.intuition.systems/docs/examples/predicate-picker.md and https://docs.intuition.systems/docs/build/suggest-relationships.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: [my subject record and a small set of candidate targets].
+Build the relationship menu from the subject's profile and filter the targets by classification for each relationship.
+Preview the selected subject, predicate and object in order, with the triple ID.
+Do not create triples or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Use Node.js 22.21.0. From the documentation repository root at the revision in **Full source**, install the example workspace once. npm needs registry access for installation. The runner uses only local data.

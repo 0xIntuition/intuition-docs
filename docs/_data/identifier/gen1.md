@@ -47,6 +47,21 @@ IID        int:gen1:movie:r4:fb681afe7d438cad73ae90a70f1cc55a
 
 You can reproduce the hash with any Keccak-256 tool. With Foundry, `cast keccak '{"c":"movie","f":{"name":"inception","yearPublished":"2010"}}'` returns a digest beginning with `fb681afe7d438cad73ae90a70f1cc55a`. The film's director is not part of the recipe, because identity inputs must be intrinsic to the entity. [Tenet 3](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/00-overview.md#tenet-3--identity-inputs-are-intrinsic-only)
 
+<AgentPrompt goal="Implement gen1 and reproduce the worked example">
+
+```text
+Goal: implement gen1 derivation and reproduce the published worked example exactly.
+Read https://docs.intuition.systems/docs/identifier/gen1.md, https://docs.intuition.systems/docs/identifier/normalization.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
+Implement NORM-1 in its frozen step order, with full Unicode case folding instead of simple lowercasing.
+Build the preimage exactly as specified: c before f, keys in f sorted by UTF-16 code units, no whitespace and JCS string escaping.
+Hash with Keccak-256 and keep the first 16 bytes as lowercase hex. The rung tag is not part of the preimage.
+Test that movie r4 with name Inception and yearPublished 2010 gives int:gen1:movie:r4:fb681afe7d438cad73ae90a70f1cc55a.
+Add NORM-1 tests from the worked examples on the normalization page.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Rung tags are frozen
 
 A rung tag identifies a recipe permanently. It is not the rung's position in the ladder. A new recipe receives the next unused tag and existing tags are never renumbered, so tags can be non-contiguous or appear out of order. For example, the book ladder's fourth rung is tagged `r3`. Reordering a ladder therefore never changes an identifier that was already minted. [IID spec §6.4](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md#64-stable-rung-tags)

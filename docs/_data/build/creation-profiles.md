@@ -9,6 +9,22 @@ packages: ["@0xintuition/classifications", "@0xintuition/primitives"]
 
 Use a Creation Profile to collect typed fields, validate values, and preview the identity your application will create.
 
+<AgentPrompt goal="Build a validated creation form for one entity type">
+
+```text
+Goal: build a creation form for one entity type, driven by its Creation Profile.
+Read https://docs.intuition.systems/docs/build/creation-profiles.md, https://docs.intuition.systems/docs/concepts/classifications.md and https://docs.intuition.systems/docs/reference/packages/classifications.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Entity type: [for example MusicRecording or Book].
+Generate the fields from the profile instead of hard-coding them. Validate values before building anything, and show each error beside its field.
+Preview the exact atom data and atom ID the form would create.
+Treat relationship fields such as an artist or an album as proposals. A field value never creates a triple.
+Do not create atoms or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Read [classifications and Creation Profiles](/docs/concepts/classifications) to see where the form fields come from. Follow [installation](/docs/build/install), then install the two direct dependencies and their peer:

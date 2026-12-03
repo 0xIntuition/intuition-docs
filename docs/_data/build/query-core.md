@@ -9,6 +9,20 @@ packages: []
 
 Run your own Core node from source and read its indexed graph through the Query API.
 
+<AgentPrompt goal="Read a bounded page from your own Core node">
+
+```text
+Goal: read the graph from my own Core node with a small typed client.
+Read https://docs.intuition.systems/docs/build/query-core.md, https://docs.intuition.systems/docs/reference/core-query-api.md and https://docs.intuition.systems/docs/concepts/indexing-and-querying.md.
+Build Core from its pinned source revision, not a moving branch. Wait for the health check before sending requests.
+Request one bounded page of atoms and follow pagination explicitly instead of reading everything.
+Check the HTTP status and response shape. Return structured errors for failures, and treat an empty page as a result.
+Use read operations only, with no API keys or wallets.
+Report the checks you actually ran, including the Core revision, and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Read [indexing and querying](/docs/concepts/indexing-and-querying) to see how chain events reach the API. Core is an application you fork and build from its repository. Install Git, Docker with Compose v2, Bun 1.3.11, Node 20 or newer, and `curl`; keep at least 5 GiB free. The initial setup downloads dependencies and supporting images. No wallet or API key is required for default public reads.

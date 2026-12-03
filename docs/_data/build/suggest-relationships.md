@@ -9,6 +9,22 @@ packages: ["@0xintuition/predicates", "@0xintuition/classifications"]
 
 Build a relationship picker that proposes a recording’s artist using the Creation Profile and the predicate registry.
 
+<AgentPrompt goal="Propose relationships for a person to review">
+
+```text
+Goal: suggest relationships for a recording and present them for a person to review.
+Read https://docs.intuition.systems/docs/build/suggest-relationships.md, https://docs.intuition.systems/docs/concepts/predicates.md and https://docs.intuition.systems/docs/reference/predicates.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: a recording atom ID and candidate target atoms whose classifications my app has already checked.
+Use the recording Creation Profile to choose the relationship, and resolve its predicate from the registry.
+Reject a target whose classification does not fit the relationship, and say why.
+Output each proposal as subject, predicate and object IDs in order, with its triple ID, labeled as a proposal.
+Do not create triples or send transactions.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Start with a recording atom ID and a candidate target atom whose classification your application has checked. The example derives both IDs from synthetic payloads. Read [classifications](/docs/concepts/classifications) and [predicates](/docs/concepts/predicates).

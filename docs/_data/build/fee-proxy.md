@@ -9,6 +9,22 @@ packages: ["@0xintuition/periphery", "@0xintuition/sdk"]
 
 Route an atom creation or deposit through an affiliate’s FeeProxy and verify each approval and routed payment separately.
 
+<AgentPrompt goal="Route a write through an affiliate with a fee cap">
+
+```text
+Goal: route a deposit or atom creation through a FeeProxy affiliate, with the fee capped at what the user saw.
+Read https://docs.intuition.systems/docs/build/fee-proxy.md and https://docs.intuition.systems/docs/contracts/fee-proxy.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: the affiliate address, the operation and the gross amount.
+Read the affiliate configuration and preview the fee and forwarded amount. Show both to the user, and set the fee guard to the fees shown.
+Check the MultiVault permissions the route needs. Prepare any missing approval as its own step, keeping the permission bits already granted.
+Prepare each step and stop. Show me the chain, contracts, signer, receiver, calldata, value and limits, and wait for my approval. Never sign or send anything yourself.
+After each step, check the receipt for the affiliate payment and the MultiVault result.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Follow [Install and pin the packages](/docs/build/install) and [Create atoms](/docs/build/create-atoms). Identify the **FeeProxy** and its **MultiVault** on the same chain. Resolve the canonical FeeProxy with `getFeeProxyAddressFromChainId` from `@0xintuition/periphery`, or supply the verified address of a compatible local deployment. The swap-and-bridge router has a separate address and interface. Use the same public client for both read configurations. The builders verify that the proxy’s `multiVault()` points at the supplied MultiVault. [Contract deployments](/docs/contracts/deployments) · [FeeProxy reference](/docs/contracts/fee-proxy)

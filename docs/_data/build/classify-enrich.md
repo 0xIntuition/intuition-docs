@@ -9,6 +9,22 @@ packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "
 
 Interpret input, plan provider work, and preserve evidence without silently rewriting an atom's identity.
 
+<AgentPrompt goal="Build an offline parse, classify and enrich pipeline">
+
+```text
+Goal: build an offline pipeline that parses, classifies and plans enrichment for my inputs while keeping evidence separate from identity.
+Read https://docs.intuition.systems/docs/build/classify-enrich.md, https://docs.intuition.systems/docs/concepts/atom-classification.md and https://docs.intuition.systems/docs/concepts/enrichment.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: a fixture file of [my labels, URLs or IIDs].
+Use an injected local provider fixture. Make no provider or network requests.
+For each input, return the parse result, the proposed classification, the planned capabilities and any field results, with the provenance of each field.
+Keep partial results and unknown classifications as explicit outcomes. Never rewrite atom identity bytes with enriched data.
+Add a test that runs the fixture end to end.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Start with [atom parsing](/docs/concepts/atom-parsing) and [atom classification](/docs/concepts/atom-classification). Use [installation](/docs/build/install) and these direct dependencies:

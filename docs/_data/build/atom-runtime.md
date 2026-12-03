@@ -9,6 +9,21 @@ packages: ["@0xintuition/atom-runtime", "@0xintuition/pipeline-runtime"]
 
 Process a batch of labels through one configured runtime and return an outcome for each input.
 
+<AgentPrompt goal="Run a batch of inputs through one configured runtime">
+
+```text
+Goal: process a batch of inputs through one configured atom runtime and get an outcome for every input.
+Read https://docs.intuition.systems/docs/build/atom-runtime.md, https://docs.intuition.systems/docs/concepts/atom-runtime.md and https://docs.intuition.systems/docs/reference/packages/atom-runtime.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Configure local plugins and a memory cache. Set both concurrency limits explicitly and explain the values you chose.
+Return exactly one outcome per input, in input order, including failures and unknown classifications.
+Dispose of the runtime when the batch finishes, including after an error.
+Use local fixtures only. Make no provider requests.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 A classifier proposes a type for an input. Enrichment plugins collect additional evidence when their inputs and providers are available. Review [the atom runtime](/docs/concepts/atom-runtime) and [enrichment](/docs/concepts/enrichment).

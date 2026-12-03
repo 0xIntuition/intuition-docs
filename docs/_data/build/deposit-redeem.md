@@ -9,6 +9,21 @@ packages: ["@0xintuition/sdk", "@0xintuition/protocol", "@0xintuition/curves"]
 
 Deposit native assets into a term’s vault or redeem its shares for a payout, using a fresh quote for your selected curve and account.
 
+<AgentPrompt goal="Quote and verify a deposit or redemption">
+
+```text
+Goal: deposit into, or redeem from, one vault with a fresh quote and a safe minimum output.
+Read https://docs.intuition.systems/docs/build/deposit-redeem.md, https://docs.intuition.systems/docs/concepts/vaults.md and https://docs.intuition.systems/docs/contracts/bonding-curves.md.
+Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Input: the term ID, curve ID, holder address, and either a deposit amount in wei or a number of shares to redeem.
+Quote against current state. Set the minimum shares or minimum assets from that quote with a slippage tolerance I approve. Price a redemption for the actual holder.
+Prepare the call, then stop. Show me the chain, contract, signer, receiver, term, curve, value and minimum output, and wait for my approval. Never sign or send it yourself.
+After I submit it, read the holder position and compare it with the quote.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Follow [Install and pin the packages](/docs/build/install) and select an existing term on a compatible MultiVault. Identify the curve ID, signing account and share holder. The helper uses the signer as receiver, holder and payout address and uses the same interactive session as [Create atoms](/docs/build/create-atoms). Keep enough native currency for gas on either operation. [Vaults](/docs/concepts/vaults) · [Example source](https://github.com/0xIntuition/intuition-docs/blob/d928b7692bdee7f3c9e24f65bf0c38e8c26bc152/examples/v2/first-write/src/deposit-redeem-guide.ts)

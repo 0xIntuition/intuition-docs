@@ -9,6 +9,21 @@ packages: ["@0xintuition/atom-classification", "@0xintuition/atom-enrichment", "
 
 Install the smallest package set that supports your task and keep its exact versions in your lockfile.
 
+<AgentPrompt goal="Set up a project pinned to the current release">
+
+```text
+Goal: set up this project to use the Intuition V2 packages with exact, reproducible versions.
+Read https://docs.intuition.systems/docs/build/install.md, https://docs.intuition.systems/docs/get-started/choose-packages.md and https://docs.intuition.systems/docs/reference/compatibility.md.
+Take every version from https://docs.intuition.systems/intuition-release.json. Install exact pins, never ranges or latest.
+Task: [describe what you are building, for example derive atom IDs offline or prepare MultiVault writes]. Install only the packages and peers that task needs.
+Keep the existing module format, ESM or CommonJS, and check that the Node version meets the runtime requirements.
+Commit the lockfile, then list each installed @0xintuition package and peer with its resolved version.
+Add a smoke test that imports one public entry point from each installed package.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 The compiled packages support ESM `import` and CommonJS `require()` on Node 20 or newer. React's CommonJS entry point requires Node 20.19+ on the 20.x line, 22.12+ on the 22.x line, or a newer supported major because its wagmi peer is ESM-only. See the [runtime matrix](/docs/reference/compatibility#runtime-requirements) for module identity and parser requirements.

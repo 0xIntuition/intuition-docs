@@ -38,6 +38,20 @@ For each vector, run your canonicalizer on `input`. Compare the result byte for 
 
 The `gen1` vectors check only the value shape. To check a deriver, also reproduce the worked derivation in [The gen1 scheme](/docs/identifier/gen1).
 
+<AgentPrompt goal="Implement and test a canonicalizer for one scheme">
+
+```text
+Goal: implement a canonicalizer for one IID scheme and prove it against the published test vectors.
+Read https://docs.intuition.systems/docs/identifier/conformance.md, https://docs.intuition.systems/docs/identifier/grammar.md and https://docs.intuition.systems/docs/identifier/schemes.md.
+Scheme: [for example isrc or doi]. Follow the scheme document linked from the catalog, not memory.
+Write a pure function with no network, clock or locale input. It returns the canonical IID or a rejection.
+Fetch test-vectors.json from the specification repository at the revision these docs pin, and run every vector for the scheme.
+Accepted inputs must match the canonical value byte for byte. Rejected inputs must be rejected.
+Report the pass count, any failing vectors and the checks you actually ran.
+```
+
+</AgentPrompt>
+
 ## How the specification checks itself
 
 The repository runs `node scripts/check.mjs` in CI on every push to `main` and every pull request. The script needs no dependencies. It checks that the registry parses and every scheme rung names a registered scheme, that relative links resolve, that the vectors are current with the scheme documents, that every vector passes against the specification site's canonicalizers, and that counts agree across documents. It does not replace verification against the reference implementation. [Check script](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/scripts/check.mjs)

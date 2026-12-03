@@ -42,6 +42,22 @@ Values were read at Intuition mainnet block 12,026,592. The protocol admin can c
 
 After registering, the affiliate can call `updateAffiliateFees(fees)` and `updateFeeRecipient(recipient)` at any time, including while the affiliate or the whole proxy is paused. New fees must be within the current caps. There is no way to deregister. To stop charging, set every fee to zero.
 
+<AgentPrompt goal="Prepare an affiliate registration">
+
+```text
+Goal: prepare my FeeProxy affiliate registration for me to send.
+Read https://docs.intuition.systems/docs/contracts/fee-proxy.md and https://docs.intuition.systems/docs/contracts/deployments.md.
+Network: [Intuition mainnet or testnet]. Check the RPC chain ID before reading anything.
+Read registrationFee, maxFeeBps and maxFixedFee from FeeProxy. Check isAffiliateActive for my address, because each address can register only once.
+My fees: [deposit and creation rates in basis points, and any fixed fees]. Check each value against the caps.
+Fee recipient: [address]. Confirm it can receive native TRUST, because a recipient that rejects payment makes every routed call fail.
+Prepare the registerAffiliate call with exactly the registration fee as its value, then stop. Show me the encoded call, value and caps, and wait for my approval. Never sign or send it yourself.
+After I send it, confirm that isAffiliateActive returns true and that affiliateConfig matches what I approved.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## The fee
 
 FeeProxy charges one fee per routed call:

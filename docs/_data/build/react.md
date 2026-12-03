@@ -9,6 +9,21 @@ packages: ["@0xintuition/react", "@0xintuition/protocol", "@0xintuition/deployme
 
 Use the same MultiVault deployment for a wallet-free atom lookup and a wallet-approved creation in your React application.
 
+<AgentPrompt goal="Add an atom read and a reviewed creation to a React app">
+
+```text
+Goal: add Intuition to my existing React app: read an atom by term ID, and create one with the connected wallet.
+Read https://docs.intuition.systems/docs/build/react.md, https://docs.intuition.systems/docs/examples/react-app.md and https://docs.intuition.systems/docs/reference/packages/react.md.
+Use exact package versions and peers from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Configure the providers for Intuition testnet, chain 13579, with the read and the write using the same MultiVault deployment.
+Show loading, empty and error states for the read.
+Before the wallet prompt, show the exact bytes, cost and chain. The user approves in their own wallet. Never sign for them.
+After the receipt arrives, read the new atom back by term ID and confirm it matches what was reviewed.
+Report the checks you actually ran and anything you could not verify.
+```
+
+</AgentPrompt>
+
 ## Before you start
 
 Install the pinned packages and peers in a React host. The [worked React app](/docs/examples/react-app) includes the dependencies, connector, mount and browser bundle instructions. Have a testnet RPC URL and an existing 32-byte atom term ID for the read. Creation also requires an injected wallet on Intuition testnet and native funds for the creation cost and gas. [Install the packages](/docs/build/install) · [Atoms](/docs/concepts/atoms) · [Protocol writes](/docs/concepts/protocol-writes)
