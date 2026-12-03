@@ -21,6 +21,8 @@ Start with the system overview and offline quickstart, then follow the guides fo
 - [Versions and release status](https://docs.intuition.systems/docs/get-started/versions.md): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
 - [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1.md): Compare APIs and locate replacement pages
 
+- [Governance](https://docs.intuition.systems/docs/reference/contracts/governance.md): Understand veTRUST vetoes, timelocks, and retained multisig powers
+
 ## Learn the model
 
 - [Concept map](https://docs.intuition.systems/docs/concepts.md): Follow the reading order and distinguish identity, meaning, processing, and writes
@@ -161,6 +163,7 @@ Complete directory: every authored documentation page, one line each.
 - [Deployments](https://docs.intuition.systems/docs/reference/contracts/deployments.md)
 - [Events and errors](https://docs.intuition.systems/docs/reference/contracts/events-and-errors.md)
 - [FeeProxy](https://docs.intuition.systems/docs/reference/contracts/fee-proxy.md)
+- [Governance](https://docs.intuition.systems/docs/reference/contracts/governance.md)
 - [MultiVault](https://docs.intuition.systems/docs/reference/contracts/multivault.md)
 - [TrustBonding](https://docs.intuition.systems/docs/reference/contracts/trust-bonding.md)
 - [Core Query API](https://docs.intuition.systems/docs/reference/core-query-api.md)

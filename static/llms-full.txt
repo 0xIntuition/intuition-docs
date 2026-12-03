@@ -12,8 +12,6 @@ Prefer the curated index at https://docs.intuition.systems/llms.txt, then fetch 
 
 Source: https://docs.intuition.systems/docs/agents/cli
 
-Applies to V2 · `@0xintuition/cli` 0.1.1 · `@0xintuition/sdk` 4.1.0
-
 Turn a proposed testnet deposit into calldata and a serializable `AgentActionEnvelope`. The CLI executable encodes the call. The SDK builds the plan that an application can present to a human.
 
 ## Before you start
@@ -93,6 +91,8 @@ When changing targets, check the support matrix. FeeProxy and dynamic-fee curve 
 - [First on-chain write](https://docs.intuition.systems/docs/get-started/first-write) walks a human through two reviewed testnet transactions.
 - [CLI reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md) and [SDK action plan reference](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md) describe the executable and the SDK builders.
 
+Applies to V2 · `@0xintuition/cli` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # Docs for agents
 
 Source: https://docs.intuition.systems/docs/agents/docs-for-agents
@@ -130,8 +130,6 @@ Use the version field to keep retrieved pages in the intended generation. For a 
 # Build with AI agents
 
 Source: https://docs.intuition.systems/docs/agents
-
-Applies to V2 · `@0xintuition/cli` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 Start an agent with a concrete outcome, the release manifest, and the relevant recipe. Have it produce data for review or an unsigned plan, then verify the result against the pinned public APIs.
 
@@ -192,6 +190,8 @@ Next action:
 ```
 
 Source: [SDK action envelopes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md).
+
+Applies to V2 · `@0xintuition/cli` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Install the agent skills
 
@@ -263,8 +263,6 @@ Both `intuition` and `erc8004-agent-layer` should be available in your agent ses
 
 Source: https://docs.intuition.systems/docs/build/action-plans
 
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/cli` 0.1.1
-
 Prepare a serializable action envelope that an application or agent can review before a separate executor submits it.
 
 ## Before you start
@@ -331,11 +329,11 @@ Use SDK envelope exports for new code. For example, the old CLI `buildMultiVault
 
 [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes), [SDK](https://docs.intuition.systems/docs/reference/packages/sdk), [CLI](https://docs.intuition.systems/docs/reference/packages/cli), and [action schema](https://docs.intuition.systems/docs/reference/sdk/schema-types). Source: [action plan ownership and alias map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md).
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/cli` 0.1.1
+
 # Compose an atom runtime
 
 Source: https://docs.intuition.systems/docs/build/atom-runtime
-
-Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1
 
 Process a batch of labels through one configured runtime and return an outcome for each input.
 
@@ -427,11 +425,11 @@ The example prints `cache: 'memory'`, `sameEngine: true`, and `plugins: 0` for t
 
 [Classify and enrich](https://docs.intuition.systems/docs/build/classify-enrich), [runtime configuration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/config.ts), [engine and cache lifetimes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [bounded concurrency](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).
 
+Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1
+
 # Batch writes
 
 Source: https://docs.intuition.systems/docs/build/batch-writes
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0
 
 Create several terms and seed their vaults in dependency order, checking the result of each transaction before pricing the next one.
 
@@ -529,11 +527,11 @@ If confirmation times out or the wallet replaces a transaction, resolve its orig
 
 [Build action plans and envelopes](https://docs.intuition.systems/docs/build/action-plans) · [Route writes through the FeeProxy](https://docs.intuition.systems/docs/build/fee-proxy) · [Protocol write lifecycle](https://docs.intuition.systems/docs/concepts/protocol-writes)
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0
+
 # Classify and enrich atoms
 
 Source: https://docs.intuition.systems/docs/build/classify-enrich
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/iid-registry` 0.1.1
 
 Interpret input, plan provider work, and preserve evidence without silently rewriting an atom's identity.
 
@@ -681,11 +679,11 @@ Fixture enrichment: 1 artifact; unmatched input: 0 artifacts
 
 Sources: [canonical classification output](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [IID registry planning](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/README.md), [enrichment engine](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/engine.ts), and [field extraction](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/extraction/extract.ts).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/iid-registry` 0.1.1
+
 # Connect to a network
 
 Source: https://docs.intuition.systems/docs/build/connect
-
-Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0
 
 Connect a read-only client to Intuition mainnet, testnet, or local Anvil and verify the MultiVault by reading its atom creation cost.
 
@@ -808,11 +806,11 @@ The CLI prints `chainId`, `multiVault` and a decimal string named `atomCostWei`.
 
 [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes) explains what changes when you introduce a signer. To read indexed atoms and triples, [query your own Core node](https://docs.intuition.systems/docs/build/query-core).
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0
+
 # Create atoms
 
 Source: https://docs.intuition.systems/docs/build/create-atoms
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/deployments` 0.1.1
 
 Create an atom on a selected MultiVault deployment and use its receipt to verify the bytes and any context URIs you registered.
 
@@ -881,11 +879,11 @@ A duplicate atom, oversized payload, exceeded URI count or byte length, insuffic
 
 [Create triples](https://docs.intuition.systems/docs/build/create-triples) · [Deposit and redeem](https://docs.intuition.systems/docs/build/deposit-redeem) · [URI creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts)
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/deployments` 0.1.1
+
 # Create triples
 
 Source: https://docs.intuition.systems/docs/build/create-triples
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/ids` 0.1.1
 
 Create a relationship from three existing term IDs and verify the base triple and its counter on the default curve.
 
@@ -964,11 +962,11 @@ If a slot is missing, finish that term’s creation and check its receipt first.
 
 [Triples](https://docs.intuition.systems/docs/concepts/triples) · [Batch writes](https://docs.intuition.systems/docs/build/batch-writes) · [SDK MultiVault actions](https://docs.intuition.systems/docs/reference/sdk/multivault)
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/ids` 0.1.1
+
 # Build creation forms
 
 Source: https://docs.intuition.systems/docs/build/creation-profiles
-
-Applies to V2 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/primitives` 0.1.1
 
 Use a Creation Profile to collect typed fields, validate values, and preview the identity your application will create.
 
@@ -1051,11 +1049,11 @@ Valid synthetic input returns `ok: true` with a preview; omitting required `name
 
 [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles), [classifications](https://docs.intuition.systems/docs/reference/packages/classifications), and [primitives](https://docs.intuition.systems/docs/reference/packages/primitives). Source: [Creation Profile types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts), [generated form model](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/hackathon-quickstart/src/generated-ui-model.ts), and [validation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/atom-data.ts).
 
+Applies to V2 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/primitives` 0.1.1
+
 # Deposit and redeem
 
 Source: https://docs.intuition.systems/docs/build/deposit-redeem
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/curves` 0.1.1
 
 Deposit native assets into a term’s vault or redeem its shares for a payout, using a fresh quote for your selected curve and account.
 
@@ -1136,11 +1134,11 @@ A paused contract, insufficient shares, missing approval, minimum deposit, prohi
 
 [Create atoms](https://docs.intuition.systems/docs/build/create-atoms) · [Batch writes](https://docs.intuition.systems/docs/build/batch-writes) · [SDK MultiVault reference](https://docs.intuition.systems/docs/reference/sdk/multivault)
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/curves` 0.1.1
+
 # Derive IDs and IIDs
 
 Source: https://docs.intuition.systems/docs/build/derive-ids
-
-Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/primitives` 0.1.1
 
 Turn recording metadata into a canonical Intuition Identifier (IID), then calculate the atom and claim IDs an application can compare before a write.
 
@@ -1237,11 +1235,11 @@ The empty fixture prints `no-identifier`. If two records yield different atom ID
 
 [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles), [ladder selection](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/src/ladder.ts), [atom ID derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts), and [triple and counter derivation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).
 
+Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/primitives` 0.1.1
+
 # Route writes through the FeeProxy
 
 Source: https://docs.intuition.systems/docs/build/fee-proxy
-
-Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 Route an atom creation or deposit through an affiliate’s FeeProxy and verify each approval and routed payment separately.
 
@@ -1347,6 +1345,8 @@ If a fee rises above the encoded guard, the proxy pauses, the recipient rejects 
 
 [Deposit and redeem](https://docs.intuition.systems/docs/build/deposit-redeem) · [Batch writes](https://docs.intuition.systems/docs/build/batch-writes) · [Affiliate profile fields](https://docs.intuition.systems/docs/reference/sdk/fee-proxy-affiliate-profile)
 
+Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # Build guides
 
 Source: https://docs.intuition.systems/docs/build
@@ -1393,8 +1393,6 @@ Choose a guide for the part of your application you are building. You can model 
 # Install and pin the packages
 
 Source: https://docs.intuition.systems/docs/build/install
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 Install the smallest package set that supports your task and keep its exact versions in your lockfile.
 
@@ -1505,11 +1503,11 @@ Both commands print `int:isrc:USRC17607839`. They do not contact an RPC or submi
 
 [Build a music catalog](https://docs.intuition.systems/docs/examples/music-catalog), [creation profiles](https://docs.intuition.systems/docs/build/creation-profiles), and [action envelopes](https://docs.intuition.systems/docs/build/action-plans) use these pins. Source: [release policy](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/release.md).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # Link identities with sameAs
 
 Source: https://docs.intuition.systems/docs/build/link-identities
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/iid` 0.1.1
 
 Prepare a `sameAs` triple when two existing atoms refer to the same recording and a reviewer has checked the evidence.
 
@@ -1592,11 +1590,11 @@ The accepted fixture prints two distinct atom IDs and the claim ID `0x84c9260e71
 
 [Identity ladders](https://docs.intuition.systems/docs/concepts/identity-ladder), [equivalence and candidate review](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/08-equivalence.md), [IID inspection](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/src/parse.ts), and [triple blueprints](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/triple.ts).
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/iid` 0.1.1
+
 # Parse user input
 
 Source: https://docs.intuition.systems/docs/build/parse-input
-
-Applies to V2 · `@0xintuition/atom-parser` 0.1.1
 
 Turn a pasted URL, IID, or text label into a local candidate that your application can inspect before classification.
 
@@ -1677,6 +1675,8 @@ All four returned candidates in this run have an empty warnings list, including 
 ## Related
 
 [Atom parser package](https://docs.intuition.systems/docs/reference/packages/atom-parser), [detection order](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/detect.ts), [remote inspection and byte checks](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/parse.ts), and [IID result fields](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/iid.ts).
+
+Applies to V2 · `@0xintuition/atom-parser` 0.1.1
 
 # Query a Core node
 
@@ -1852,8 +1852,6 @@ Pinned sources: [OpenAPI contract](https://github.com/0xIntuition/intuition-core
 
 Source: https://docs.intuition.systems/docs/build/react
 
-Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
-
 Use the same MultiVault deployment for a wallet-free atom lookup and a wallet-approved creation in your React application.
 
 ## Before you start
@@ -1953,11 +1951,11 @@ If the cost is unavailable, retry the contract read and keep submission disabled
 
 [Build the React app](https://docs.intuition.systems/docs/examples/react-app) · [React package reference](https://docs.intuition.systems/docs/reference/packages/react) · [Query indexed data on your Core node](https://docs.intuition.systems/docs/build/query-core)
 
+Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
+
 # The SDK read client
 
 Source: https://docs.intuition.systems/docs/build/read-with-sdk
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 For indexed V2 reads, run a Core node and use its [Query API](https://docs.intuition.systems/docs/build/query-core). The pinned SDK read client calls the hosted V1 GraphQL API and is not a V2 read path.
 
@@ -1980,11 +1978,11 @@ The client exposes atom lookups by ID, label, or data and triple lookup by ID. I
 
 Source: [SDK endpoint constants and client interface](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/api/index.ts). This page describes that pinned implementation; it does not promise a future endpoint migration.
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Suggest relationships and pick predicates
 
 Source: https://docs.intuition.systems/docs/build/suggest-relationships
-
-Applies to V2 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/classifications` 0.1.1
 
 Build a relationship picker that proposes a recording’s artist using the Creation Profile and the predicate registry.
 
@@ -2057,11 +2055,11 @@ For the group, the helper prints the recording ID as subject, the group ID as ob
 
 [Build creation forms](https://docs.intuition.systems/docs/build/creation-profiles), [recording relationship definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/metadata-predicate-matrix.ts), and [predicate registry lookups](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/predicates.ts).
 
+Applies to V2 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/classifications` 0.1.1
+
 # Test locally
 
 Source: https://docs.intuition.systems/docs/build/test-locally
-
-Applies to V2 · `@0xintuition/deployments` 0.1.1
 
 Test a contract interaction on Intuition testnet, or deploy on your own Anvil chain and trace a new atom into Core.
 
@@ -2156,6 +2154,8 @@ atom_id=$(printf '%s\n' "$page" | jq -er '.data[0].id | strings | select(test("^
 
 [Query a Core node](https://docs.intuition.systems/docs/build/query-core) covers host ports, read policies and graph operations. The pinned [local devnet guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/local-devnet.md) describes Anvil state persistence.
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1
+
 # Contribute to the docs
 
 Source: https://docs.intuition.systems/docs/community/contributing
@@ -2185,7 +2185,7 @@ Choose a kind that fits the reader’s task. For a how-to, state the goal in one
 
 For a tutorial, show the estimated time and step count, then explain what the reader will build and how to run it. For a concept, follow a neighboring concept page’s structure and link its prerequisites. For a reference, organize the facts around what a reader needs to look up. Use a page of the same kind and section as your starting point.
 
-Set `title`, `sidebar_label`, a description of up to 160 characters, `kind`, `reader` and `packages` in front matter. Write lists as single-line JSON arrays. For example, `reader: ["app"]` addresses application developers. Use `packages: []` when no specific package applies. Otherwise list the relevant manifest package names and place `<AppliesTo />` immediately after the front matter. Pages under `concepts/` also declare `depends_on`. The file path determines the route, and the title supplies the page heading.
+Set `title`, `sidebar_label`, a description of up to 160 characters, `kind`, `reader` and `packages` in front matter. Write lists as single-line JSON arrays. For example, `reader: ["app"]` addresses application developers. Use `packages: []` when no specific package applies. Otherwise list the relevant manifest package names and place `<AppliesTo />` at the end of the page, after all content and related links. Pages under `concepts/` also declare `depends_on`. The file path determines the route, and the title supplies the page heading.
 
 ### 3. Update the source and its navigation
 
@@ -2315,8 +2315,6 @@ The standalone project release-notes page currently contains an introduction. Fo
 
 Source: https://docs.intuition.systems/docs/concepts/atom-classification
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1
-
 Atom classification interprets an input using plugins. A classifier recognizes a pattern, such as a tagged term or a service URL. An eligible resolver can then describe the entity and the evidence for its type. A type match may tell you how to display an input while leaving the identity of a particular recording or artist unresolved.
 
 **Builds on:** [Atom parsing](https://docs.intuition.systems/docs/concepts/atom-parsing), [Classifications and Creation Profiles](https://docs.intuition.systems/docs/concepts/classifications).
@@ -2345,11 +2343,11 @@ Compare the title `One More Time` in the [catalog example](https://docs.intuitio
 
 [Enrichment](https://docs.intuition.systems/docs/concepts/enrichment) uses classification and identifier hints to gather provider evidence. [Atom runtime and pipelines](https://docs.intuition.systems/docs/concepts/atom-runtime) shows how to reuse engines and bound their work.
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1
+
 # Atom parsing
 
 Source: https://docs.intuition.systems/docs/concepts/atom-parsing
-
-Applies to V2 · `@0xintuition/atom-parser` 0.1.1
 
 Atom parsing turns a raw input string into a candidate that an application can inspect. The parser keeps the original input, trims outer ASCII whitespace for detection, and returns a kind with fields specific to that kind. A catalog can use those fields to decide whether to validate an identifier, inspect a URL, or ask the user what a title refers to.
 
@@ -2385,11 +2383,11 @@ The second row uses the synthetic recording in [Classify and enrich atoms](https
 
 [Atom classification](https://docs.intuition.systems/docs/concepts/atom-classification) explains how plugins use evidence to assign a type.
 
+Applies to V2 · `@0xintuition/atom-parser` 0.1.1
+
 # Atom runtime and pipelines
 
 Source: https://docs.intuition.systems/docs/concepts/atom-runtime
-
-Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1
 
 An atom runtime supplies configured classification and enrichment engines for a host application. The host can parse inputs, pass the results through those engines, and choose when to cache, cancel, or retry work. Pipeline helpers bound concurrent requests and isolate repeated provider failures. Core adds the workers and durable records a self-hosted node needs.
 
@@ -2419,11 +2417,11 @@ If the caller cancels the import, the parent abort signal stops queued work and 
 
 [Indexing and querying](https://docs.intuition.systems/docs/concepts/indexing-and-querying) follows chain events and processing results into a Core node's Query API.
 
+Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1
+
 # Atoms
 
 Source: https://docs.intuition.systems/docs/concepts/atoms
-
-Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0
 
 An atom gives an app something to refer to. A catalog might need to refer to a recording, its artist, or its liner notes. For each one, the app chooses data, encodes it as bytes, and derives a 32-byte atom ID. Other apps can refer to those same bytes by ID. The real-world recording, the chosen bytes, and the resulting ID play different roles.
 
@@ -2471,11 +2469,11 @@ export function preserveAtom(data: string) {
 - [Intuition Identifiers](https://docs.intuition.systems/docs/concepts/iid) name entities. [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles) determine which identifying bytes reach the protocol.
 - [Classifications](https://docs.intuition.systems/docs/concepts/classifications) define shared fields for an entity type. [Atom parsing](https://docs.intuition.systems/docs/concepts/atom-parsing) begins with an input whose format may be unknown.
 
+Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0
+
 # Bonding curves
 
 Source: https://docs.intuition.systems/docs/concepts/bonding-curves
-
-Applies to V2 · `@0xintuition/curves` 0.1.1 · `@0xintuition/protocol` 4.1.0
 
 A bonding curve answers two questions for a vault at a particular moment. How many shares will a deposit buy? How many assets will a redemption return? The curve defines the conversion rule. Some curves also charge fees that depend on how much is already in the vault or when a holder acquired shares.
 
@@ -2517,11 +2515,11 @@ The `n` suffix denotes a JavaScript `bigint`. These small values illustrate inte
 
 [Signals](https://docs.intuition.systems/docs/concepts/signals) interprets positions priced by these curves. [Fees, epochs and rewards](https://docs.intuition.systems/docs/concepts/fees-and-rewards) distinguishes the charges on a transaction from a holder’s eligibility for emissions.
 
+Applies to V2 · `@0xintuition/curves` 0.1.1 · `@0xintuition/protocol` 4.1.0
+
 # Classifications and Creation Profiles
 
 Source: https://docs.intuition.systems/docs/concepts/classifications
-
-Applies to V2 · `@0xintuition/classifications` 0.1.1
 
 A classification describes a kind of entity in Intuition. It gives that kind a stable slug, a type and a set of fields, and can declare an identity ladder. A Creation Profile brings together the fields an app should show and the relationships it can suggest when someone enters an entity of that kind.
 
@@ -2561,11 +2559,11 @@ With just the title, the name field satisfies the form’s required-field rule. 
 - Use [The IID registry](https://docs.intuition.systems/docs/concepts/iid-registry) to classify an identifier, or [Atom classification](https://docs.intuition.systems/docs/concepts/atom-classification) to classify parsed input.
 - Follow [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes) when a reviewed result is ready to submit.
 
+Applies to V2 · `@0xintuition/classifications` 0.1.1
+
 # Deterministic IDs
 
 Source: https://docs.intuition.systems/docs/concepts/deterministic-ids
-
-Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1
 
 An ID is deterministic when anyone following the same rule with the same inputs gets the same result. Two catalogs can derive the ID of a recording independently and agree on which claim to reference before either opens a connection to a chain.
 
@@ -2626,11 +2624,11 @@ All four comparisons print `true`. The text and its UTF-8 encoding describe the 
 
 [Intuition Identifiers](https://docs.intuition.systems/docs/concepts/iid) addresses the real-world naming problem. [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes) explains how a known ID becomes part of an on-chain operation.
 
+Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1
+
 # Enrichment
 
 Source: https://docs.intuition.systems/docs/concepts/enrichment
-
-Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
 
 Enrichment adds evidence to a classified atom. A provider adapter can return an artifact, such as a catalog record with a title and artist credit. A separate extraction step selects fields for the classification and records their sources. An application can refresh these descriptions while retaining the IID and exact atom bytes it already uses.
 
@@ -2660,11 +2658,11 @@ The recording extractor returns an empty `values` object and lists `name` in `mi
 
 [Atom runtime and pipelines](https://docs.intuition.systems/docs/concepts/atom-runtime) explains how a host shares engines, limits concurrent work, and releases resources.
 
+Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
+
 # Fees, epochs and rewards
 
 Source: https://docs.intuition.systems/docs/concepts/fees-and-rewards
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/curves` 0.1.1 · `@0xintuition/periphery` 0.1.1
 
 Creating a term, depositing assets and redeeming shares have different costs. Routing a transaction through FeeProxy can add an affiliate fee. Epoch rewards come from a separate contract, TrustBonding, which uses locked balances and protocol utilization to allocate emissions over time.
 
@@ -2698,11 +2696,11 @@ For rewards, suppose the current epoch is 8. A claim in that epoch targets epoch
 
 Use the [FeeProxy reference](https://docs.intuition.systems/docs/reference/contracts/fee-proxy) for routing and the [TrustBonding reference](https://docs.intuition.systems/docs/reference/contracts/trust-bonding) for locks and claims.
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/curves` 0.1.1 · `@0xintuition/periphery` 0.1.1
+
 # The identity ladder
 
 Source: https://docs.intuition.systems/docs/concepts/identity-ladder
-
-Applies to V2 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid` 0.1.1
 
 An identity ladder is an entity type’s ordered list of ways to identify one of its members. Start at the strongest rung for which all required facts are valid. A registered identifier can distinguish recordings with the same title. A fallback recipe based only on that title gives the same result for both.
 
@@ -2739,11 +2737,11 @@ Artist credit and album title are useful catalog fields. Neither enters this nam
 
 See how [Classifications and Creation Profiles](https://docs.intuition.systems/docs/concepts/classifications) tell a recording form which fields to collect and which identity ladder to use.
 
+Applies to V2 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid` 0.1.1
+
 # The IID registry
 
 Source: https://docs.intuition.systems/docs/concepts/iid-registry
-
-Applies to V2 · `@0xintuition/iid-registry` 0.1.1
 
 The IID registry package interprets an identifier for an application. Given an IID, it can return a classification, an ordered list of provider capabilities and hints extracted from the value. Each answers a different question about what an application could do next.
 
@@ -2778,11 +2776,11 @@ Now compare a composition identifier, `int:iswc:T0345246801`. It is valid, but t
 
 Read [Enrichment](https://docs.intuition.systems/docs/concepts/enrichment) to see how a configured provider can return fields with provenance.
 
+Applies to V2 · `@0xintuition/iid-registry` 0.1.1
+
 # Schemes and canonical form
 
 Source: https://docs.intuition.systems/docs/concepts/iid-schemes
-
-Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
 
 A scheme owns the rules for one kind of identifier. It defines which raw values are acceptable, how to spell them canonically and what they identify. Once the scheme has produced a canonical IID, equality is a byte-for-byte comparison.
 
@@ -2822,11 +2820,11 @@ By comparison, the text recipe maps `"  Inception  "` to `"inception"`. These ar
 
 Use [The identity ladder](https://docs.intuition.systems/docs/concepts/identity-ladder) to select the strongest usable scheme. Use [The IID registry](https://docs.intuition.systems/docs/concepts/iid-registry) to interpret the resulting value.
 
+Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
+
 # The Intuition Identifier (IID)
 
 Source: https://docs.intuition.systems/docs/concepts/iid
-
-Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
 
 An Intuition Identifier (IID) is a string of the form `int:<scheme>:<value>` that names an entity. An atom can carry that string in its data. The protocol derives a separate 32-byte atom ID from the entire payload. You can compare IIDs to check whether two records carry the same name, and compare atom IDs to check whether they address the same atom.
 
@@ -2862,6 +2860,8 @@ Encoding the same IID inside a JSON object adds bytes. That representation has i
 - Read [Schemes and canonical form](https://docs.intuition.systems/docs/concepts/iid-schemes) to compare source spellings and [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles) to choose the stored bytes.
 - See how [Classifications](https://docs.intuition.systems/docs/concepts/classifications) select identity rules and how [Atom parsing](https://docs.intuition.systems/docs/concepts/atom-parsing) handles raw input.
 - Use [sameAs](https://docs.intuition.systems/docs/concepts/same-as) to express a claim about two existing atoms.
+
+Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
 
 # Concept map
 
@@ -3017,8 +3017,6 @@ If the receipt is successful and the atom is absent, check the node's chain, Mul
 
 Source: https://docs.intuition.systems/docs/concepts/predicates
 
-Applies to V2 · `@0xintuition/predicates` 0.1.1
-
 A predicate names the relationship between a triple’s subject and object. In Intuition it is itself an atom. The predicate registry connects a stable lookup key and a human-readable label to the canonical atom data and its deterministic ID. A triple uses that ID in the middle position.
 
 **Builds on:** [Triples](https://docs.intuition.systems/docs/concepts/triples), [Classifications](https://docs.intuition.systems/docs/concepts/classifications).
@@ -3068,11 +3066,11 @@ For the pinned predicate, `byArtistId` is `0x13d5d4ad6ae3a4e1b5043141b6ce4633c2d
 
 Use [sameAs and identity linking](https://docs.intuition.systems/docs/concepts/same-as) to see how another registered predicate connects two representations.
 
+Applies to V2 · `@0xintuition/predicates` 0.1.1
+
 # Protocol writes
 
 Source: https://docs.intuition.systems/docs/concepts/protocol-writes
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/cli` 0.1.1
 
 A protocol write changes on-chain state through a signed transaction. Building atom bytes or an action envelope can happen locally; reading a quote needs contract state; submission requires an authorized signer. A prepared request is not a transaction, a transaction hash is not a successful receipt, and a receipt does not prove a Core node has indexed the change.
 
@@ -3160,11 +3158,11 @@ The caller must handle an existing atom and current creation costs. The same nam
 
 Sources: [Action-plan ownership](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md), [MultiVault actions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts), [FeeProxy execution](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts).
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/cli` 0.1.1
+
 # Representation profiles
 
 Source: https://docs.intuition.systems/docs/concepts/representation-profiles
-
-Applies to V2 · `@0xintuition/iid` 0.1.1 · `@0xintuition/primitives` 0.1.1
 
 A representation profile describes the atom data that carries an IID. P0 stores the bare canonical identifier, P1 adds the evidence needed to interpret or re-derive it, and P2 adds descriptive fields. The IID names the entity; the atom ID identifies the exact stored bytes, so different representations of one IID can have different atom IDs.
 
@@ -3244,11 +3242,11 @@ The labels are `p1` and `p2`. Both comparisons return `true`, and neither payloa
 
 [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes) uses the selected bytes in a transaction plan. Keep them unchanged through review and submission.
 
+Applies to V2 · `@0xintuition/iid` 0.1.1 · `@0xintuition/primitives` 0.1.1
+
 # sameAs and identity linking
 
 Source: https://docs.intuition.systems/docs/concepts/same-as
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1
 
 A `sameAs` triple asserts that two atoms refer to the same real-world entity. Each endpoint keeps its own atom ID, payload and history. The edge records a claim that others can evaluate. It takes evidence about the entity to decide whether to accept that claim.
 
@@ -3310,11 +3308,11 @@ This computes a triple blueprint in memory. Neither URL is fetched, and a succes
 
 Follow the [music catalog example](https://docs.intuition.systems/docs/examples/music-catalog) to compare recording, artist and album terms and their directed claims.
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1
+
 # schema.org vocabulary
 
 Source: https://docs.intuition.systems/docs/concepts/schema-org
-
-Applies to V2 · `@0xintuition/schema-org` 0.1.1
 
 The schema.org vocabulary gives applications a shared meaning for names such as `MusicRecording`, `byArtist` and `name`. Intuition packages use a pinned copy so two applications using the same release can look up the same definitions offline. A classification chooses which of those properties its Creation Profile exposes.
 
@@ -3349,11 +3347,11 @@ Reading only the recording’s direct properties would miss the inherited title 
 
 Explore the [schema.org package reference](https://docs.intuition.systems/docs/reference/packages/schema-org) for the lookup functions and generated type modules.
 
+Applies to V2 · `@0xintuition/schema-org` 0.1.1
+
 # Signals
 
 Source: https://docs.intuition.systems/docs/concepts/signals
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/react` 0.1.1
 
 A deposit makes a signal observable by putting assets behind a particular term. A position on an atom can draw attention to an entity. A position on a triple or its counter-triple can back one side of a specific claim. Its economic weight depends on the amount and the vault. Establishing the claim itself takes evidence.
 
@@ -3383,11 +3381,11 @@ The same figures could arise from one large positive position or several smaller
 
 To show a holder the position behind a signal, see the [React package](https://docs.intuition.systems/docs/reference/packages/react). To read indexed terms and relationships, see [Query a Core node](https://docs.intuition.systems/docs/build/query-core).
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/react` 0.1.1
+
 # Triples, counter-triples and nested triples
 
 Source: https://docs.intuition.systems/docs/concepts/triples
-
-Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0
 
 A triple expresses a claim in three ordered parts. The **subject** is what the claim concerns, the **predicate** names the relationship, and the **object** is what stands on the other side of that relationship. Each part is a term ID. The triple gets an ID of its own, so a second claim can cite the first one.
 
@@ -3425,11 +3423,11 @@ To create the second row on-chain, its three terms must already exist on that Mu
 - [Deterministic IDs](https://docs.intuition.systems/docs/concepts/deterministic-ids) derives the ID of each side. [Vaults](https://docs.intuition.systems/docs/concepts/vaults) explains where their positions live.
 - [Predicates](https://docs.intuition.systems/docs/concepts/predicates) covers the registry. [sameAs](https://docs.intuition.systems/docs/concepts/same-as) uses a predicate to link two representations of an entity.
 
+Applies to V2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0
+
 # Vaults, shares and positions
 
 Source: https://docs.intuition.systems/docs/concepts/vaults
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0
 
 A vault holds assets against a particular term under a particular bonding curve. Depositing assets gives the receiver shares in that vault. A position is the number of those shares an account holds. To locate one, identify the deployment, term, curve and account.
 
@@ -3466,6 +3464,8 @@ On curve A, 10 shares represent `10 × 120 / 100 = 12` asset units before fees. 
 
 - [Bonding curves](https://docs.intuition.systems/docs/concepts/bonding-curves) explains conversion and rounding. [Signals](https://docs.intuition.systems/docs/concepts/signals) explains what the position says about a claim.
 - [Fees, epochs and rewards](https://docs.intuition.systems/docs/concepts/fees-and-rewards) follows the economic flows. [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes) traces the steps from a quote to a receipt.
+
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0
 
 # Architecture
 
@@ -3507,8 +3507,6 @@ The default stack serves the local graph. Chain ingestion and projections requir
 # Write a classification plugin
 
 Source: https://docs.intuition.systems/docs/core/classification-plugin
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1
 
 Recognize a deliberate input pattern and emit a canonical classification through an explicitly registered plugin.
 
@@ -3632,6 +3630,8 @@ The offline helper validates the manifest and prints a publishable `DefinedTerm`
 
 Sources: [plugin authoring contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/plugin-authoring.md), [external plugin example](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/examples/atom-classification-plugin/src/index.ts), [runtime override contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/consumers.ts), and [Core classification guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/writing-a-classification-plugin.md).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1
+
 # Configuration
 
 Source: https://docs.intuition.systems/docs/core/configuration
@@ -3733,8 +3733,6 @@ Compose forwards the Spotify pair, GitHub, Etherscan and Brandfetch credentials 
 # Write an enrichment plugin
 
 Source: https://docs.intuition.systems/docs/core/enrichment-plugin
-
-Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
 
 Turn a classified album URL into a title with a traceable source, test the plugin offline, and add it to the enrichment preset in your Core fork.
 
@@ -3894,11 +3892,11 @@ Look for `status: "success"`, `artifacts[0].data.title` equal to `Night Train`, 
 - [Write a classification plugin](https://docs.intuition.systems/docs/core/classification-plugin)
 - [Classify and enrich input](https://docs.intuition.systems/docs/build/classify-enrich)
 
+Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
+
 # Enrichment providers
 
 Source: https://docs.intuition.systems/docs/core/enrichment-providers
-
-Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
 
 Core can enrich a book identified by ISBN, a public repository or a web page without a provider account. For other inputs, a credential can unlock additional fields or access to a specific service. Coverage depends on the plugins in the selected preset, the classified input each plugin accepts, and the transport it can use.
 
@@ -3993,6 +3991,8 @@ Use the plugin ID, error code, retry flag and redacted message for diagnostics. 
 
 - [Write an enrichment plugin](https://docs.intuition.systems/docs/core/enrichment-plugin)
 - [Classify and enrich input](https://docs.intuition.systems/docs/build/classify-enrich)
+
+Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
 
 # Intuition Core
 
@@ -4173,8 +4173,6 @@ docker compose -f docker-compose.yml --profile devnet --profile indexing down
 
 Source: https://docs.intuition.systems/docs/core/packages
 
-Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/iid` 0.1.1
-
 ## How it works
 
 Core uses published libraries to interpret an atom and decide which providers can enrich it. Its services own HTTP requests, worker leases and the database writes that persist the results. To trace a behavior in a fork, start with the service that handles the input.
@@ -4213,6 +4211,8 @@ The URI suite creates an isolated consumer from the installed dependencies. Node
 
 - [Core architecture](https://docs.intuition.systems/docs/core/architecture) follows one atom through storage and processing.
 - [Package reference](https://docs.intuition.systems/docs/reference/packages) lists the libraries available to applications and plugins.
+
+Applies to V2 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/iid` 0.1.1
 
 # Releases
 
@@ -4405,8 +4405,6 @@ Re-run the read or health check that first failed. For a newly indexed atom, com
 
 Source: https://docs.intuition.systems/docs/examples/atom-creation-form
 
-Applies to V2 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/ids` 0.1.1
-
 **Time:** 15 minutes · **Steps:** 3
 
 ## What you'll build
@@ -4579,6 +4577,8 @@ Missing required field "name".
 
 Use [Creation Profiles](https://docs.intuition.systems/docs/build/creation-profiles) to choose the fields for another type. To model an artist as a separate atom and connect it to the recording, build the [predicate picker](https://docs.intuition.systems/docs/examples/predicate-picker).
 
+Applies to V2 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/ids` 0.1.1
+
 # Read the graph from Core's Query API
 
 Source: https://docs.intuition.systems/docs/examples/core-query-api
@@ -4690,8 +4690,6 @@ The [complete Core query project](https://github.com/0xIntuition/intuition-docs/
 # sameAs identity linking
 
 Source: https://docs.intuition.systems/docs/examples/identity-linking
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/iid` 0.1.1
 
 **Time:** 15 minutes · **Steps:** 3
 
@@ -4823,6 +4821,8 @@ The subject is the archived JSON atom. The object is the bare recording IID atom
 
 Use [Derive IDs](https://docs.intuition.systems/docs/build/derive-ids) to trace a single recording from identifier to term ID, or follow the [music catalog tutorial](https://docs.intuition.systems/docs/examples/music-catalog) to model artist and album relationships.
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/iid` 0.1.1
+
 # What you can build
 
 Source: https://docs.intuition.systems/docs/examples
@@ -4856,8 +4856,6 @@ Source: [What you can build with the packages](https://github.com/0xIntuition/pa
 # Build a music catalog
 
 Source: https://docs.intuition.systems/docs/examples/music-catalog
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/predicates` 0.1.1
 
 **Time:** 15 minutes · **Steps:** 4
 
@@ -5029,11 +5027,11 @@ Assertions check deduplication, profile selection, predicate identity, triple di
 
 Explore [representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles), [predicate helpers](https://docs.intuition.systems/docs/reference/packages/predicates), [action envelopes](https://docs.intuition.systems/docs/build/action-plans), and [Core reads](https://docs.intuition.systems/docs/build/query-core).
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/predicates` 0.1.1
+
 # Predicate picker with relationship suggestions
 
 Source: https://docs.intuition.systems/docs/examples/predicate-picker
-
-Applies to V2 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/ids` 0.1.1
 
 **Time:** 15 minutes · **Steps:** 3
 
@@ -5185,11 +5183,11 @@ The runner also checks that swapping the group and recording produces a differen
 
 Adapt the [relationship suggestion guide](https://docs.intuition.systems/docs/build/suggest-relationships) to your own catalog, or use [identity linking](https://docs.intuition.systems/docs/examples/identity-linking) to review two representations of the same recording.
 
+Applies to V2 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/ids` 0.1.1
+
 # React app with @0xintuition/react
 
 Source: https://docs.intuition.systems/docs/examples/react-app
-
-Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
 
 **Time:** 20 minutes · **Steps:** 4
 
@@ -5336,11 +5334,11 @@ Open `http://127.0.0.1:4173`. You should see **Read and create an atom** and a f
 
 [Use React hooks in your own host](https://docs.intuition.systems/docs/build/react) · [Create atoms with URI context](https://docs.intuition.systems/docs/build/create-atoms) · [Interpret vault totals](https://docs.intuition.systems/docs/concepts/vaults)
 
+Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
+
 # Choose your packages
 
 Source: https://docs.intuition.systems/docs/get-started/choose-packages
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 Start with the operation your application needs. Install each package you import directly, even when another package includes it as a dependency. The linked references include exact install commands and supported entry points.
 
@@ -5372,11 +5370,11 @@ To read the **indexed graph**, run a Core node and use its Query API. For a firs
 
 Sources include the [package task guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md) and the [package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # Quickstart: your first on-chain write
 
 Source: https://docs.intuition.systems/docs/get-started/first-write
-
-Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/primitives` 0.1.1
 
 **Time:** 10 minutes · **Steps:** 8
 
@@ -5535,6 +5533,8 @@ Position (shares): <your share balance>
 
 The [package getting-started guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md#move-from-offline-data-to-a-transaction), [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts), and [MultiVault contract](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVault.sol) define the calls used here.
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/primitives` 0.1.1
+
 # How the pieces fit
 
 Source: https://docs.intuition.systems/docs/get-started/how-it-fits
@@ -5600,8 +5600,6 @@ Source: [Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d02
 # Migrate from V1
 
 Source: https://docs.intuition.systems/docs/get-started/migrate-from-v1
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/ids` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/cli` 0.1.1
 
 Move an existing integration to the V2 package boundaries without silently changing historical atom bytes, IDs, claims, or positions.
 
@@ -5866,11 +5864,11 @@ The following mapping comes from the version switcher's equivalence data. Other 
 
 Sources: [SDK migration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/migration.md), [protocol API](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md).
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/ids` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/cli` 0.1.1
+
 # Quickstart: an atom ID and IID offline
 
 Source: https://docs.intuition.systems/docs/get-started/quickstart
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-registry` 0.1.1
 
 **Time:** 10 minutes · **Steps:** 6
 
@@ -6004,11 +6002,11 @@ The last line is an atom ID, not an IID string. The assertions run before any ou
 
 Sources: [Getting started](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md), [golden anchor tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/__tests__/anchor.test.ts).
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-registry` 0.1.1
+
 # Versions and release status
 
 Source: https://docs.intuition.systems/docs/get-started/versions
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 **V2 is a generation, not a package semver.** It covers the packages in the release manifest and Intuition Core. Each npm package has its own version. **V1** covers the `intuition-ts` packages and `intuition-rs` services; those docs remain available at [V1](https://docs.intuition.systems/docs/v1).
 
@@ -6063,6 +6061,8 @@ The checked `latest` tags match the documented pins. An untagged install still f
 Use [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1) for breaking changes and identity preservation. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) separates package peers, example runtime pins, contract artifacts, and Core requirements.
 
 Source: [Package release policy](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/release.md).
+
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Intuition developer docs
 
@@ -6210,8 +6210,6 @@ Takes no parameters. HTTP 200 returns plain text in Prometheus exposition format
 
 Source: https://docs.intuition.systems/docs/reference/compatibility
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
-
 Use exact package versions and public entry points listed in the [manifest](https://docs.intuition.systems/intuition-release.json). V2 names the package generation; it does not make npm, contract, and Core versions interchangeable.
 
 ## Package pins
@@ -6301,6 +6299,8 @@ The default stack starts Query API and processing services; it does not start ch
 - [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1).
 - [Source workflow prerequisites](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/run-your-own-node.md).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # Audits
 
 Source: https://docs.intuition.systems/docs/reference/contracts/audits
@@ -6318,8 +6318,6 @@ For a [deployment](https://docs.intuition.systems/docs/reference/contracts/deplo
 # Configuration and URI limits
 
 Source: https://docs.intuition.systems/docs/reference/contracts/configuration
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0
 
 Read configuration from the intended MultiVault on the intended chain. A quote based on an earlier block can change before creation.
 
@@ -6342,11 +6340,11 @@ For a creation with two atoms, supply two URI lists in the same order as the pay
 
 The protocol package exposes `multiVaultGetAtomCost` and `multiVaultGetAtomUriConfig` for these reads. [Configuration structures](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVaultCore.sol) · [Cost calculations](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVaultCore.sol) · [Effective URI limits](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVault.sol) · [URI validation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/libraries/MultiVaultLib.sol)
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0
+
 # Deployments
 
 Source: https://docs.intuition.systems/docs/reference/contracts/deployments
-
-Applies to V2 · `@0xintuition/deployments` 0.1.1
 
 Use the chain ID and contract name together when selecting an address. For an asset-specific hub or spoke, also match the asset. The table contains the address maps exported by the pinned deployments package.
 
@@ -6400,6 +6398,24 @@ Use the chain ID and contract name together when selecting an address. For an as
 | 84532 | BaseEmissionsController | — | `0x6B96fB3867b666A7957fa589866627ea902ec2C6` |
 | 84532 | Trust | — | `0xA54b4E6e356b963Ee00d1C947f478d9194a1a210` |
 
+## Governance and administration addresses
+
+These addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](https://docs.intuition.systems/docs/reference/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
+
+| Chain ID | Contract or role | Address |
+| --- | --- | --- |
+| 1155 | DAO (governance) | `0x9c965C3D39beb6293ca92cd35e552963e913F4Fd` |
+| 1155 | OptimisticTokenVotingPlugin | `0x013d36E344ce912440Bc615f774fAD73F7d62c3D` |
+| 1155 | VeTrustVotesAdapter | `0x83d2c9D0fc344598166533dd306034ae8E75bD0f` |
+| 1155 | Upgrades TimelockController | `0x321e5d4b20158648dFd1f360A79CAFc97190bAd1` |
+| 1155 | Parameters TimelockController | `0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA` |
+| 1155 | Admin multisig (4 of 8) | `0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb` |
+| 1155 | Pauser multisig (2 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
+| 8453 | Upgrades TimelockController | `0x1E442BbB08c98100b18fa830a88E8A57b5dF9157` |
+| 8453 | Admin multisig (4 of 8) | `0xCa66d181c76eAE6439B90Fb5f73bF6252107AE4E` |
+
+The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAO does not govern Base contracts. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
+
 The `TrustSwapAndBridgeRouter` map is empty in this release. The package explains that the older Base router predates the deadline parameter in its ABI. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
 
 ## Match the implementation
@@ -6410,11 +6426,11 @@ Core lookup helpers accept `AddressOverrides` keyed by contract name and chain I
 
 [Core addresses](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/deployments.ts) · [Periphery and bridge addresses](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/periphery-deployments.ts) · [Address overrides](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/address-overrides.ts) · [Compatibility notes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/README.md)
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1
+
 # Events and errors
 
 Source: https://docs.intuition.systems/docs/reference/contracts/events-and-errors
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0
 
 Filter receipt logs by the emitting contract address before decoding them. Indexed fields can be filtered as topics. The remaining fields come from the log data. For example, a FeeProxy deposit can produce both a MultiVault deposit event and a FeeProxy routing event in one receipt.
 
@@ -6449,11 +6465,11 @@ A MultiVault call can also propagate an error from a curve or its registry, such
 
 [MultiVault events](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVault.sol) · [FeeProxy errors](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IFeeProxy.sol) · [TrustBonding events and errors](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/ITrustBonding.sol) · [Composite ABI source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/abis/multivault-reverts-abi.ts)
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0
+
 # FeeProxy
 
 Source: https://docs.intuition.systems/docs/reference/contracts/fee-proxy
-
-Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 FeeProxy lets an affiliate charge a disclosed fee on a MultiVault deposit or creation. The Solidity contract ships in the core contracts artifact. The V2 periphery library provides FeeProxy helpers, and the SDK builds higher-level plans.
 
@@ -6469,6 +6485,10 @@ For example, a hypothetical deposit of 10,000 wei at 50 basis points with a fixe
 | `depositVia`, `depositBatchVia` | The receiver must approve FeeProxy for deposits in MultiVault. A receiver distinct from the caller must also approve that caller. Pass the share floor for the net deposit. |
 | `createAtomsVia`, `createAtomsWithUrisVia`, `createTriplesVia` | The creator must approve FeeProxy for creation in MultiVault. The forwarded assets still have to cover the underlying creation costs. |
 
+## Permissions and pausing
+
+`DEFAULT_ADMIN_ROLE` controls fee caps, the registration fee, role grants, and unpausing. `PAUSER_ROLE` can pause the contract or an affiliate, but cannot unpause either. The [mainnet governance configuration](https://docs.intuition.systems/docs/reference/contracts/governance#what-stays-outside-governance) records a separate 2-of-8 pauser multisig alongside the admin multisig. Affiliate configuration remains controlled by the affiliate itself.
+
 A preview only does fee arithmetic. A route requires an unpaused proxy and a registered, unpaused affiliate. FeeProxy checks the active side's protocol caps and the caller's `FeeGuard` fields, `maxFeeBps` and `maxFixedFee`. It rejects a fee equal to or larger than gross assets.
 
 ## Payments and refunds
@@ -6479,11 +6499,194 @@ After the MultiVault call succeeds, FeeProxy pays the affiliate's fee recipient.
 
 [FeeProxy implementation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/periphery/FeeProxy.sol) · [FeeProxy interface](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IFeeProxy.sol) · [SDK plan](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/fee-proxy.ts)
 
+Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
+# Governance
+
+Source: https://docs.intuition.systems/docs/reference/contracts/governance
+
+This reference carries forward the governance configuration documented in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/governance.md). Governance addresses and role assignments are separate from the pinned SDK deployment maps. Check the proposal and current contract settings before submitting a transaction.
+
+Contract upgrades and configuration changes on Intuition Mainnet go through two timelocks: the Upgrades TimelockController and the Parameters TimelockController. A governance DAO holds the executor role on both, and veTRUST holders can veto any change the DAO would execute.
+
+The model is optimistic. The admin multisig proposes a change, and the change can execute unless veTRUST holders veto it.
+
+| Role                                     | Holder                                                   |
+| ---------------------------------------- | -------------------------------------------------------- |
+| Creates proposals                        | The admin multisig (4 of 8 signatures)                   |
+| Can veto                                 | Any address that held veTRUST at the proposal's snapshot |
+| Executes a proposal that was not vetoed  | Anyone, through the veto plugin                          |
+| Executor on both timelocks               | The governance DAO and the admin multisig                |
+| Proposer and canceller on both timelocks | The admin multisig                                       |
+
+The admin multisig keeps its executor, proposer and canceller roles on both timelocks. It can execute a scheduled change without a proposal, and a veto does not cancel the scheduled change on the timelock. A veto blocks only the governance path, so it is advisory for as long as the multisig holds the executor role.
+
+## How a proposal moves
+
+```mermaid
+sequenceDiagram
+    participant Multisig as Admin multisig
+    participant Timelock as TimelockController
+    participant Plugin as Veto plugin
+    participant Holders as veTRUST holders
+    participant Anyone
+    participant DAO
+    Multisig->>Timelock: schedule(operation)
+    Multisig->>Plugin: createProposal(action: timelock.execute(operation))
+    Holders->>Plugin: veto(proposalId), during the veto window
+    Anyone->>Plugin: execute(proposalId), after the veto window and the timelock delay
+    Plugin->>DAO: execute(action)
+    DAO->>Timelock: execute(operation)
+```
+
+1. The admin multisig schedules the change on one of the timelocks. The timelock delay starts.
+2. The multisig creates a proposal on the veto plugin. The proposal's action is the `execute` call on the timelock for that exact operation. The voting-power snapshot is taken one second before the proposal is created.
+3. During the veto window, any address that held veTRUST at the snapshot can call `veto(proposalId)` on the plugin.
+4. If the vetoes reach the threshold, the proposal can never execute.
+5. Otherwise, after the veto window has ended and the timelock delay has passed, anyone can call `execute(proposalId)` on the plugin. The plugin has the DAO run the action, and the DAO, as an executor, runs the timelocked operation.
+
+A proposal waits for the longer of its veto window and its timelock delay. On the Parameters TimelockController the delay is 3 days, but a proposal still waits for its full veto window.
+
+## Current settings
+
+| Setting                             | Value                                                        |
+| ----------------------------------- | ------------------------------------------------------------ |
+| Veto threshold                      | 50% of total veTRUST voting power at the proposal's snapshot |
+| Minimum veto window                 | 7 days                                                       |
+| Voting-power snapshot               | One second before the proposal is created                    |
+| Upgrades TimelockController delay   | 7 days                                                       |
+| Parameters TimelockController delay | 3 days                                                       |
+
+The veto settings can be changed only through a proposal that is not vetoed.
+
+### Voting power
+
+- Your veto weight is your veTRUST balance in [TrustBonding](https://docs.intuition.systems/docs/reference/contracts/trust-bonding) at the proposal's snapshot. veTRUST decays as a lock approaches its end, so the balance at the snapshot is what counts.
+- Locking or adding TRUST after the snapshot does not count for that proposal.
+- veTRUST cannot be delegated. A lock held by a contract vetoes by calling `veto` from that contract. A contract can lock only if the admin multisig has allowed it.
+- Each address can veto a proposal once. A veto cannot be withdrawn.
+- The threshold is measured against total veTRUST at the snapshot, not against the veTRUST that takes part. An address that does not veto counts the same as one that supports the proposal.
+
+## What goes through governance
+
+- **Contract upgrades.** The Upgrades TimelockController owns the proxy admins of the protocol contracts and the atom wallet beacon.
+- **Configuration changes.** The Parameters TimelockController is the only address that can change MultiVault's configuration and TrustBonding's parameters. See [Configurations & Fees](https://docs.intuition.systems/docs/reference/contracts/configuration).
+- **The governance contracts themselves.** Upgrading the DAO or the veto plugin, or changing the veto settings, needs a proposal that is not vetoed. No address holds these permissions directly.
+
+## What stays outside governance
+
+These powers do not go through a proposal:
+
+- The admin multisig can execute timelocked changes directly, as described above.
+- Pausing is instant. On MultiVault, TrustBonding, AtomWarden and FeeProxy, the admin multisig can pause and unpause. A separate pauser multisig (2 of 8, the same signers) can pause MultiVault, TrustBonding and FeeProxy, so an emergency pause needs only two signatures. It cannot unpause: only the admin multisig can.
+- The BondingCurveRegistry owner registers new bonding curves directly.
+- On TrustBonding, the admin multisig can end all locks at once, making every lock withdrawable, and it decides which contracts can lock.
+- The admin multisig holds admin roles with no delay on AtomWarden and SatelliteEmissionsController, and sets FeeProxy's fee caps and registration fee.
+- Governance runs on Intuition Mainnet only. The contracts on Base, including the Trust token, BaseEmissionsController and their Upgrades TimelockController, are outside it.
+- Caldera operates the Intuition chain and the TRUST bridge.
+
+## How to veto
+
+You need veTRUST at the proposal's snapshot and a tool that can call contract functions. The examples use [Foundry's `cast`](https://book.getfoundry.sh/cast/) and the public RPC.
+
+```bash
+RPC=https://rpc.intuition.systems/http
+PLUGIN=0x013d36E344ce912440Bc615f774fAD73F7d62c3D
+ADAPTER=0x83d2c9D0fc344598166533dd306034ae8E75bD0f
+```
+
+### 1. Find the proposal
+
+Proposal IDs are not sequential numbers: each ID encodes the proposal's start and end times. The plugin keeps a list, and each new proposal also emits `ProposalCreated`.
+
+```bash
+cast call $PLUGIN "proposalCount()(uint256)" --rpc-url $RPC
+cast call $PLUGIN "proposalIds(uint256)(uint256)" 0 --rpc-url $RPC   # the first proposal's ID
+```
+
+### 2. Read the proposal
+
+```bash
+cast call $PLUGIN \
+  "getProposal(uint256)(bool,bool,(uint64,uint64,uint32,bool),uint256,bytes,(address,uint256,bytes)[],uint256)" \
+  $PROPOSAL_ID --rpc-url $RPC
+```
+
+The fields are, in order: open, executed, (veto end time, snapshot timestamp, veto ratio, an L2 flag that is unused here), veto tally, metadata, actions and failure map. Each action is (target, value, call data).
+
+### 3. Check what the proposal would do
+
+A proposal can hold any call the DAO can make, so decode every action and check its target. Check that the failure map is 0, which means every action must succeed.
+
+For a timelocked change, the action's target is one of the timelocks, and its call data is the timelock's `execute` call. Decode it:
+
+```bash
+cast calldata-decode "execute(address,uint256,bytes,bytes32,bytes32)" $ACTION_DATA
+```
+
+This gives the operation's target, value, payload, predecessor and salt. Confirm that the timelock has the operation scheduled and when it becomes ready, then decode the payload to see the change itself. Take the function signature from the target's verified ABI on the explorer:
+
+```bash
+cast call $TIMELOCK "hashOperation(address,uint256,bytes,bytes32,bytes32)(bytes32)" \
+  $TARGET $VALUE $PAYLOAD $PREDECESSOR $SALT --rpc-url $RPC        # the operation ID
+cast call $TIMELOCK "getTimestamp(bytes32)(uint256)" $OPERATION_ID --rpc-url $RPC
+cast calldata-decode "<function signature>" $PAYLOAD
+```
+
+`cast 4byte-decode $PAYLOAD` is a shortcut, but its public signature database does not know every protocol function. If the action calls `executeBatch`, decode it with `"executeBatch(address[],uint256[],bytes[],bytes32,bytes32)"` and use `hashOperationBatch`.
+
+### 4. Check your weight
+
+```bash
+cast call $PLUGIN "canVeto(uint256,address)(bool)" $PROPOSAL_ID $YOUR_ADDRESS --rpc-url $RPC
+cast call $ADAPTER "getPastVotes(address,uint256)(uint256)" $YOUR_ADDRESS $SNAPSHOT_TIMESTAMP --rpc-url $RPC
+```
+
+`canVeto` returns false if the veto window has closed, you have already vetoed, or you held no veTRUST at the snapshot.
+
+### 5. Veto
+
+```bash
+cast send $PLUGIN "veto(uint256)" $PROPOSAL_ID --rpc-url $RPC --account <your-keystore>
+```
+
+The plugin emits `VetoCast` with your address and weight.
+
+### 6. Follow the result
+
+```bash
+cast call $PLUGIN "isMinVetoRatioReached(uint256)(bool)" $PROPOSAL_ID --rpc-url $RPC   # true: vetoed
+cast call $PLUGIN "canExecute(uint256)(bool)" $PROPOSAL_ID --rpc-url $RPC
+cast call $TIMELOCK "isOperationReady(bytes32)(bool)" $OPERATION_ID --rpc-url $RPC
+```
+
+`canExecute` checks only the veto side. A timelocked change executes only after the timelock operation is also ready.
+
+## Contracts
+
+All on Intuition Mainnet (chain ID 1155) and verified on the [explorer](https://explorer.intuition.systems).
+
+| Contract                                   | Address                                                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| DAO (governance)                           | [`0x9c965C3D39beb6293ca92cd35e552963e913F4Fd`](https://explorer.intuition.systems/address/0x9c965C3D39beb6293ca92cd35e552963e913F4Fd) |
+| OptimisticTokenVotingPlugin (veto plugin)  | [`0x013d36E344ce912440Bc615f774fAD73F7d62c3D`](https://explorer.intuition.systems/address/0x013d36E344ce912440Bc615f774fAD73F7d62c3D) |
+| VeTrustVotesAdapter                        | [`0x83d2c9D0fc344598166533dd306034ae8E75bD0f`](https://explorer.intuition.systems/address/0x83d2c9D0fc344598166533dd306034ae8E75bD0f) |
+| Upgrades TimelockController                | [`0x321e5d4b20158648dFd1f360A79CAFc97190bAd1`](https://explorer.intuition.systems/address/0x321e5d4b20158648dFd1f360A79CAFc97190bAd1) |
+| Parameters TimelockController              | [`0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA`](https://explorer.intuition.systems/address/0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA) |
+| TrustBonding (veTRUST)                     | [`0x635bBD1367B66E7B16a21D6E5A63C812fFC00617`](https://explorer.intuition.systems/address/0x635bBD1367B66E7B16a21D6E5A63C812fFC00617) |
+| Admin multisig (Safe, 4 of 8)              | [`0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb`](https://explorer.intuition.systems/address/0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb) |
+| Pauser multisig (Safe, 2 of 8, pause only) | [`0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577`](https://explorer.intuition.systems/address/0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577) |
+
+The DAO and the veto plugin are ERC-1967 proxies. VeTrustVotesAdapter is a small read-only contract that reports veTRUST balances from TrustBonding at past times in the votes interface the plugin reads.
+
+## Sources and audits
+
+- The veto plugin is Taiko's `OptimisticTokenVotingPlugin`, deployed unchanged from commit [`939b67a`](https://github.com/taikoxyz/dao-contracts/tree/939b67a60ddfd65198ba86e126d08da3e45ef2e4). Halborn audited it: [report](https://www.halborn.com/audits/taiko/taiko-dao-contracts-44391c).
+- The DAO is Aragon OSx v1.3.0, deployed unchanged from commit [`e90ea8f`](https://github.com/aragon/osx/tree/e90ea8f5cd6b98cbba16db07ab7bc0cdbf517f3e). Halborn audited it: [report](https://github.com/aragon/osx/blob/852d802375ba9c862cffdca38dc88b735127d47d/audits/Halborn_AragonOSx_2023-06-13.pdf).
+
 # Contracts
 
 Source: https://docs.intuition.systems/docs/reference/contracts
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1
 
 MultiVault records terms and manages vault positions. Applications can call it directly or route supported operations through FeeProxy. Bonding TRUST for epoch rewards uses a separate contract.
 
@@ -6494,6 +6697,10 @@ MultiVault records terms and manages vault positions. Applications can call it d
 | [TrustBonding](https://docs.intuition.systems/docs/reference/contracts/trust-bonding) | Lock the configured token for voting power and claim eligible rewards for the previous epoch. |
 | WrappedTrust | Convert native TRUST into a transferable token with allowances. A payable `deposit()` credits the caller one WTRUST base unit for each native base unit received. `withdraw(amount)` debits the wrapped balance and returns that amount of native currency to the caller. Both use 18 decimals. |
 
+## Governance and emergency controls
+
+On Intuition mainnet, veTRUST holders can veto proposals executed through the governance DAO. The admin multisig retains a direct timelock execution path, so a veto does not block every possible execution. See [Governance](https://docs.intuition.systems/docs/reference/contracts/governance) for the role boundaries, current settings, and veto procedure.
+
 The V2 libraries expose the MultiVault v1.1.0 interface. The core artifact includes FeeProxy and WrappedTrust. The separate periphery artifact supplies the swap-and-bridge router. Before selecting a method, match the chain and contract address to an implementation that supports it. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md) · [WrappedTrust source](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/WrappedTrust.sol)
 
 ## Integration references
@@ -6503,11 +6710,11 @@ The V2 libraries expose the MultiVault v1.1.0 interface. The core artifact inclu
 - [Events and errors](https://docs.intuition.systems/docs/reference/contracts/events-and-errors) explains how to interpret logs and revert data.
 - [Audits](https://docs.intuition.systems/docs/reference/contracts/audits) identifies the contract revisions covered by published assessments.
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1
+
 # MultiVault
 
 Source: https://docs.intuition.systems/docs/reference/contracts/multivault
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0
 
 An atom's input is a byte string. Its `termId` is the 32-byte ID derived from those bytes. A triple combines three existing term IDs in subject, predicate, object order. Vault operations take both a term ID and a curve ID, so keep both when displaying a balance.
 
@@ -6548,11 +6755,15 @@ export function encodeDeposit(
 
 [MultiVault interface](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVault.sol) · [Term getters](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/interfaces/IMultiVaultCore.sol) · [Creation implementation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/libraries/MultiVaultLib.sol) · [V2 protocol wrappers](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault)
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0
+
 # TrustBonding
 
 Source: https://docs.intuition.systems/docs/reference/contracts/trust-bonding
 
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0
+## Governance voting power
+
+On Intuition mainnet, veTRUST also gives holders veto weight in [governance](https://docs.intuition.systems/docs/reference/contracts/governance). The weight is the holder's balance at the proposal snapshot, one second before creation. Adding a lock later does not change that proposal's weight. A veto blocks the DAO execution path; the admin multisig retains direct timelock execution.
 
 TrustBonding locks a token balance for a chosen duration. The principal stays locked while its voting power declines toward zero as the unlock time approaches. Rewards use epoch-end voting power and protocol activity.
 
@@ -6575,6 +6786,8 @@ System utilization determines the epoch emissions available for distribution. Th
 `claimRewards(recipient)` claims for the caller and sends the reward to the specified nonzero recipient. During epoch 8, for example, it can claim epoch 7 once. There is no claim during epoch 0 and no parameter to claim an older missed epoch. A successful claim emits `RewardsClaimed(user, recipient, amount)`. The SDK exposes `trustBondingGetClaimActionState` for applications deciding whether to show the claim action.
 
 [TrustBonding implementation](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/emissions/TrustBonding.sol) · [Lock accounting](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/external/curve/VotingEscrow.sol) · [Protocol wrappers](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/trustbonding) · [SDK actions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts)
+
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0
 
 # Core Query API
 
@@ -6720,6 +6933,7 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 | [Object](https://docs.intuition.systems/docs/concepts/triples) | The third term in a claim. In “recording, by artist, Mira,” Mira’s term ID occupies the object slot. |
 | [Position](https://docs.intuition.systems/docs/concepts/vaults) | An account’s share balance for one term and bonding curve on one deployment. |
 | [Predicate](https://docs.intuition.systems/docs/concepts/predicates) | The relation between the subject and object. A registry key such as `byArtist` selects a definition whose atom ID goes in the middle of the triple. |
+| [Proposal](https://docs.intuition.systems/docs/reference/contracts/governance) | An action or set of actions submitted by the admin multisig for execution through the governance DAO. veTRUST holders can veto this path; the multisig retains direct timelock execution. |
 | [Projection](https://docs.intuition.systems/docs/concepts/indexing-and-querying) | The step that turns a Core node’s recorded chain events into graph records. Once a node has projected an atom creation event, a reader can look up the atom through that self-hosted node’s [Query API](https://docs.intuition.systems/docs/build/query-core). |
 | [Protocol fee](https://docs.intuition.systems/docs/concepts/fees-and-rewards) | A charge MultiVault applies under the deployment’s fee configuration. An operation can also have entry, exit or other fees. |
 | [Protocol write](https://docs.intuition.systems/docs/concepts/protocol-writes) | A transaction that changes on-chain state when it succeeds. A local action plan describes the intended write, and a receipt records its execution outcome. |
@@ -6740,12 +6954,12 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 | [Term](https://docs.intuition.systems/docs/concepts/vaults) | An atom or a triple that the protocol can reference by ID. A term can have vaults on more than one curve. |
 | [Triple](https://docs.intuition.systems/docs/concepts/triples) | An ordered subject, predicate and object that together express one claim. The triple has its own ID, so another triple can refer to that claim. |
 | [Vault](https://docs.intuition.systems/docs/concepts/vaults) | The assets and shares MultiVault accounts for under one term ID and one curve ID. A different curve on the same term has separate balances. |
+| [veTRUST](https://docs.intuition.systems/docs/reference/contracts/trust-bonding) | Time-weighted voting power from locking TRUST. Governance vetoes use the balance at the proposal snapshot. |
+| [Voting](https://docs.intuition.systems/docs/reference/contracts/governance#voting-power) | A veto weighted by veTRUST at the snapshot. Reaching the threshold blocks execution through the governance plugin. |
 
 # IID scheme catalog
 
 Source: https://docs.intuition.systems/docs/reference/iid-schemes
-
-Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
 
 An IID scheme tells you what a value identifies and which spellings count as the same identifier. For example, the Wikidata scheme accepts `q42` and returns `int:wd:Q42`. It rejects `Q042` because leading zeros are invalid. A successful check gives you a name you can compare byte for byte. To establish that this Wikidata item describes the person in your catalog, you still need evidence connecting the two records. [Wikidata scheme and examples](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/wd.md#test-vectors)
 
@@ -6804,6 +7018,8 @@ The packaged text omits canonical §7.8, which separates identity bytes from com
 
 If you have several candidate identifiers for one entity, its identity ladder orders them by the evidence available. For a social account, the strong platform ID comes before the handle. Once you have selected an IID, choose the representation profile that can carry the necessary evidence. [Social account ladder](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/entity-types/social-media-account.md) · [Identity ladders](https://docs.intuition.systems/docs/concepts/identity-ladder) · [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles)
 
+Applies to V2 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/iid` 0.1.1
+
 # Reference
 
 Source: https://docs.intuition.systems/docs/reference
@@ -6846,6 +7062,8 @@ Use the [SDK function reference](https://docs.intuition.systems/docs/reference/s
 
 Choose a contract in the [contracts overview](https://docs.intuition.systems/docs/reference/contracts). Look up the responsibilities of [MultiVault](https://docs.intuition.systems/docs/reference/contracts/multivault), [FeeProxy](https://docs.intuition.systems/docs/reference/contracts/fee-proxy) and [TrustBonding](https://docs.intuition.systems/docs/reference/contracts/trust-bonding).
 
+[Governance](https://docs.intuition.systems/docs/reference/contracts/governance) explains veTRUST vetoes, timelock execution, and retained multisig powers.
+
 Before a write, check [Configuration and URI limits](https://docs.intuition.systems/docs/reference/contracts/configuration), [Deployments](https://docs.intuition.systems/docs/reference/contracts/deployments) and [Audits](https://docs.intuition.systems/docs/reference/contracts/audits). To interpret a receipt or revert, use [Events and errors](https://docs.intuition.systems/docs/reference/contracts/events-and-errors).
 
 Find chain IDs, RPC URLs and explorers in [Networks](https://docs.intuition.systems/docs/reference/networks). The [testnet faucet guide](https://docs.intuition.systems/docs/reference/networks/faucet) explains how to request test tokens.
@@ -6871,8 +7089,6 @@ After a transfer is confirmed, look up the receiving address in the [testnet exp
 
 Source: https://docs.intuition.systems/docs/reference/networks
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
-
 Select the Intuition chain that holds the state you want to read. The deployments package exports `intuitionMainnet` and `intuitionTestnet` as viem chain definitions. These are the defaults recorded in that package.
 
 | Setting | Intuition mainnet | Intuition testnet |
@@ -6883,15 +7099,17 @@ Select the Intuition chain that holds the state you want to read. The deployment
 | WebSocket RPC | `wss://rpc.intuition.systems/ws` | `wss://testnet.rpc.intuition.systems/ws` |
 | Block explorer | [Mainnet explorer](https://explorer.intuition.systems) | [Testnet explorer](https://testnet.explorer.intuition.systems) |
 
+On Intuition mainnet, TRUST locked in TrustBonding provides veTRUST voting power for [governance vetoes](https://docs.intuition.systems/docs/reference/contracts/governance).
+
 Use the explorer for the same chain as the transaction or address. Base (8453) and Base Sepolia (84532) appear in the [deployment tables](https://docs.intuition.systems/docs/reference/contracts/deployments) for associated contracts. Use the Intuition chain IDs above for Intuition vault operations.
 
 The [testnet faucet](https://docs.intuition.systems/docs/reference/networks/faucet) supplies the entry point for requesting test currency. For application queries against an indexed graph, use the [Query API on your own Core node](https://docs.intuition.systems/docs/build/query-core). [Pinned network definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/networks.ts)
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1
+
 # @0xintuition/atom-classification
 
 Source: https://docs.intuition.systems/docs/reference/packages/atom-classification
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1
 
 ## What it's for
 
@@ -7026,11 +7244,11 @@ See also [Classify and enrich atoms](https://docs.intuition.systems/docs/build/c
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/README.md), [canonical output contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/canonical-output-contract.md), [plugin authoring](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/docs/plugin-authoring.md), and [engine implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-classification/src/engine.ts).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1
+
 # @0xintuition/atom-enrichment
 
 Source: https://docs.intuition.systems/docs/reference/packages/atom-enrichment
-
-Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
 
 ## What it's for
 
@@ -7161,11 +7379,11 @@ See also [Classify and enrich atoms](https://docs.intuition.systems/docs/build/c
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/README.md), [provider payload documentation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/docs/README.md), [plugin contract](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/src/plugins.ts), and [partial-result tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-enrichment/__tests__/engine.integration.test.ts).
 
+Applies to V2 · `@0xintuition/atom-enrichment` 0.1.1
+
 # @0xintuition/atom-parser
 
 Source: https://docs.intuition.systems/docs/reference/packages/atom-parser
-
-Applies to V2 · `@0xintuition/atom-parser` 0.1.1
 
 ## What it's for
 
@@ -7241,11 +7459,11 @@ See also [Classify and enrich atoms](https://docs.intuition.systems/docs/build/c
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/README.md), [public parser](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/src/parse.ts), and [pinned-transport test](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-parser/__tests__/pinned-transport.test.ts).
 
+Applies to V2 · `@0xintuition/atom-parser` 0.1.1
+
 # @0xintuition/atom-runtime
 
 Source: https://docs.intuition.systems/docs/reference/packages/atom-runtime
-
-Applies to V2 · `@0xintuition/atom-runtime` 0.1.1
 
 ## What it's for
 
@@ -7330,11 +7548,11 @@ See also [How the pieces fit](https://docs.intuition.systems/docs/get-started/ho
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/README.md), [runtime implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/src/runtime.ts), and [public runtime tests](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/atom-runtime/__tests__/public-runtime.test.ts).
 
+Applies to V2 · `@0xintuition/atom-runtime` 0.1.1
+
 # @0xintuition/classifications
 
 Source: https://docs.intuition.systems/docs/reference/packages/classifications
-
-Applies to V2 · `@0xintuition/classifications` 0.1.1
 
 ## What it's for
 
@@ -7411,11 +7629,11 @@ See also [Build creation forms](https://docs.intuition.systems/docs/build/creati
 
 [Creation Profile types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/creation-profile.ts) · [Recording profile](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/generated/creation/music-recording.ts) · [Validation and serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/classifications/src/atom-data.ts).
 
+Applies to V2 · `@0xintuition/classifications` 0.1.1
+
 # @0xintuition/cli
 
 Source: https://docs.intuition.systems/docs/reference/packages/cli
-
-Applies to V2 · `@0xintuition/cli` 0.1.1
 
 ## What it's for
 
@@ -7469,11 +7687,11 @@ Review [action plans](https://docs.intuition.systems/docs/build/action-plans) be
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/README.md), [network support matrix](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/docs/network-support-matrix.md), and [executable source](https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/cli/src/bin).
 
+Applies to V2 · `@0xintuition/cli` 0.1.1
+
 # @0xintuition/curves
 
 Source: https://docs.intuition.systems/docs/reference/packages/curves
-
-Applies to V2 · `@0xintuition/curves` 0.1.1
 
 ## What it's for
 
@@ -7538,11 +7756,11 @@ See also [How the pieces fit](https://docs.intuition.systems/docs/get-started/ho
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/README.md), [linear math](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/src/linear-curve.ts), and [fee helpers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/curves/src/fees.ts).
 
+Applies to V2 · `@0xintuition/curves` 0.1.1
+
 # @0xintuition/deployments
 
 Source: https://docs.intuition.systems/docs/reference/packages/deployments
-
-Applies to V2 · `@0xintuition/deployments` 0.1.1
 
 ## What it's for
 
@@ -7604,11 +7822,11 @@ ABIs and bytecode have distinct uses. Metalayer `MetaERC20Hub`, `MetaERC20Spoke`
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/README.md), [lookup helpers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/helpers.ts), and [contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md).
 
+Applies to V2 · `@0xintuition/deployments` 0.1.1
+
 # @0xintuition/ids
 
 Source: https://docs.intuition.systems/docs/reference/packages/ids
-
-Applies to V2 · `@0xintuition/ids` 0.1.1
 
 ## What it's for
 
@@ -7680,11 +7898,11 @@ Triple hashing uses **subject, predicate, object** in that order. A reversed tri
 
 [Atom hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/atom-id.ts) · [Ordered triple and counter-triple hashing](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/triple-id.ts).
 
+Applies to V2 · `@0xintuition/ids` 0.1.1
+
 # @0xintuition/iid-ladder
 
 Source: https://docs.intuition.systems/docs/reference/packages/iid-ladder
-
-Applies to V2 · `@0xintuition/iid-ladder` 0.1.1
 
 ## What it's for
 
@@ -7748,11 +7966,11 @@ See also [Primitives](https://docs.intuition.systems/docs/reference/packages/pri
 
 [Canonical identity ladders](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md) · [Canonical gen1 derivation](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md) · [Projection implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-ladder/src/ladder.ts).
 
+Applies to V2 · `@0xintuition/iid-ladder` 0.1.1
+
 # @0xintuition/iid-registry
 
 Source: https://docs.intuition.systems/docs/reference/packages/iid-registry
-
-Applies to V2 · `@0xintuition/iid-registry` 0.1.1
 
 ## What it's for
 
@@ -7815,11 +8033,11 @@ See also [Classify and enrich atoms](https://docs.intuition.systems/docs/build/c
 
 [Canonical registry governance](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md) · [Canonical scheme registry](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/registry.json) · [Classification mapping](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/classification.ts) · [Provider plans](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-registry/src/providers.ts).
 
+Applies to V2 · `@0xintuition/iid-registry` 0.1.1
+
 # @0xintuition/iid-spec
 
 Source: https://docs.intuition.systems/docs/reference/packages/iid-spec
-
-Applies to V2 · `@0xintuition/iid-spec` 0.1.0
 
 ## What it's for
 
@@ -7880,11 +8098,11 @@ The canonical specification is version 0.1.0. Its §7.8 distinguishes identity d
 
 [Canonical specification](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/00-overview.md) · [Canonical registry governance](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/09-registry-governance.md) · [Packaged representation profiles](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid-spec/spec/07-representation-profiles.md).
 
+Applies to V2 · `@0xintuition/iid-spec` 0.1.0
+
 # @0xintuition/iid
 
 Source: https://docs.intuition.systems/docs/reference/packages/iid
-
-Applies to V2 · `@0xintuition/iid` 0.1.1
 
 ## What it's for
 
@@ -7946,11 +8164,11 @@ See also [offline quickstart](https://docs.intuition.systems/docs/get-started/qu
 
 [Canonical grammar](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/02-grammar.md) · [Canonical normalization](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/04-normalization.md) · [Canonical representation profiles](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/07-representation-profiles.md) · [Inspection implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/iid/src/parse.ts).
 
+Applies to V2 · `@0xintuition/iid` 0.1.1
+
 # Packages
 
 Source: https://docs.intuition.systems/docs/reference/packages
-
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 These stable packages separate vocabulary, identity, local construction, processing, and protocol operations. Each reference lists its exact install pin, public entry points, runtime dependencies, and peers. [Choose packages for your task](https://docs.intuition.systems/docs/get-started/choose-packages), or start with [installation](https://docs.intuition.systems/docs/build/install) or the [offline quickstart](https://docs.intuition.systems/docs/get-started/quickstart).
 
@@ -8074,11 +8292,11 @@ graph TD
 
 [Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#package-layers) · [Package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md) · [Runtime dependency graph](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/dependency-graph.md).
 
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+
 # @0xintuition/periphery
 
 Source: https://docs.intuition.systems/docs/reference/packages/periphery
-
-Applies to V2 · `@0xintuition/periphery` 0.1.1
 
 ## What it's for
 
@@ -8143,11 +8361,11 @@ See also [Build action plans and envelopes](https://docs.intuition.systems/docs/
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/README.md), [refund encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/fee-proxy/claim-refund-to-encode.ts), and [router lookup](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/periphery/src/utils/get-trust-swap-and-bridge-router-address-from-chain-id.ts).
 
+Applies to V2 · `@0xintuition/periphery` 0.1.1
+
 # @0xintuition/pipeline-runtime
 
 Source: https://docs.intuition.systems/docs/reference/packages/pipeline-runtime
-
-Applies to V2 · `@0xintuition/pipeline-runtime` 0.1.1
 
 ## What it's for
 
@@ -8237,11 +8455,11 @@ See also [How the pieces fit](https://docs.intuition.systems/docs/get-started/ho
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/package.json), and [concurrency implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/pipeline-runtime/src/concurrency.ts).
 
+Applies to V2 · `@0xintuition/pipeline-runtime` 0.1.1
+
 # @0xintuition/predicates
 
 Source: https://docs.intuition.systems/docs/reference/packages/predicates
-
-Applies to V2 · `@0xintuition/predicates` 0.1.1
 
 ## What it's for
 
@@ -8313,11 +8531,11 @@ See also [music catalog](https://docs.intuition.systems/docs/examples/music-cata
 
 [byArtist specification](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/generated/specs/byArtist.ts) · [Standalone export](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/standalone/byArtist.ts) · [Predicate serialization](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/ids/src/predicate-id.ts).
 
+Applies to V2 · `@0xintuition/predicates` 0.1.1
+
 # @0xintuition/primitives
 
 Source: https://docs.intuition.systems/docs/reference/packages/primitives
-
-Applies to V2 · `@0xintuition/primitives` 0.1.1
 
 ## What it's for
 
@@ -8421,11 +8639,11 @@ See also [Build creation forms](https://docs.intuition.systems/docs/build/creati
 
 [Canonical representation profiles and companion metadata](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/07-representation-profiles.md) · [Anchor implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/anchor.ts) · [BuildResult and anchor types](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/primitives/src/types.ts).
 
+Applies to V2 · `@0xintuition/primitives` 0.1.1
+
 # @0xintuition/protocol
 
 Source: https://docs.intuition.systems/docs/reference/packages/protocol
-
-Applies to V2 · `@0xintuition/protocol` 4.1.0
 
 ## What it's for
 
@@ -8496,11 +8714,11 @@ Receipt parsers fetch and filter logs. Supply the expected emitter where support
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/README.md), [root exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/index.ts), [deposit encoder](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/deposit-encode.ts), and [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts).
 
+Applies to V2 · `@0xintuition/protocol` 4.1.0
+
 # @0xintuition/react
 
 Source: https://docs.intuition.systems/docs/reference/packages/react
-
-Applies to V2 · `@0xintuition/react` 0.1.1
 
 ## What it's for
 
@@ -8597,11 +8815,11 @@ For writes, supply your application's connected wallet and handle promise reject
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/README.md), [public exports](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/index.ts), [atom hooks](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-atom.ts), and [creation flow](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/react/src/hooks/use-create-atom-flow.ts).
 
+Applies to V2 · `@0xintuition/react` 0.1.1
+
 # @0xintuition/schema-org
 
 Source: https://docs.intuition.systems/docs/reference/packages/schema-org
-
-Applies to V2 · `@0xintuition/schema-org` 0.1.1
 
 ## What it's for
 
@@ -8661,11 +8879,11 @@ See also [Build creation forms](https://docs.intuition.systems/docs/build/creati
 
 [Generated Book record](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/src/generated/types/Book.ts) · [Lookup implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/schema-org/src/schema-org.ts).
 
+Applies to V2 · `@0xintuition/schema-org` 0.1.1
+
 # @0xintuition/sdk
 
 Source: https://docs.intuition.systems/docs/reference/packages/sdk
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 ## What it's for
 
@@ -8748,11 +8966,11 @@ See also [migration guide](https://docs.intuition.systems/docs/get-started/migra
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/README.md), [action plans](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md), [envelope implementation](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts), and [root export migration](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/migration.md). The upstream README's “v1 design” terminology names its integration design, not this site's V1 documentation generation.
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Predicate catalog
 
 Source: https://docs.intuition.systems/docs/reference/predicates
-
-Applies to V2 · `@0xintuition/predicates` 0.1.1
 
 A predicate names the relation a triple asserts between its subject and object. To say that two catalog entries refer to the same real-world entity, look up the key `sameAs`. Its label is “same as” and its predicate atom ID is `0x1908b7994ca437c84c67a4799ae710355591790a726bf5890277f3aa70828c0a`. That ID belongs in the middle of the triple. Looking it up is a local operation. Submitting the claim takes a separate transaction, and deciding whether to accept it takes evidence about both entries. [Registry definition of sameAs](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/predicates/src/generated/specs/sameAs.ts) · [Identity claims](https://docs.intuition.systems/docs/concepts/same-as)
 
@@ -8902,11 +9120,11 @@ The table pairs each entry in `PREDICATE_RECORDS` with the full ID from `PREDICA
 | `vouchFor` | vouch for | enshrined | `0xb7d48411b3c5159f6de1210a62b63a45d238df7462b181afa2e7d64d7008911d` |
 | `worseThan` | worse than | proposed | `0xbd3a5761ee94d989d602dfc45ed6946d4b242746b8999aac2b67acce8a840736` |
 
+Applies to V2 · `@0xintuition/predicates` 0.1.1
+
 # API client
 
 Source: https://docs.intuition.systems/docs/reference/sdk/api
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](https://docs.intuition.systems/docs/build/read-with-sdk).
 
@@ -9095,11 +9313,11 @@ type GraphqlSuccess<TData> = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Dynamic-fee curve actions
 
 Source: https://docs.intuition.systems/docs/reference/sdk/dynamic-fee-curve
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/dynamic-fee-curve.ts).
 
@@ -9792,11 +10010,11 @@ export type DynamicFeeCurveEarningsProjection = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # FeeProxy affiliate profile
 
 Source: https://docs.intuition.systems/docs/reference/sdk/fee-proxy-affiliate-profile
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-affiliate-profile.ts).
 
@@ -9943,11 +10161,11 @@ type AffiliateProfileReads = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # FeeProxy plans and execution
 
 Source: https://docs.intuition.systems/docs/reference/sdk/fee-proxy-builders
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-builders.ts).
 
@@ -10530,11 +10748,11 @@ export type FeeProxyExecutedStep = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # FeeProxy refund preparation
 
 Source: https://docs.intuition.systems/docs/reference/sdk/fee-proxy-claim-refund-if-any
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy-claim-refund-if-any.ts).
 
@@ -10612,11 +10830,11 @@ export type FeeProxyRefundClaim = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # FeeProxy URI creation
 
 Source: https://docs.intuition.systems/docs/reference/sdk/fee-proxy
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts).
 
@@ -10728,11 +10946,11 @@ type FeeProxyCreateAtomsWithUrisDeps = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # SDK function reference
 
 Source: https://docs.intuition.systems/docs/reference/sdk
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 Look up declarations for `@0xintuition/sdk@4.1.0`. For indexed graph reads, start with [Query a Core node](https://docs.intuition.systems/docs/build/query-core). For transactions, start with [Prepare and send transactions](https://docs.intuition.systems/docs/build/action-plans).
 
@@ -10764,11 +10982,11 @@ Amounts and shares use `bigint` base units. Term IDs are protocol IDs, not IID s
 
 Review [SDK packages](https://docs.intuition.systems/docs/reference/packages/sdk), [Compatibility](https://docs.intuition.systems/docs/reference/compatibility), [the SDK read client](https://docs.intuition.systems/docs/build/read-with-sdk), and [action envelopes](https://docs.intuition.systems/docs/build/action-plans) before integrating.
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # MultiVault actions
 
 Source: https://docs.intuition.systems/docs/reference/sdk/multivault
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts).
 
@@ -11664,11 +11882,11 @@ export type MultiVaultPrepareMulticallTxResult = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Bridge action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/plans-base
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/base.ts).
 
@@ -11824,11 +12042,11 @@ export type BuildIntuitionERC20BridgeToBasePlanInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Dynamic-fee action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/plans-dynamic-fee-curve
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/dynamic-fee-curve.ts).
 
@@ -12028,11 +12246,11 @@ export type BuildDynamicFeeCurveClaimPlanInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # FeeProxy action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/plans-fee-proxy
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/fee-proxy.ts).
 
@@ -12118,11 +12336,11 @@ export type BuildFeeProxyCreateAtomsWithUrisPlanInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # MultiVault action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/plans-multivault
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/multivault.ts).
 
@@ -12509,11 +12727,11 @@ export type BuildMultiVaultMulticallPlanInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # TrustBonding action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/plans-trust-bonding
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/plans/trust-bonding.ts).
 
@@ -12670,11 +12888,11 @@ export type BuildTrustBondingClaimAndRestakePlanInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Portfolio reads
 
 Source: https://docs.intuition.systems/docs/reference/sdk/portfolio
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/portfolio.ts).
 
@@ -12826,11 +13044,11 @@ type PortfolioDeps = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Create and validate action envelopes
 
 Source: https://docs.intuition.systems/docs/reference/sdk/schema-create-agent-action-envelope
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/create-agent-action-envelope.ts).
 
@@ -12932,11 +13150,11 @@ export type CreateAgentActionEnvelopeInputs = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Resolve action targets
 
 Source: https://docs.intuition.systems/docs/reference/sdk/schema-resolve-agent-action-target
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/resolve-agent-action-target.ts).
 
@@ -12965,11 +13183,11 @@ Public import locations and the definitions used by these signatures and helper 
 | `AgentActionTarget`       | `import type { AgentActionTarget } from '@0xintuition/sdk/actions'`       | [AgentActionTarget](https://docs.intuition.systems/docs/reference/sdk/schema-types#agentactiontarget)             |
 | `AgentActionTargetIntent` | `import type { AgentActionTargetIntent } from '@0xintuition/sdk/actions'` | [AgentActionTargetIntent](https://docs.intuition.systems/docs/reference/sdk/schema-types#agentactiontargetintent) |
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # Action envelope types
 
 Source: https://docs.intuition.systems/docs/reference/sdk/schema-types
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/schema/types.ts).
 
@@ -13463,11 +13681,11 @@ export type AgentActionEnvelope = {
 };
 ```
 
+Applies to V2 · `@0xintuition/sdk` 4.1.0
+
 # TrustBonding actions
 
 Source: https://docs.intuition.systems/docs/reference/sdk/trust-bonding
-
-Applies to V2 · `@0xintuition/sdk` 4.1.0
 
 API for `@0xintuition/sdk@4.1.0`. [Compatibility](https://docs.intuition.systems/docs/reference/compatibility) · [Source](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/trust-bonding.ts).
 
@@ -13929,3 +14147,5 @@ type TrustBondingTimelineDeps = {
   getSystemUtilizationRatio: typeof trustBondingGetSystemUtilizationRatio;
 };
 ```
+
+Applies to V2 · `@0xintuition/sdk` 4.1.0
