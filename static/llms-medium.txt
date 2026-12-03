@@ -528,7 +528,7 @@ Choose testnet to exercise a shared deployment or Anvil to control the chain, de
 ---
 title: "Contribute to the docs"
 description: "Choose a documentation page, follow its template, verify the change locally and submit it for review."
-last_updated: "2026-11-17T15:14:53-08:00"
+last_updated: "2026-12-03T08:05:00-08:00"
 source: "https://docs.intuition.systems/docs/community/contributing"
 ---
 
@@ -538,7 +538,7 @@ Propose a documentation change that a reviewer can reproduce and verify against 
 
 ## Before you start
 
-Check existing issues and pull requests for the problem. Fork the documentation repository and create a feature branch from its current `main`. From your checkout’s root, install the site and example dependencies with Node.js 22.21.0 and npm. [Documentation repository](https://github.com/0xIntuition/intuition-docs)
+Check existing issues and pull requests for the problem. Fork the documentation repository and create a feature branch from its current `main`. From your checkout’s root, install the site and example dependencies with Node.js 22.22.0+ (22.x) or 24.13.0+ (24.x), and npm. [Documentation repository](https://github.com/0xIntuition/intuition-docs)
 
 ## Steps
 

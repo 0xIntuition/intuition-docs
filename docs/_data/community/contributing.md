@@ -11,7 +11,7 @@ Propose a documentation change that a reviewer can reproduce and verify against 
 
 ## Before you start
 
-Check existing issues and pull requests for the problem. Fork the documentation repository and create a feature branch from its current `main`. From your checkout’s root, install the site and example dependencies with Node.js 22.21.0 and npm. [Documentation repository](https://github.com/0xIntuition/intuition-docs)
+Check existing issues and pull requests for the problem. Fork the documentation repository and create a feature branch from its current `main`. From your checkout’s root, install the site and example dependencies with Node.js 22.22.0+ (22.x) or 24.13.0+ (24.x), and npm. [Documentation repository](https://github.com/0xIntuition/intuition-docs)
 
 ```bash
 npm ci
@@ -36,7 +36,7 @@ Set `title`, `sidebar_label`, a description of up to 160 characters, `kind`, `re
 
 ### 3. Update the source and its navigation
 
-Edit the Markdown source. The launch inventory in `scripts/v2-launch-routes.txt` defines the 134 routes and their sidebar order. For a planned page, put its document ID in that position in `sidebars.js` and link it from the section landing. If you propose a route outside the inventory, discuss the scope change with maintainers so the inventory, expected counts and navigation can be updated together. The ID for the ecosystem example is `community/ecosystem`. A correction on an existing route can keep its current navigation.
+Edit the Markdown source. The launch inventory in `scripts/v2-launch-routes.txt` defines the 135 routes and their sidebar order. For a planned page, put its document ID in that position in `sidebars.js` and link it from the section landing. If you propose a route outside the inventory, discuss the scope change with maintainers so the inventory, expected counts and navigation can be updated together. The ID for the ecosystem example is `community/ecosystem`. A correction on an existing route can keep its current navigation.
 
 For a runnable TypeScript snippet, edit its named region in the strict project under `examples/v2/`. For example, the Create atoms guide uses the `create` region in `examples/v2/first-write/src/create-atoms-guide.ts`. Run the first command to copy the source region into the guide’s marked fence. The second command checks that the two match. [Create atoms](/docs/build/create-atoms)
 
