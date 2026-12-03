@@ -1,19 +1,38 @@
-import { Redirect } from '@docusaurus/router';
+import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import Head from '@docusaurus/Head';
+import type { ReactNode } from 'react';
 
-export default function Home() {
+import { landingGateScript } from '@/components/onboarding/landing';
+import { FilmPage } from '@/film-page';
+
+/**
+ * The root: the intro (the universe, then the onboarding film, from Learn)
+ * on a first visit. Before it paints, the gate script sends a returning
+ * visitor on to the docs. The script is inlined only in the page as served,
+ * so it never runs again on a link within the site. See
+ * `src/learn/components/onboarding/landing.ts`.
+ */
+export default function Home(): ReactNode {
   return (
     <>
-      <Redirect to="/docs" />
+      <Head>
+        <title>Intuition</title>
+        <meta name="description" content="Your data, made multiplayer." />
+        {ExecutionEnvironment.canUseDOM ? null : (
+          <script>{landingGateScript()}</script>
+        )}
+      </Head>
+      <FilmPage />
       <noscript>
-        <main>
-          <h1>Intuition Documentation</h1>
+        <section aria-label="Intuition documentation">
+          <h2>Intuition Documentation</h2>
           <p>
             Learn how to build with Intuition&apos;s decentralized knowledge
             graph and developer tools.
           </p>
 
           <nav aria-label="Documentation areas">
-            <h2>Explore the documentation</h2>
+            <h3>Explore the documentation</h3>
             <ul>
               <li>
                 <a href="/docs/get-started/how-it-fits">
@@ -48,7 +67,7 @@ export default function Home() {
           </nav>
 
           <section aria-labelledby="llm-documentation">
-            <h2 id="llm-documentation">Documentation for language models</h2>
+            <h3 id="llm-documentation">Documentation for language models</h3>
             <ul>
               <li>
                 <a href="/llms.txt">llms.txt</a> — a concise index of the V2
@@ -64,7 +83,7 @@ export default function Home() {
               </li>
             </ul>
           </section>
-        </main>
+        </section>
       </noscript>
     </>
   );

@@ -102,6 +102,7 @@ const config = {
   themes: ['@docusaurus/theme-live-codeblock', '@docusaurus/theme-mermaid'],
   clientModules: [
     require.resolve('./src/client/set-framework.js'),
+    require.resolve('./src/learn/landing-gate.ts'),
   ],
   scripts: [{ src: 'https://cdn.statuspage.io/se-v2.js', async: true }],
   markdown: {
@@ -162,7 +163,7 @@ const config = {
       },
       navbar: {
         logo: {
-          href: '/',
+          href: '/docs',
           src: '/logo/light.svg',
           srcDark: '/logo/dark.svg',
           alt: 'Intuition Documentation',
@@ -220,7 +221,7 @@ const config = {
       },
       footer: {
         logo: {
-          href: '/',
+          href: '/docs',
           src: '/logo/light.svg',
           srcDark: '/logo/dark.svg',
           alt: 'Intuition Documentation',

@@ -4,6 +4,7 @@ import { useLocation } from '@docusaurus/router';
 import { useVersions } from '@docusaurus/plugin-content-docs/client';
 import { getDeveloperLinks } from '../../components/homepage/developerLinks.mjs';
 import HomeFooter from '../../components/homepage/HomeFooter';
+import { REPLAY_HREF } from '@site/src/learn/components/onboarding/landing';
 
 export default function FooterWrapper() {
   const { pathname } = useLocation();
@@ -35,6 +36,9 @@ export default function FooterWrapper() {
             <Link to="/docs/agents">For AI agents</Link>
             <Link to="/docs/community">Community</Link>
             <a href="https://github.com/0xIntuition">GitHub ↗</a>
+            {/* A full page load, not a client-side link: the intro's gate
+                runs only as the root page is served. */}
+            <a href={REPLAY_HREF}>Replay intro</a>
           </nav>
           <p>Built on trust. Open by design.</p>
         </div>

@@ -3,6 +3,11 @@
   "exclude": ["node_modules", "examples"],
   "compilerOptions": {
     "strict": true,
-    "baseUrl": "."
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@site/*": ["./*"],
+      "@/*": ["src/learn/*"]
+    }
   }
 }
