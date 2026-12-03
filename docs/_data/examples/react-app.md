@@ -72,7 +72,7 @@ export function prepareReview(
 ```
 {/* example:end */}
 
-Compare the sender, chain ID, MultiVault address, data, assets, total value and calldata with the intended call. Editing the text clears the review. Disconnecting, switching accounts or chains, or observing a changed cost also requires another review. Submission checks the latest cached cost from the hook. The contract still enforces the cost at execution. [MultiVault deployments](/docs/reference/contracts/deployments)
+Compare the sender, chain ID, MultiVault address, data, assets, total value and calldata with the intended call. Editing the text clears the review. Disconnecting, switching accounts or chains, or observing a changed cost also requires another review. Submission checks the latest cached cost from the hook. The contract still enforces the cost at execution. [MultiVault deployments](/docs/contracts/deployments)
 
 ### 4. Submit and read the receipt
 

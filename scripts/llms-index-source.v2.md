@@ -15,7 +15,7 @@ Start with the system overview and offline quickstart, then follow the guides fo
 - [Versions and release status](https://docs.intuition.systems/docs/get-started/versions): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
 - [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1): Compare APIs and locate replacement pages
 
-- [Governance](https://docs.intuition.systems/docs/reference/contracts/governance): Understand veTRUST vetoes, timelocks, and retained multisig powers
+- [Governance](https://docs.intuition.systems/docs/contracts/governance): Understand veTRUST vetoes, timelocks, and retained multisig powers
 
 ## Learn the model
 
@@ -50,17 +50,34 @@ Start with the system overview and offline quickstart, then follow the guides fo
 - [Enrichment providers](https://docs.intuition.systems/docs/core/enrichment-providers): Choose a provider and interpret partial results
 - [Write an enrichment plugin](https://docs.intuition.systems/docs/core/enrichment-plugin): Attach artifacts with an injected transport and test failure paths
 
+## Smart contracts and the Intuition Identifier
+
+- [Smart contracts](https://docs.intuition.systems/docs/contracts): Map every contract on Intuition and Base, its upgrade path and its artifacts
+- [MultiVault](https://docs.intuition.systems/docs/contracts/multivault): Create terms, deposit and redeem by curve, approve delegates, batch calls and trace fees
+- [Bonding curves](https://docs.intuition.systems/docs/contracts/bonding-curves): Look up registered curve IDs, pricing formulas and dynamic-fee curve steps
+- [Atom wallets](https://docs.intuition.systems/docs/contracts/atom-wallets): Find an atom's smart account, collect its deposit fees and claim ownership
+- [TRUST token](https://docs.intuition.systems/docs/contracts/trust-token): Distinguish TRUST on Base, native TRUST and WTRUST, and bridge between chains
+- [TrustBonding](https://docs.intuition.systems/docs/contracts/trust-bonding): Lock WTRUST, compute epoch rewards from utilization and claim in time
+- [Emissions](https://docs.intuition.systems/docs/contracts/emissions): Compute any epoch's emissions and follow the mint, bridge, claim and reclaim flow
+- [FeeProxy](https://docs.intuition.systems/docs/contracts/fee-proxy): Register as an affiliate and earn a fee on routed deposits and creations
+- [Periphery contracts](https://docs.intuition.systems/docs/contracts/periphery): Find the bridge, swap router and emissions automation contracts
+- [Deployments](https://docs.intuition.systems/docs/contracts/deployments): Look up every contract address by chain
+- [Intuition Identifier](https://docs.intuition.systems/docs/identifier): Read the IID specification overview and chapter map
+- [IID grammar](https://docs.intuition.systems/docs/identifier/grammar): Parse, validate and compare an IID string
+- [Entity types and identity ladders](https://docs.intuition.systems/docs/identifier/entity-types): Choose the identifier to mint for each of the 36 entity types
+- [The gen1 scheme](https://docs.intuition.systems/docs/identifier/gen1): Derive and reproduce a Class C identifier
+- [Conformance and test vectors](https://docs.intuition.systems/docs/identifier/conformance): Check an implementation against the 170 published vectors
+
 ## Look up an API or get help
 
 - [Reference](https://docs.intuition.systems/docs/reference): Find packages, contracts, networks and definitions
 - [Core Query API](https://docs.intuition.systems/docs/reference/core-query-api): Look up graph operations, access requirements and responses
 - [Atom services API](https://docs.intuition.systems/docs/reference/atom-services-api): Process an input without persisting its output
-- [IID schemes](https://docs.intuition.systems/docs/reference/iid-schemes): Look up identifier namespaces and normalization examples
+- [IID schemes](https://docs.intuition.systems/docs/identifier/schemes): Look up identifier namespaces and normalization examples
 - [Predicates](https://docs.intuition.systems/docs/reference/predicates): Find a relationship by name and atom ID
 
 - [Packages by layer](https://docs.intuition.systems/docs/reference/packages): Inspect all 21 packages, their runtime graph, and public entry points
 - [SDK API reference](https://docs.intuition.systems/docs/reference/sdk): Read declarations generated from the pinned package source
-- [Contracts](https://docs.intuition.systems/docs/reference/contracts): Find contract responsibilities, deployment addresses, events, errors and audits
 - [Networks](https://docs.intuition.systems/docs/reference/networks): Look up chain IDs, RPC endpoints, explorers and the testnet faucet
 - [Compatibility](https://docs.intuition.systems/docs/reference/compatibility): Check the package, peer, contract, and Core compatibility boundaries
 - [Community](https://docs.intuition.systems/docs/community): Get help and connect with the Intuition community

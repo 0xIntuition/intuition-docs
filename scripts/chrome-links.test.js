@@ -58,8 +58,8 @@ test('footer preferences follow actual shipped routes and survive route removal'
     { name: 'AI Integration', href: '/docs/agents' },
   ]);
   assert.deepEqual(
-    getDeveloperLinks([...routes, '/docs/reference/contracts'])[2],
-    { name: 'Smart Contracts', href: '/docs/reference/contracts' },
+    getDeveloperLinks([...routes, '/docs/contracts'])[2],
+    { name: 'Smart Contracts', href: '/docs/contracts' },
   );
   assert.deepEqual(getDeveloperLinks(initialRoutes), initialLinks);
 });
@@ -87,13 +87,13 @@ test('footer recognizes native trailing-slash landings and preserves fallback pr
     { name: 'AI Integration', href: '/docs/agents' },
   ]);
   assert.deepEqual(
-    getDeveloperLinks([...routes, '/docs/reference/contracts/'])[2],
-    { name: 'Smart Contracts', href: '/docs/reference/contracts' },
+    getDeveloperLinks([...routes, '/docs/contracts/'])[2],
+    { name: 'Smart Contracts', href: '/docs/contracts' },
   );
   assert.deepEqual(getDeveloperLinks(routes.slice(0, 3)), initialLinks);
 });
 
-test('noscript links the eight launch section landings and required version/agent files', () => {
+test('noscript links the ten launch section landings and required version/agent files', () => {
   const source = fs.readFileSync(
     path.join(ROOT, 'src/pages/index.tsx'),
     'utf8',
@@ -109,6 +109,8 @@ test('noscript links the eight launch section landings and required version/agen
       '/docs/concepts',
       '/docs/build',
       '/docs/examples',
+      '/docs/contracts',
+      '/docs/identifier',
       '/docs/reference',
       '/docs/core',
       '/docs/community',
@@ -134,7 +136,7 @@ test('actual current tree drives five V2 footer links and top-level noscript cov
   assert.equal(links.filter(({ name }) => !name.endsWith(' (V1)')).length, 5);
   assert.deepEqual(links[2], {
     name: 'Smart Contracts',
-    href: '/docs/reference/contracts',
+    href: '/docs/contracts',
   });
   assert.deepEqual(links[3], initialLinks[3]);
   for (const { href } of links) assert.ok(allRoutes.has(href), href);

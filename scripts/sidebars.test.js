@@ -19,9 +19,9 @@ const rows = loadLaunchRoutes(
 
 // Adapted from #112's complete-document navigation check. The authored sidebar
 // now has a normative phase order and may not generate category index pages.
-test('authored navigation covers the exact 135 launch routes once in launch order', () => {
+test('authored navigation covers the exact 148 launch routes once in launch order', () => {
   assert.deepEqual(Object.keys(sidebars), ['docs']);
-  assert.equal(docs.length, 135);
+  assert.equal(docs.length, 148);
   assert.deepEqual(
     new Set(docs.map((doc) => doc.route)),
     new Set(rows.map((row) => row.route)),
@@ -39,6 +39,8 @@ test('only shipped section landings become category links', () => {
       'Concepts',
       'Build',
       'Examples',
+      'Smart contracts',
+      'Intuition Identifier',
       'Reference',
       'Intuition Core',
       'Community',
@@ -52,18 +54,23 @@ test('only shipped section landings become category links', () => {
       'concepts/index',
       'build/index',
       'examples/index',
+      'contracts/index',
+      'identifier/index',
       'reference/index',
       'core/index',
       'community/index',
     ],
   );
   const references = categories.find((item) => item.label === 'Reference');
-  for (const id of ['contracts', 'networks']) {
-    const category = references.items.find(
-      (item) => item.link?.id === `reference/${id}/index`,
-    );
-    assert.ok(category, `missing ${id} category landing`);
-  }
+  const networks = references.items.find(
+    (item) => item.link?.id === 'reference/networks/index',
+  );
+  assert.ok(networks, 'missing networks category landing');
+  const contracts = categories.find((item) => item.label === 'Smart contracts');
+  const periphery = contracts.items.find(
+    (item) => item.link?.id === 'contracts/periphery',
+  );
+  assert.deepEqual(periphery?.items, ['contracts/fee-proxy']);
   const collect = (items) =>
     items.flatMap((item) => {
       if (typeof item === 'string') return [item];

@@ -19,6 +19,8 @@ const TOP_LEVEL = new Set([
   'concepts',
   'build',
   'examples',
+  'contracts',
+  'identifier',
   'reference',
   'core',
   'community',
@@ -38,7 +40,7 @@ const READ_CLIENT_PAGES = new Set([
   'reference/sdk/api',
   'get-started/migrate-from-v1',
 ]);
-const PHASE_COUNTS = [3, 61, 95, 114, 135];
+const PHASE_COUNTS = [3, 61, 95, 114, 148];
 const SDK_API_WARNING = `This client calls the hosted V1 GraphQL API and is not a V2 read path; see [The SDK read client](${versions.current.routeBase}/build/read-with-sdk).`;
 const GRAPHQL_NOTE = `There is no V2 GraphQL endpoint yet; one is planned for Intuition Core. The V1 GraphQL API is documented in the [V1 docs](${versions.v1.routeBase}/graphql-api/overview).`;
 const IID_OPERATION = '/api/iids/{iid}/atoms';
@@ -161,7 +163,7 @@ function validateDocs(
     const expectedSuffix =
       sourceId === 'index' ? '' : sourceId.replace(/\/index$/, '');
     if (
-      !/^(?:index|(?:get-started|agents|concepts|build|examples|reference|core|community)\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*)\.mdx?$/.test(
+      !/^(?:index|(?:get-started|agents|concepts|build|examples|contracts|identifier|reference|core|community)\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*)\.mdx?$/.test(
         relativePath,
       )
     )
@@ -712,7 +714,7 @@ if (require.main === module) {
     const result = run(parseArguments(process.argv.slice(2)));
     if (result.errors.length) throw new Error(result.errors.join('\n'));
     console.log(
-      `V2 structure PASS: ${result.count} docs; 135 planned routes; ${result.initialized ? 'shipped route permanence checked' : 'pre-foundation main recognized'}.`,
+      `V2 structure PASS: ${result.count} docs; ${PHASE_COUNTS.at(-1)} planned routes; ${result.initialized ? 'shipped route permanence checked' : 'pre-foundation main recognized'}.`,
     );
   } catch (error) {
     console.error(error.message);

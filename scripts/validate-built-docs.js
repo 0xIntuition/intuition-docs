@@ -133,7 +133,7 @@ function validateDeveloperFooter(tree, shippedRoutes) {
     [
       'Smart Contracts',
       [
-        `${current}/reference/contracts`,
+        `${current}/contracts`,
         `${current}/reference/packages/protocol`,
       ],
       `${old}/intuition-smart-contracts`,
@@ -423,7 +423,7 @@ function assertMarkdown(
   }
   if (version.isDefault && phase >= 5) {
     const block = {
-      'reference/iid-schemes': 'iid-schemes',
+      'identifier/schemes': 'iid-schemes',
       'reference/predicates': 'predicates',
       'get-started/migrate-from-v1': 'version-equivalents',
     }[doc.id];
@@ -435,7 +435,7 @@ function assertMarkdown(
   if (version.isDefault && phase >= 4 && doc.id === 'examples/index') {
     errors.push(...assertExportedCards(markdown, source, BASE_URL));
   }
-  if (doc.id === 'reference/contracts/deployments' && version.isDefault) {
+  if (doc.id === 'contracts/deployments' && version.isDefault) {
     // The source validator checks this generated block against the isolated pinned package.
     const block = source?.body.match(
       /\{\/\* generated:start deployments \*\/\}([\s\S]*?)\{\/\* generated:end \*\/\}/,

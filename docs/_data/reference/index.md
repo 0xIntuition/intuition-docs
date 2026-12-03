@@ -43,17 +43,17 @@ Use the [SDK function reference](/docs/reference/sdk) to check a signature, its 
 
 ## Contracts and networks
 
-Choose a contract in the [contracts overview](/docs/reference/contracts). Look up the responsibilities of [MultiVault](/docs/reference/contracts/multivault), [FeeProxy](/docs/reference/contracts/fee-proxy) and [TrustBonding](/docs/reference/contracts/trust-bonding).
+The [Smart contracts](/docs/contracts) section documents every contract. Look up [MultiVault](/docs/contracts/multivault), [bonding curves](/docs/contracts/bonding-curves), [atom wallets](/docs/contracts/atom-wallets), [FeeProxy](/docs/contracts/fee-proxy), [TrustBonding](/docs/contracts/trust-bonding) and [emissions](/docs/contracts/emissions).
 
-[Governance](/docs/reference/contracts/governance) explains veTRUST vetoes, timelock execution, and retained multisig powers.
+[Governance](/docs/contracts/governance) explains veTRUST vetoes, timelock execution, and retained multisig powers.
 
-Before a write, check [Configuration and URI limits](/docs/reference/contracts/configuration), [Deployments](/docs/reference/contracts/deployments) and [Audits](/docs/reference/contracts/audits). To interpret a receipt or revert, use [Events and errors](/docs/reference/contracts/events-and-errors).
+Before a write, check [Configuration and URI limits](/docs/contracts/configuration), [Deployments](/docs/contracts/deployments) and [Audits](/docs/contracts/audits). To interpret a receipt or revert, use [Events and errors](/docs/contracts/events-and-errors).
 
 Find chain IDs, RPC URLs and explorers in [Networks](/docs/reference/networks). The [testnet faucet guide](/docs/reference/networks/faucet) explains how to request test tokens.
 
 ## Catalogs, compatibility and glossary
 
-- [IID scheme catalog](/docs/reference/iid-schemes) lists identifier schemes and examples of canonical input.
+- [IID scheme catalog](/docs/identifier/schemes) lists identifier schemes and examples of canonical input. The [Intuition Identifier](/docs/identifier) section covers the rest of the specification, including [entity types and ladders](/docs/identifier/entity-types).
 - [Predicate catalog](/docs/reference/predicates) lists relationship names and the atom IDs used as predicates.
 - [Compatibility](/docs/reference/compatibility) matches packages and their required peers to the documented sources.
 - [Glossary](/docs/reference/glossary) defines terms used in the protocol, packages and Core.

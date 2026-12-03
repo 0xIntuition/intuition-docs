@@ -220,7 +220,15 @@ const IID_PAGES = new Set([
   'concepts/representation-profiles',
   'concepts/iid-registry',
   'concepts/same-as',
-  'reference/iid-schemes',
+  'identifier/index',
+  'identifier/grammar',
+  'identifier/identity-classes',
+  'identifier/normalization',
+  'identifier/gen1',
+  'identifier/schemes',
+  'identifier/entity-types',
+  'identifier/conformance',
+  'identifier/governance',
 ]);
 function validateIdentifier(doc, page, identifier, mismatch, fail) {
   if (IID_PAGES.has(doc.id)) {

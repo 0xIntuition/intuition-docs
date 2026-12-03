@@ -52,6 +52,12 @@ export default function Home(): ReactNode {
                 <a href="/docs/examples">Browse worked examples</a>
               </li>
               <li>
+                <a href="/docs/contracts">Explore the smart contracts</a>
+              </li>
+              <li>
+                <a href="/docs/identifier">Read the Intuition Identifier</a>
+              </li>
+              <li>
                 <a href="/docs/reference">Look up a reference</a>
               </li>
               <li>

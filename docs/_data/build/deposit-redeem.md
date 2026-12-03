@@ -80,7 +80,7 @@ For a read-only estimate, use `multivaultQuoteRedeemPlan` from the same entry po
 
 ## Check the result
 
-Save the original hash and wait for a matching successful receipt. Inspect the selected MultiVault’s `Deposited` or `Redeemed` event for the sender, receiver or account, term, curve, input quantity and actual output. The actual output must meet the reviewed floor. Read `getShares(account, termId, curveId)` again for the current position. Use the event’s post-operation balance for the balance at the instant of that operation. [Events and errors](/docs/reference/contracts/events-and-errors)
+Save the original hash and wait for a matching successful receipt. Inspect the selected MultiVault’s `Deposited` or `Redeemed` event for the sender, receiver or account, term, curve, input quantity and actual output. The actual output must meet the reviewed floor. Read `getShares(account, termId, curveId)` again for the current position. Use the event’s post-operation balance for the balance at the instant of that operation. [Events and errors](/docs/contracts/events-and-errors)
 
 ## Troubleshooting
 

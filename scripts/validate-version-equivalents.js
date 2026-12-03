@@ -42,35 +42,40 @@ const SEEDS = [
     v1: 'intuition-concepts/economics/fees-and-rewards',
     v2: 'concepts/fees-and-rewards',
   },
-  { v1: 'intuition-smart-contracts/overview', v2: 'reference/contracts/index' },
+  { v1: 'intuition-smart-contracts/overview', v2: 'contracts/index' },
   {
     v1: 'intuition-smart-contracts/multivault',
-    v2: 'reference/contracts/multivault',
+    v2: 'contracts/multivault',
   },
   {
     v1: 'intuition-smart-contracts/fee-proxy',
-    v2: 'reference/contracts/fee-proxy',
+    v2: 'contracts/fee-proxy',
   },
   {
     v1: 'intuition-smart-contracts/trust-bonding',
-    v2: 'reference/contracts/trust-bonding',
+    v2: 'contracts/trust-bonding',
   },
   {
     v1: 'intuition-smart-contracts/configuration',
-    v2: 'reference/contracts/configuration',
+    v2: 'contracts/configuration',
   },
   {
     v1: 'intuition-smart-contracts/deployments',
-    v2: 'reference/contracts/deployments',
+    v2: 'contracts/deployments',
   },
   {
     v1: 'protocol/events/atom-events',
-    v2: 'reference/contracts/events-and-errors',
+    v2: 'contracts/events-and-errors',
   },
   {
     v1: 'intuition-smart-contracts/audit-reports',
-    v2: 'reference/contracts/audits',
+    v2: 'contracts/audits',
   },
+  {
+    v1: 'protocol/api-reference/wrapped-trust/overview',
+    v2: 'contracts/trust-token',
+  },
+  { v1: 'intuition-concepts/economics/tokenomics', v2: 'contracts/emissions' },
   { v1: 'intuition-network/network', v2: 'reference/networks/index' },
   { v1: 'quick-start/testnet-faucet', v2: 'reference/networks/faucet' },
   { v1: 'intuition-network/rpc', v2: 'build/connect' },

@@ -270,7 +270,7 @@ test('AC-10 validates actual footer links against shipped routes in both version
       ).join('\n'),
       /Developers footer must use shipped/,
     );
-    const contractsRoutes = [...phase2Routes, `${v2}/reference/contracts/`];
+    const contractsRoutes = [...phase2Routes, `${v2}/contracts/`];
     assert.match(
       assertDocHtml(html, { ...options, shippedRoutes: contractsRoutes }).join(
         '\n',
@@ -278,7 +278,7 @@ test('AC-10 validates actual footer links against shipped routes in both version
       /Developers footer must use shipped/,
     );
     const contractsLinks = phase2Links.map((link, index) =>
-      index === 2 ? ['Smart Contracts', `${v2}/reference/contracts`] : link,
+      index === 2 ? ['Smart Contracts', `${v2}/contracts`] : link,
     );
     assert.deepEqual(
       assertDocHtml(
@@ -526,8 +526,8 @@ test('built checker validates exact Markdown metadata, all deployment addresses 
   const yaml = require('js-yaml');
   const pkg = '@0xintuition/deployments';
   const doc = {
-    id: 'reference/contracts/deployments',
-    path: '/docs/reference/contracts/deployments',
+    id: 'contracts/deployments',
+    path: '/docs/contracts/deployments',
   };
   const native = {
     ...doc,

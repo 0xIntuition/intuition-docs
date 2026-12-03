@@ -223,7 +223,7 @@ Create an atom on a selected MultiVault deployment and use its receipt to verify
 
 ## Before you start
 
-Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/install) and the [first on-chain write](https://docs.intuition.systems/docs/get-started/first-write) for an interactive testnet setup. Use a funded signing account, a public client and a wallet client configured for the same chain. Resolve MultiVault with `getMultiVaultAddressFromChainId` from `@0xintuition/deployments` or supply your compatible local deployment. Check the selected address and chain against your deployment record. [Contract deployments](https://docs.intuition.systems/docs/reference/contracts/deployments)
+Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/install) and the [first on-chain write](https://docs.intuition.systems/docs/get-started/first-write) for an interactive testnet setup. Use a funded signing account, a public client and a wallet client configured for the same chain. Resolve MultiVault with `getMultiVaultAddressFromChainId` from `@0xintuition/deployments` or supply your compatible local deployment. Check the selected address and chain against your deployment record. [Contract deployments](https://docs.intuition.systems/docs/contracts/deployments)
 
 [... see full docs for complete content]
 
@@ -328,7 +328,7 @@ Route an atom creation or deposit through an affiliate’s FeeProxy and verify e
 
 ## Before you start
 
-Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/install) and [Create atoms](https://docs.intuition.systems/docs/build/create-atoms). Identify the **FeeProxy** and its **MultiVault** on the same chain. Resolve the canonical FeeProxy with `getFeeProxyAddressFromChainId` from `@0xintuition/periphery`, or supply the verified address of a compatible local deployment. The swap-and-bridge router has a separate address and interface. Use the same public client for both read configurations. The builders verify that the proxy’s `multiVault()` points at the supplied MultiVault. [Contract deployments](https://docs.intuition.systems/docs/reference/contracts/deployments) · [FeeProxy reference](https://docs.intuition.systems/docs/reference/contracts/fee-proxy)
+Follow [Install and pin the packages](https://docs.intuition.systems/docs/build/install) and [Create atoms](https://docs.intuition.systems/docs/build/create-atoms). Identify the **FeeProxy** and its **MultiVault** on the same chain. Resolve the canonical FeeProxy with `getFeeProxyAddressFromChainId` from `@0xintuition/periphery`, or supply the verified address of a compatible local deployment. The swap-and-bridge router has a separate address and interface. Use the same public client for both read configurations. The builders verify that the proxy’s `multiVault()` points at the supplied MultiVault. [Contract deployments](https://docs.intuition.systems/docs/contracts/deployments) · [FeeProxy reference](https://docs.intuition.systems/docs/contracts/fee-proxy)
 
 ## Steps
 
@@ -1057,6 +1057,255 @@ A vault holds assets against a particular term under a particular bonding curve.
 [... see full docs for complete content]
 
 ---
+title: "Atom wallets"
+description: "Find an atom's smart account, collect the deposit fees it earns, and learn the four ways AtomWarden hands over ownership."
+source: "https://docs.intuition.systems/docs/contracts/atom-wallets"
+---
+
+# Atom wallets
+
+Every atom has its own smart account, an **atom wallet**. Deposits into an atom's vaults pay a small fee to that wallet. Whoever owns the wallet collects those fees and can use the wallet as an ERC-4337 account. An atom that names you, such as your address atom, can become yours.
+
+Three contracts work together. `AtomWalletFactory` deploys wallets at deterministic addresses. `AtomWallet` is the account itself. `AtomWarden` decides who may claim ownership of an unclaimed wallet.
+
+## Find an atom's wallet
+
+[... see full docs for complete content]
+
+---
+title: "Audits"
+description: "Find the audit reports, scope and reviewed revisions for the Intuition contracts."
+source: "https://docs.intuition.systems/docs/contracts/audits"
+---
+
+# Audits
+
+Use the report that covers the component and revision you are evaluating. Each report below is linked from a pinned commit of the contract repository. The revisions examined by the auditors are listed separately.
+
+| Review | Scope and reviewed revision |
+| --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "Bonding curves"
+description: "Look up the registered bonding curves, their pricing formulas, the default curve and the extra steps a dynamic-fee curve needs."
+source: "https://docs.intuition.systems/docs/contracts/bonding-curves"
+---
+
+# Bonding curves
+
+Every term has one vault per registered bonding curve. A curve is a pricing contract. It converts assets to shares and back for one vault, given that vault's total shares and total assets. MultiVault holds the principal, and the curve only does the math. The [bonding curves concept](https://docs.intuition.systems/docs/concepts/bonding-curves) explains why the choice of curve matters. This page lists the contracts.
+
+## The registry
+
+`BondingCurveRegistry` maps curve IDs to curve contracts and forwards every price calculation to the right one. It holds no economic state.
+
+| Behavior | Detail |
+| --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "Configuration and URI limits"
+description: "Read the active MultiVault creation costs, fee rates, minimums and byte limits for an atom and its context URIs."
+source: "https://docs.intuition.systems/docs/contracts/configuration"
+---
+
+# Configuration and URI limits
+
+Read configuration from the intended MultiVault on the intended chain. A quote based on an earlier block can change before creation.
+
+| Getter | What to read |
+| --- | --- |
+| `getGeneralConfig()` | `atomDataMaxLength` limits the atom payload in bytes. `minDeposit` is a native asset amount and `minShare` is the share seed for vault creation. `feeDenominator` is the denominator for configured fee rates. |
+| `getAtomConfig()` | `atomCreationProtocolFee` is the flat creation fee in native wei. `atomWalletDepositFee` is a rate applied to deposits. |
+
+[... see full docs for complete content]
+
+---
+title: "Deployments"
+description: "Look up the pinned core, periphery, bridge asset and multicall addresses by chain ID."
+source: "https://docs.intuition.systems/docs/contracts/deployments"
+---
+
+# Deployments
+
+Use the chain ID and contract name together when selecting an address. For an asset-specific hub or spoke, also match the asset. The table contains the address maps exported by the pinned deployments package.
+
+| Chain ID | Network | RPC | Explorer |
+| --- | --- | --- | --- |
+| 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
+| 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
+
+[... see full docs for complete content]
+
+---
+title: "Emissions"
+description: "Compute any epoch's TRUST emissions and follow new supply from the Base mint to a bonder's claim and back."
+source: "https://docs.intuition.systems/docs/contracts/emissions"
+---
+
+# Emissions
+
+New TRUST is minted on Base once per two-week epoch, bridged to Intuition and paid to bonders who claim rewards. Two controllers share the same schedule. `BaseEmissionsController` mints on Base. `SatelliteEmissionsController` holds the bridged rewards on Intuition and pays out claims made through TrustBonding.
+
+## The schedule
+
+| Parameter | Value |
+| --- | --- |
+| Start | Unix time 1,762,268,400, which is November 4, 2025 at 15:00 UTC |
+| Epoch length | 1,209,600 seconds (14 days) |
+| Emissions per epoch, epochs 0–25 | 75,000,000 ÷ 26 ≈ 2,884,615.38 TRUST |
+
+[... see full docs for complete content]
+
+---
+title: "Events and errors"
+description: "Identify term and vault events in receipts and choose the ABI that can decode a contract error."
+source: "https://docs.intuition.systems/docs/contracts/events-and-errors"
+---
+
+# Events and errors
+
+Filter receipt logs by the emitting contract address before decoding them. Indexed fields can be filtered as topics. The remaining fields come from the log data. For example, a FeeProxy deposit can produce both a MultiVault deposit event and a FeeProxy routing event in one receipt.
+
+## Decode events
+
+The fields in each row are in ABI order. For these events the indexed fields come first.
+
+| Contract and event | Indexed fields, in order | Data fields, in order |
+| --- | --- | --- |
+| MultiVault `AtomCreated` | `creator`, `termId` | `atomData`, `atomWallet` |
+
+[... see full docs for complete content]
+
+---
+title: "FeeProxy"
+description: "Register as an affiliate, set a fee on routed MultiVault deposits and creations, and trace approvals, payouts, refunds and stats."
+source: "https://docs.intuition.systems/docs/contracts/fee-proxy"
+---
+
+# FeeProxy
+
+FeeProxy lets anyone who brings activity to Intuition earn a fee on it. A wallet, app, agent or community registers once as an **affiliate** and chooses its fees. Its users then send deposits and atom or triple creations through FeeProxy, naming the affiliate. FeeProxy takes the disclosed fee, pays it to the affiliate in the same transaction and forwards the rest to MultiVault.
+
+| Network | FeeProxy address |
+| --- | --- |
+| Intuition mainnet, chain 1155 | `0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55` |
+| Intuition testnet, chain 13579 | `0x847801465DcB17811089107c0051c49E0135F6B8` |
+
+## Become an affiliate
+
+[... see full docs for complete content]
+
+---
+title: "Governance"
+description: "Understand veTRUST vetoes, timelock execution, and the limits of governance on Intuition mainnet."
+source: "https://docs.intuition.systems/docs/contracts/governance"
+---
+
+# Governance
+
+This reference carries forward the governance configuration documented in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/governance.md). Governance addresses and role assignments are separate from the pinned SDK deployment maps. Check the proposal and current contract settings before submitting a transaction.
+
+Contract upgrades and configuration changes on Intuition Mainnet go through two timelocks: the Upgrades TimelockController and the Parameters TimelockController. A governance DAO holds the executor role on both, and veTRUST holders can veto any change the DAO would execute.
+
+The model is optimistic. The admin multisig proposes a change, and the change can execute unless veTRUST holders veto it.
+
+[... see full docs for complete content]
+
+---
+title: "Smart contracts"
+description: "Map every Intuition contract, from MultiVault and the curves to TRUST, bonding, emissions, FeeProxy and governance."
+source: "https://docs.intuition.systems/docs/contracts"
+---
+
+# Smart contracts
+
+Intuition's contracts are spread across two chains. The knowledge graph lives on **Intuition mainnet** (chain 1155), an L3 whose gas token is TRUST. There, MultiVault records atoms and triples and holds the stake behind them. The TRUST token and its supply schedule live on **Base** (chain 8453). A bridge connects the two chains, and governance controls upgrades and parameters on each.
+
+Everything here is open to integrate with. You can create and stake through MultiVault, earn fees as an atom wallet owner or as a FeeProxy affiliate, and lock TRUST for rewards and veto weight.
+
+[... see full docs for complete content]
+
+---
+title: "MultiVault"
+description: "Create atoms and triples, deposit and redeem across curves, approve delegates, batch calls and trace every fee MultiVault charges."
+source: "https://docs.intuition.systems/docs/contracts/multivault"
+---
+
+# MultiVault
+
+MultiVault is the core of the protocol. It stores every atom and triple, holds the native TRUST behind every vault and mints and burns vault shares. On Intuition mainnet it lives at `0x6E35cF57A41fA15eA0EaE9C33e751b01A784Fe7e`. The [vaults concept](https://docs.intuition.systems/docs/concepts/vaults) explains the model. This page lists the contract surface.
+
+## Terms and their IDs
+
+A **term** is an atom or a triple. Its ID is a `bytes32` computed from its content, so anyone can calculate it before it exists.
+
+| Term | ID |
+| --- | --- |
+| Atom | `keccak256(abi.encodePacked(ATOM_SALT, keccak256(data)))`. Read it with `calculateAtomId(data)`. |
+
+[... see full docs for complete content]
+
+---
+title: "Periphery contracts"
+description: "Find the contracts around the core protocol: affiliate fee routing, the TRUST bridge, swap-and-bridge and emissions automation."
+source: "https://docs.intuition.systems/docs/contracts/periphery"
+---
+
+# Periphery contracts
+
+Periphery contracts sit around MultiVault and the emissions system. Most of them let you build on the protocol without changing it. FeeProxy is the one most integrators will use. It lets anyone who routes deposits and creations into Intuition **earn an affiliate fee** on that flow.
+
+| Contract | Chain | Status | What it does |
+| --- | --- | --- | --- |
+| [FeeProxy](https://docs.intuition.systems/docs/contracts/fee-proxy) | Intuition mainnet and testnet | Live | Charges a registered affiliate's fee on deposits and creations, then forwards the rest to MultiVault |
+
+[... see full docs for complete content]
+
+---
+title: "TrustBonding"
+description: "Lock WTRUST for veTRUST, compute each epoch's reward from voting power and utilization, and claim it in time."
+source: "https://docs.intuition.systems/docs/contracts/trust-bonding"
+---
+
+# TrustBonding
+
+TrustBonding is where TRUST holders commit to the protocol. You lock WTRUST for a chosen period and receive **veTRUST**, a non-transferable, time-weighted voting balance. Each epoch, veTRUST earns a share of the newly [emitted TRUST](https://docs.intuition.systems/docs/contracts/emissions). Rewards are paid in native TRUST. On Intuition mainnet, TrustBonding lives at `0x635bBD1367B66E7B16a21D6E5A63C812fFC00617`.
+
+## Lock and withdraw
+
+TrustBonding is built on Curve's VotingEscrow. A lock's voting power starts at the locked amount scaled by the remaining time, then declines linearly toward zero as the unlock time approaches.
+
+| Function | Notes |
+| --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "TRUST token"
+description: "Tell the three forms of TRUST apart: the ERC-20 on Base, native gas on Intuition, and WTRUST for bonding."
+source: "https://docs.intuition.systems/docs/contracts/trust-token"
+---
+
+# TRUST token
+
+TRUST exists in three forms. They represent the same asset at different points in its journey.
+
+| Form | Chain | Address | Used for |
+| --- | --- | --- | --- |
+| **TRUST** (ERC-20) | Base, chain 8453 | `0x6cd905dF2Ed214b22e0d48FF17CD4200C1C6d8A3` | Holding, trading and bridging. New supply is minted here. |
+| **Native TRUST** | Intuition mainnet, chain 1155 | — | Gas, and every MultiVault deposit, creation and fee. |
+| **WTRUST** (ERC-20) | Intuition mainnet, chain 1155 | `0x81cFb09cb44f7184Ad934C09F82000701A4bF672` | Locking in TrustBonding, and anywhere an allowance is needed. |
+
+## TRUST on Base
+
+[... see full docs for complete content]
+
+---
 title: "Architecture"
 description: "Trace a chain event through the event store, graph projections and processing workers to the Query API."
 last_updated: "2026-11-17T15:14:53-08:00"
@@ -1551,6 +1800,153 @@ The documented package release is published and stable. Install the exact versio
 [... see full docs for complete content]
 
 ---
+title: "Conformance and test vectors"
+description: "Choose a conformance class, run the 170 published test vectors against your implementation and know what the version number promises."
+source: "https://docs.intuition.systems/docs/identifier/conformance"
+---
+
+# Conformance and test vectors
+
+You can implement the specification in any language. Decide which conformance class you need, implement the matching chapters and check your code against the published test vectors. A conforming implementation must produce byte-identical results to every other one, because that is the property the whole specification exists to guarantee. [IID spec §1.3](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/01-conformance.md#13-conformance-classes)
+
+## Conformance classes
+
+| Class | What it does | Implements |
+| --- | --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "Entity types and identity ladders"
+description: "Look up the ratified entity types, what each one identifies and the ordered ladder of identifiers it mints from."
+source: "https://docs.intuition.systems/docs/identifier/entity-types"
+---
+
+# Entity types and identity ladders
+
+An identity ladder tells you which identifier to mint for a kind of thing. Each entity type declares one ladder: an ordered list of rungs, strongest first. You mint from the highest rung whose facts you have and that produces a valid value. The registry ratifies 36 entity types. [IID spec §5.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md#51-definition)
+
+## Select an identifier
+
+Walk the rungs in order and stop at the first one that fires. [IID spec §5.2](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/05-identity-ladders.md#52-selection-algorithm)
+
+[... see full docs for complete content]
+
+---
+title: "The gen1 scheme"
+description: "Derive a Class C identifier from a recipe's normalized fields, reproduce the published hash and read what it does and does not identify."
+source: "https://docs.intuition.systems/docs/identifier/gen1"
+---
+
+# The gen1 scheme
+
+`gen1` produces an identifier when no registry or natural key covers a thing. It hashes a small, fixed set of facts chosen by an entity type's recipe. **A `gen1` identifier does not identify an entity. It identifies the facts it was derived from.** Two films called *Inception* from 2010 would receive the same `gen1` IID, and that is intended. [IID spec §6.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/06-gen1.md#61-purpose-and-honest-framing)
+
+## Value format
+
+A `gen1` IID looks like `int:gen1:movie:r4:fb681afe7d438cad73ae90a70f1cc55a`.
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "Governance and contributing"
+description: "Propose a scheme or ladder change, report an ambiguity, and learn how the freeze rule keeps every minted identifier stable."
+source: "https://docs.intuition.systems/docs/identifier/governance"
+---
+
+# Governance and contributing
+
+The Intuition Identifier is an open, MIT-licensed specification shaped by the people who implement it. Anyone can report a defect, propose a scheme or change a ladder. One thing is closed to change: a ratified canonicalization rule. Improvements are always additive, so an identifier minted today still means the same thing in every future version. [Governance](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/GOVERNANCE.md)
+
+## The freeze rule
+
+[... see full docs for complete content]
+
+---
+title: "Grammar and comparison"
+description: "Parse an IID on its first two colons, validate its shape, scheme and canonical value, and compare identifiers byte for byte."
+source: "https://docs.intuition.systems/docs/identifier/grammar"
+---
+
+# Grammar and comparison
+
+Every IID has the form `int:<scheme>:<value>`. This page lists the syntax, the parsing rule that implementations most often get wrong and the three checks that make an identifier valid. The grammar is frozen permanently: it will never change within this specification. [IID spec §1.5.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/01-conformance.md#151-stability-guarantees)
+
+## Syntax
+
+[IID spec §2.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/02-grammar.md#21-syntax)
+
+| Rule | Requirement |
+| --- | --- |
+| Prefix | Exactly `int:`, case-sensitive. `INT:` and `Int:` are not IIDs. |
+| Scheme | 1–32 lowercase ASCII letters, digits or hyphens, and registered in the [scheme catalog](https://docs.intuition.systems/docs/identifier/schemes). |
+| Value | 1–220 visible ASCII characters (`0x21`–`0x7E`). No spaces. |
+
+[... see full docs for complete content]
+
+---
+title: "Identity classes and openness tiers"
+description: "Tell registry-assigned, intrinsic and derived identifiers apart, rank them in a ladder and show their strength to users."
+source: "https://docs.intuition.systems/docs/identifier/identity-classes"
+---
+
+# Identity classes and openness tiers
+
+Not every identifier is equally strong. An ISBN is unique because a registration agency guarantees it. A hash of a band's name is shared by every band with that name. The specification makes this difference explicit by assigning every scheme to exactly one **identity class**. The class belongs to the scheme, so every IID in a scheme has the same class, and anyone reading `int:gen1:…` can see that it is a weak claim. [IID spec §3.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/03-identity-classes.md#31-why-identifiers-are-classified)
+
+## The three classes
+
+| Class | Source of identity | Uniqueness | Schemes |
+| --- | --- | --- | --- |
+
+[... see full docs for complete content]
+
+---
+title: "Intuition Identifier"
+description: "Learn what the Intuition Identifier specification defines, how its parts fit together, and where to start implementing or contributing."
+source: "https://docs.intuition.systems/docs/identifier"
+---
+
+# Intuition Identifier
+
+The Intuition Identifier (IID) is an identifier you **compute** rather than **request**. Take the facts you have about a thing, run them through the published procedure and you get a string such as `int:isbn:9780684832722`. Anyone else with the same facts gets the same string, without a registry to ask and without coordinating with you. The specification states the requirement directly: two independent actors working from the same facts must derive byte-identical identifiers. [IID spec §0.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/00-overview.md#01-purpose)
+
+[... see full docs for complete content]
+
+---
+title: "NORM-1 normalization"
+description: "Apply the frozen five-step NORM-1 algorithm to text before hashing, and learn what it deliberately leaves unchanged."
+source: "https://docs.intuition.systems/docs/identifier/normalization"
+---
+
+# NORM-1 normalization
+
+NORM-1 turns free text into one deterministic spelling so that independent implementations hash the same bytes. It applies to every text value in a [`gen1`](https://docs.intuition.systems/docs/identifier/gen1) recipe, and to the handle in the weak form of the `acct` scheme. It is never applied to the values of Class A or Class B schemes, which have their own canonicalization rules. [IID spec §4.1](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/04-normalization.md#41-purpose)
+
+## The algorithm
+
+Apply the five steps in this order. **The step order is frozen.** A change to any step would ship as a new algorithm, NORM-2, together with a new derivation scheme, `gen2`. [IID spec §4.2](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/spec/04-normalization.md#42-the-algorithm)
+
+[... see full docs for complete content]
+
+---
+title: "IID scheme catalog"
+description: "Look up canonical IID schemes, validation classes and normalization examples, plus the additional schemes in the published package."
+source: "https://docs.intuition.systems/docs/identifier/schemes"
+---
+
+# IID scheme catalog
+
+An IID scheme tells you what a value identifies and which spellings count as the same identifier. For example, the Wikidata scheme accepts `q42` and returns `int:wd:Q42`. It rejects `Q042` because leading zeros are invalid. A successful check gives you a name you can compare byte for byte. To establish that this Wikidata item describes the person in your catalog, you still need evidence connecting the two records. [Wikidata scheme and examples](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/wd.md#test-vectors)
+
+## Read a scheme row
+
+[... see full docs for complete content]
+
+---
 title: "Intuition developer docs"
 description: "Build shared identities and relationships, prepare protocol actions, and query a Core node with the V2 packages."
 last_updated: "2026-12-02T13:59:08-08:00"
@@ -1616,175 +2012,6 @@ Use exact package versions and public entry points listed in the [manifest](http
 [... see full docs for complete content]
 
 ---
-title: "Audits"
-description: "Find the audit reports, scope and reviewed revisions for the Intuition contracts."
-last_updated: "2026-11-17T11:48:21-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/audits"
----
-
-# Audits
-
-Use the report that covers the component and revision you are evaluating. Each report below is linked from the same pinned contract source tree as this reference. The revisions examined by the auditors are listed separately.
-
-| Review | Scope and reviewed revision |
-| --- | --- |
-| [Diligence — TRUST Token, Bonding and Emissions (PDF)](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/audits/Diligence-Audit-Report-1.pdf) | September 2025. The TRUST token, TrustBonding and the Base, Core and Satellite emissions controllers in the core contracts repository at `8b1a8f5a3dc6ad8365c73f4cec46fcd08c38bcca`. Section 2 lists files reviewed and files consulted for context. |
-
-[... see full docs for complete content]
-
----
-title: "Configuration and URI limits"
-description: "Read the active MultiVault creation costs, fee rates, minimums and byte limits for an atom and its context URIs."
-last_updated: "2026-11-17T11:48:21-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/configuration"
----
-
-# Configuration and URI limits
-
-Read configuration from the intended MultiVault on the intended chain. A quote based on an earlier block can change before creation.
-
-| Getter | What to read |
-| --- | --- |
-| `getGeneralConfig()` | `atomDataMaxLength` limits the atom payload in bytes. `minDeposit` is a native asset amount and `minShare` is the share seed for vault creation. `feeDenominator` is the denominator for configured fee rates. |
-| `getAtomConfig()` | `atomCreationProtocolFee` is the flat creation fee in native wei. `atomWalletDepositFee` is a rate applied to deposits. |
-
-[... see full docs for complete content]
-
----
-title: "Deployments"
-description: "Look up the pinned core, periphery, bridge asset and multicall addresses by chain ID."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/deployments"
----
-
-# Deployments
-
-Use the chain ID and contract name together when selecting an address. For an asset-specific hub or spoke, also match the asset. The table contains the address maps exported by the pinned deployments package.
-
-| Chain ID | Network |
-| --- | --- |
-| 1155 | Intuition mainnet |
-| 13579 | Intuition testnet |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets |
-| 84532 | Base Sepolia, for associated testnet contracts |
-
-## Contract addresses
-
-| Chain ID | Contract | Asset | Address |
-
-[... see full docs for complete content]
-
----
-title: "Events and errors"
-description: "Identify term and vault events in receipts and choose the ABI that can decode a contract error."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/events-and-errors"
----
-
-# Events and errors
-
-Filter receipt logs by the emitting contract address before decoding them. Indexed fields can be filtered as topics. The remaining fields come from the log data. For example, a FeeProxy deposit can produce both a MultiVault deposit event and a FeeProxy routing event in one receipt.
-
-## Decode events
-
-The fields in each row are in ABI order. For these events the indexed fields come first.
-
-| Contract and event | Indexed fields, in order | Data fields, in order |
-| --- | --- | --- |
-| MultiVault `AtomCreated` | `creator`, `termId` | `atomData`, `atomWallet` |
-
-[... see full docs for complete content]
-
----
-title: "FeeProxy"
-description: "Trace the affiliate fee, forwarded amount, permissions and refund for a routed MultiVault call."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/fee-proxy"
----
-
-# FeeProxy
-
-FeeProxy lets an affiliate charge a disclosed fee on a MultiVault deposit or creation. The Solidity contract ships in the core contracts artifact. The V2 periphery library provides FeeProxy helpers, and the SDK builds higher-level plans.
-
-## Quote a route
-
-`affiliateConfig(affiliate)` exposes the fee recipient and separate deposit and creation rates. `previewDepositFee(affiliate, grossAssets)` and `previewCreationFee(affiliate, grossAssets)` each return the affiliate fee and the assets available to forward. The fee equals `floor(grossAssets × bps / 10,000) + fixedFee`, in native wei.
-
-[... see full docs for complete content]
-
----
-title: "Governance"
-description: "Understand veTRUST vetoes, timelock execution, and the limits of governance on Intuition mainnet."
-source: "https://docs.intuition.systems/docs/reference/contracts/governance"
----
-
-# Governance
-
-This reference carries forward the governance configuration documented in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/governance.md). Governance addresses and role assignments are separate from the pinned SDK deployment maps. Check the proposal and current contract settings before submitting a transaction.
-
-Contract upgrades and configuration changes on Intuition Mainnet go through two timelocks: the Upgrades TimelockController and the Parameters TimelockController. A governance DAO holds the executor role on both, and veTRUST holders can veto any change the DAO would execute.
-
-The model is optimistic. The admin multisig proposes a change, and the change can execute unless veTRUST holders veto it.
-
-[... see full docs for complete content]
-
----
-title: "Contracts"
-description: "Choose the contract for term creation, vault positions, affiliate fees, bonding, or wrapping native TRUST."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts"
----
-
-# Contracts
-
-MultiVault records terms and manages vault positions. Applications can call it directly or route supported operations through FeeProxy. Bonding TRUST for epoch rewards uses a separate contract.
-
-| Contract | When to use it |
-| --- | --- |
-| [MultiVault](https://docs.intuition.systems/docs/reference/contracts/multivault) | Create atoms from bytes and triples from existing term IDs. Deposit native assets or redeem shares in the vault identified by a term and a curve. |
-| [FeeProxy](https://docs.intuition.systems/docs/reference/contracts/fee-proxy) | Attribute a deposit or creation to a registered affiliate, pay the affiliate's fee, and forward the remaining assets to MultiVault. |
-
-[... see full docs for complete content]
-
----
-title: "MultiVault"
-description: "Look up term creation, deposit and redemption methods, then encode a deposit with the V2 protocol package."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/multivault"
----
-
-# MultiVault
-
-An atom's input is a byte string. Its `termId` is the 32-byte ID derived from those bytes. A triple combines three existing term IDs in subject, predicate, object order. Vault operations take both a term ID and a curve ID, so keep both when displaying a balance.
-
-## Create and look up terms
-
-| Function | Inputs and result |
-| --- | --- |
-| `calculateAtomId(data)`, `isTermCreated(termId)` | Derive an ID, then check whether that term already exists. Calculating an ID requires no registration. |
-
-[... see full docs for complete content]
-
----
-title: "TrustBonding"
-description: "Distinguish locked principal, time-weighted voting power and the rewards claimable for the previous epoch."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/contracts/trust-bonding"
----
-
-# TrustBonding
-
-## Governance voting power
-
-On Intuition mainnet, veTRUST also gives holders veto weight in [governance](https://docs.intuition.systems/docs/reference/contracts/governance). The weight is the holder's balance at the proposal snapshot, one second before creation. Adding a lock later does not change that proposal's weight. A veto blocks the DAO execution path; the admin multisig retains direct timelock execution.
-
-TrustBonding locks a token balance for a chosen duration. The principal stays locked while its voting power declines toward zero as the unlock time approaches. Rewards use epoch-end voting power and protocol activity.
-
-## Lock and withdraw
-
-[... see full docs for complete content]
-
----
 title: "Core Query API"
 description: "Look up the methods, paths, credentials and response shapes exposed by a self-hosted Core Query API."
 last_updated: "2026-11-17T14:54:07-08:00"
@@ -1815,21 +2042,6 @@ A recording can have an IID that names it, an atom ID that identifies its stored
 | Term | Meaning |
 | --- | --- |
 | [Atom](https://docs.intuition.systems/docs/concepts/atoms) | A unit of graph data with its own ID. A catalog can make the recording and the artist separate atoms so other entries can refer to each one. |
-
-[... see full docs for complete content]
-
----
-title: "IID scheme catalog"
-description: "Look up canonical IID schemes, validation classes and normalization examples, plus the additional schemes in the published package."
-last_updated: "2026-12-02T13:59:08-08:00"
-source: "https://docs.intuition.systems/docs/reference/iid-schemes"
----
-
-# IID scheme catalog
-
-An IID scheme tells you what a value identifies and which spellings count as the same identifier. For example, the Wikidata scheme accepts `q42` and returns `int:wd:Q42`. It rejects `Q042` because leading zeros are invalid. A successful check gives you a name you can compare byte for byte. To establish that this Wikidata item describes the person in your catalog, you still need evidence connecting the two records. [Wikidata scheme and examples](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/schemes/wd.md#test-vectors)
-
-## Read a scheme row
 
 [... see full docs for complete content]
 

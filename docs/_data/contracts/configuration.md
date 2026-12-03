@@ -18,6 +18,28 @@ Read configuration from the intended MultiVault on the intended chain. A quote b
 | `getVaultFees()` | Returns `entryFee`, `exitFee`, and `protocolFee` as numerators over `feeDenominator`. |
 | `getBondingCurveConfig()` | Returns the curve registry and `defaultCurveId`. |
 
+## Mainnet values
+
+These values were read from MultiVault on Intuition mainnet at block 12,026,592. The Parameters TimelockController can change any of them, so read the getters before you rely on a value. Rates are out of `feeDenominator`, which is 10,000.
+
+| Setting | Value |
+| --- | --- |
+| `getAtomCost()` | 100,000,000,001,000,000 wei, about 0.1 TRUST: a 0.1 TRUST creation fee plus a `minShare` seed of 10^6 wei |
+| `getTripleCost()` | 100,000,000,002,000,000 wei, about 0.1 TRUST: a 0.1 TRUST creation fee plus two seeds |
+| `minDeposit` | 0.01 TRUST |
+| `feeThreshold` | 1 share (10^18) in the default-curve vault |
+| `atomDataMaxLength` | 1,000 bytes |
+| `maxUriCount`, `maxUriLength` | 5 URIs per atom, 700 bytes each |
+| Entry, exit and protocol fees | 50, 75 and 125, which are 0.5%, 0.75% and 1.25% |
+| `atomWalletDepositFee` | 50, which is 0.5% |
+| `atomDepositFractionForTriple` | 90, which is 0.9% |
+| Default curve | 1, the Linear Curve, in the registry at `0xd0E488Fb32130232527eedEB72f8cE2BFC0F9930` |
+| `protocolMultisig` | The admin multisig, `0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb` |
+
+Other contracts have their own parameters. See [Bonding curves](/docs/contracts/bonding-curves) for curve parameters, [FeeProxy](/docs/contracts/fee-proxy) for affiliate caps, [TrustBonding](/docs/contracts/trust-bonding) for reward bounds and [Emissions](/docs/contracts/emissions) for the emissions schedule.
+
+## Preview a creation
+
 To estimate a creation that also buys shares, use `previewAtomCreate(termId, assets)` or `previewTripleCreate(subjectId, predicateId, objectId, assets)`. Each returns shares, the asset base used to calculate rate fees, and net assets credited after fees. A static creation cost alone cannot tell you how many shares the creator will receive.
 
 ## Check URI inputs

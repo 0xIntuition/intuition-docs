@@ -38,6 +38,6 @@ For rewards, suppose the current epoch is 8. A claim in that epoch targets epoch
 
 ## Next
 
-Use the [FeeProxy reference](/docs/reference/contracts/fee-proxy) for routing and the [TrustBonding reference](/docs/reference/contracts/trust-bonding) for locks and claims.
+Use the [FeeProxy reference](/docs/contracts/fee-proxy) for routing and the [TrustBonding reference](/docs/contracts/trust-bonding) for locks and claims.
 
 <AppliesTo />

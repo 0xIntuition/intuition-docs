@@ -7,7 +7,7 @@
     "docsPages": [
       "/docs/concepts/iid-schemes",
       "/docs/concepts/representation-profiles",
-      "/docs/reference/iid-schemes",
+      "/docs/identifier/schemes",
       "/docs/reference/packages/iid-spec"
     ],
     "status": "open"

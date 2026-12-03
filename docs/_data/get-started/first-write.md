@@ -83,7 +83,7 @@ Each preparation generates a fresh UUID for the atom's name. The builder returns
 ```
 {/* example:end */}
 
-Check the chain ID, MultiVault destination, signer and receiver against your intended account and deployment. Inspect the generated name, atom ID, URI, exact calldata, and creation payment. The payment equals the single atom's assets entry. Gas is additional and depends on network fees. Check the [testnet deployment addresses](/docs/reference/contracts/deployments).
+Check the chain ID, MultiVault destination, signer and receiver against your intended account and deployment. Inspect the generated name, atom ID, URI, exact calldata, and creation payment. The payment equals the single atom's assets entry. Gas is additional and depends on network fees. Check the [testnet deployment addresses](/docs/contracts/deployments).
 
 Type `CREATE` only to authorize this creation. Any other answer stops before signing. The wrapper simulates, then submits the same prepared inputs. The script prints the transaction link and waits for its successful receipt before preparing a deposit.
 

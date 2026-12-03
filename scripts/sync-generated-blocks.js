@@ -11,7 +11,7 @@ const {
   predicateTable,
 } = require('./lib/catalog-blocks');
 const catalogPages = new Map([
-  ['iid-schemes', 'reference/iid-schemes.md'],
+  ['iid-schemes', 'identifier/schemes.md'],
   ['predicates', 'reference/predicates.md'],
 ]);
 const cell = (value) =>
@@ -178,7 +178,7 @@ function syncGeneratedBlocks({
   )) {
     try {
       if (
-        doc.id === 'reference/contracts/deployments' &&
+        doc.id === 'contracts/deployments' &&
         (doc.content.match(/\{\/\* generated:start deployments \*\/\}/g) || [])
           .length !== 1
       )

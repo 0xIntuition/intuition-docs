@@ -177,7 +177,7 @@ test('deployments use the exact examples install, preserve chain/contract/asset 
     'node_modules/' + name + '/entry.js',
     "throw new Error('wrong installation');",
   );
-  const file = 'docs/_data/reference/contracts/deployments.md';
+  const file = 'docs/_data/contracts/deployments.md';
   const fixture =
     'Before\n{/* generated:start deployments */}\nOLD\n{/* generated:end */}\nAfter\n';
   write(file, fixture);
@@ -348,7 +348,10 @@ function catalogFixture(t) {
     packages + 'predicates/entry.cjs',
     'module.exports = ' + JSON.stringify(predicateFixture()),
   );
-  const page = (name) => 'docs/_data/reference/' + name + '.md';
+  const page = (name) =>
+    name === 'iid-schemes'
+      ? 'docs/_data/identifier/schemes.md'
+      : 'docs/_data/reference/' + name + '.md';
   const marker = (name) =>
     `Before\n{/* generated:start ${name} */}\nold\n{/* generated:end */}\nAfter\n`;
   write(page('iid-schemes'), marker('iid-schemes'));

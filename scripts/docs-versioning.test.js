@@ -60,9 +60,9 @@ test('twelve static redirects target V1 and preserve independent V2 home', () =>
   assert.deepEqual(v2Renames, []);
   assert.deepEqual(redirects, [...legacyRedirects, {
     from: '/docs/intuition-smart-contracts/governance',
-    to: '/docs/reference/contracts/governance',
+    to: '/docs/contracts/governance',
   }, ...v2Renames]);
-  assert.ok(readDocs(ROOT, versions.current).some((doc) => doc.route === '/docs/reference/contracts/governance'));
+  assert.ok(readDocs(ROOT, versions.current).some((doc) => doc.route === '/docs/contracts/governance'));
   assert.equal(createRedirects('/docs'), undefined);
   assert.equal(createRedirects('/docs/v1'), undefined);
   assert.equal(createRedirects('/docs/v12/foo'), undefined);

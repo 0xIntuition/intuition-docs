@@ -9,12 +9,14 @@ packages: ["@0xintuition/deployments"]
 
 Use the chain ID and contract name together when selecting an address. For an asset-specific hub or spoke, also match the asset. The table contains the address maps exported by the pinned deployments package.
 
-| Chain ID | Network |
-| --- | --- |
-| 1155 | Intuition mainnet |
-| 13579 | Intuition testnet |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets |
-| 84532 | Base Sepolia, for associated testnet contracts |
+| Chain ID | Network | RPC | Explorer |
+| --- | --- | --- | --- |
+| 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
+| 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
+| 84532 | Base Sepolia, for associated testnet contracts | — | — |
+
+Native TRUST is the gas token on both Intuition networks. See [Networks](/docs/reference/networks) for WebSocket endpoints and wallet settings.
 
 ## Contract addresses
 
@@ -65,7 +67,7 @@ Use the chain ID and contract name together when selecting an address. For an as
 
 ## Governance and administration addresses
 
-These addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](/docs/reference/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
+These addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](/docs/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
 
 | Chain ID | Contract or role | Address |
 | --- | --- | --- |
@@ -78,14 +80,29 @@ These addresses are recorded in the [mainnet governance update](https://github.c
 | 1155 | Pauser multisig (2 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
 | 8453 | Upgrades TimelockController | `0x1E442BbB08c98100b18fa830a88E8A57b5dF9157` |
 | 8453 | Admin multisig (4 of 8) | `0xCa66d181c76eAE6439B90Fb5f73bF6252107AE4E` |
+| 13579 | Upgrades TimelockController | `0xc7721c865ba0bDf760073594922434Edc0C2d200` |
+| 13579 | Parameters TimelockController | `0x50B874C22e4D54db9ACeE181bF2D5a0663D2D70A` |
+| 84532 | Upgrades TimelockController | `0xE16E8e10664d399D36D2220fFA763e9367980507` |
 
 The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAO does not govern Base contracts. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
+
+## Base periphery
+
+These Base contracts come from the [periphery repository's deployment list](https://github.com/0xIntuition/intuition-contracts-v2-periphery/blob/1d951b225d30f578667f4247e031df86a5ba7996/README.md#deployed-contracts). The TRUST hub is not in the generated table above. See [Periphery contracts](/docs/contracts/periphery) for what each one does.
+
+| Chain ID | Contract | Asset | Address |
+| --- | --- | --- | --- |
+| 8453 | MetaERC20Hub | TRUST | `0xE12aaF1529Ae21899029a9b51cca2F2Bc2cfC421` |
+| 8453 | EmissionsAutomationAdapter | — | `0xb1ce9Ac324B5C3928736Ec33b5Fd741cb04a2F2d` |
+| 1155, 8453 | Safe singleton factory | — | `0x914d7Fec6aaC8cd542e72Bca78B30650d45643d7` |
+
+`MetaNativeSpoke` on chain 1155 is the TRUST spoke. It releases bridged TRUST as native gas.
 
 The `TrustSwapAndBridgeRouter` map is empty in this release. The package explains that the older Base router predates the deadline parameter in its ABI. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
 
 ## Match the implementation
 
-The pinned contract repository lists a different mainnet WrappedTrust address in its deployment notes. The table above follows the V2 package used by its lookup helpers. Check the intended deployment before carrying an address over from an older integration. [Contract repository deployment notes](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/deployments.md)
+The pinned contract repository lists a different mainnet WrappedTrust address in its deployment notes. The table above follows the V2 package used by its lookup helpers. The live TrustBonding contract confirms it: its `token()` returns `0x81cFb09cb44f7184Ad934C09F82000701A4bF672`. Check the intended deployment before carrying an address over from an older integration. [Contract repository deployment notes](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/deployments.md)
 
 Core lookup helpers accept `AddressOverrides` keyed by contract name and chain ID for historical or custom deployments. An override selects the requested address. For a historical read, also select the block and ABI appropriate to that deployment. The core v1.1.0 ABI describes the published artifact. The deployments package cautions that new functions require the corresponding mainnet upgrade. Confirm implementation compatibility for the network and block before relying on a new method.
 

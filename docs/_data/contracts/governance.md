@@ -65,7 +65,7 @@ The veto settings can be changed only through a proposal that is not vetoed.
 
 ### Voting power
 
-- Your veto weight is your veTRUST balance in [TrustBonding](/docs/reference/contracts/trust-bonding) at the proposal's snapshot. veTRUST decays as a lock approaches its end, so the balance at the snapshot is what counts.
+- Your veto weight is your veTRUST balance in [TrustBonding](/docs/contracts/trust-bonding) at the proposal's snapshot. veTRUST decays as a lock approaches its end, so the balance at the snapshot is what counts.
 - Locking or adding TRUST after the snapshot does not count for that proposal.
 - veTRUST cannot be delegated. A lock held by a contract vetoes by calling `veto` from that contract. A contract can lock only if the admin multisig has allowed it.
 - Each address can veto a proposal once. A veto cannot be withdrawn.
@@ -74,7 +74,7 @@ The veto settings can be changed only through a proposal that is not vetoed.
 ## What goes through governance
 
 - **Contract upgrades.** The Upgrades TimelockController owns the proxy admins of the protocol contracts and the atom wallet beacon.
-- **Configuration changes.** The Parameters TimelockController is the only address that can change MultiVault's configuration and TrustBonding's parameters. See [Configurations & Fees](/docs/reference/contracts/configuration).
+- **Configuration changes.** The Parameters TimelockController is the only address that can change MultiVault's configuration and TrustBonding's parameters. See [Configurations & Fees](/docs/contracts/configuration).
 - **The governance contracts themselves.** Upgrading the DAO or the veto plugin, or changing the veto settings, needs a proposal that is not vetoed. No address holds these permissions directly.
 
 ## What stays outside governance

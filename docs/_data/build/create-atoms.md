@@ -11,7 +11,7 @@ Create an atom on a selected MultiVault deployment and use its receipt to verify
 
 ## Before you start
 
-Follow [Install and pin the packages](/docs/build/install) and the [first on-chain write](/docs/get-started/first-write) for an interactive testnet setup. Use a funded signing account, a public client and a wallet client configured for the same chain. Resolve MultiVault with `getMultiVaultAddressFromChainId` from `@0xintuition/deployments` or supply your compatible local deployment. Check the selected address and chain against your deployment record. [Contract deployments](/docs/reference/contracts/deployments)
+Follow [Install and pin the packages](/docs/build/install) and the [first on-chain write](/docs/get-started/first-write) for an interactive testnet setup. Use a funded signing account, a public client and a wallet client configured for the same chain. Resolve MultiVault with `getMultiVaultAddressFromChainId` from `@0xintuition/deployments` or supply your compatible local deployment. Check the selected address and chain against your deployment record. [Contract deployments](/docs/contracts/deployments)
 
 The complete example exports `createAtom(session, data, contextUris?)`. Its session contains `address` (MultiVault), `publicClient`, `walletClient`, the expected `chainId` and the expected `signer`. Use it from an interactive Node terminal. The helper checks the client chains and wallet account and asks you to type the displayed operation before submitting it. [Example source](https://github.com/0xIntuition/intuition-docs/blob/d928b7692bdee7f3c9e24f65bf0c38e8c26bc152/examples/v2/first-write/src/create-atoms-guide.ts)
 

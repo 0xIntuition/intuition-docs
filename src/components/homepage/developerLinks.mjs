@@ -12,7 +12,7 @@ const positions = [
   },
   {
     name: 'Smart Contracts',
-    targets: ['/docs/reference/contracts', '/docs/reference/packages/protocol'],
+    targets: ['/docs/contracts', '/docs/reference/packages/protocol'],
     fallback: '/docs/v1/intuition-smart-contracts',
   },
   {

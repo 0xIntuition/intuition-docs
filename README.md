@@ -138,7 +138,7 @@ intuition-docs/
 - `docs/_data/` contains only V2 pages. File paths determine routes, with `index.md` serving as a section landing page.
 - `_data_versioned_docs/version-v1/` contains the preserved V1 snapshot, served under `/docs/v1` with its frozen sidebar.
 - `docs-versions.config.js` is the shared source for version names, labels, content directories, route bases, agent-bundle locations, search tags, and the V1 snapshot commit. The site configuration and scripts read it.
-- `sidebars.js` lists the 135 V2 pages in the order recorded in `scripts/v2-launch-routes.txt`. Check the complete inventory and page templates with `node scripts/validate-v2-structure.js --launch --templates`.
+- `sidebars.js` lists the 148 V2 pages in the order recorded in `scripts/v2-launch-routes.txt`. Check the complete inventory and page templates with `node scripts/validate-v2-structure.js --launch --templates`.
 
 ## Available Scripts
 
@@ -180,7 +180,7 @@ npm run write-heading-ids
 | Understand Intuition | [How the pieces fit](/docs/get-started/how-it-fits), [concept map](/docs/concepts) and [glossary](/docs/reference/glossary) |
 | Build an integration | [Offline quickstart](/docs/get-started/quickstart), [task guides](/docs/build) and [worked examples](/docs/examples) |
 | Work with an agent | [AI agents](/docs/agents) |
-| Check a signature, deployment or network | [Reference](/docs/reference), [SDK functions](/docs/reference/sdk), [contracts](/docs/reference/contracts) and [networks](/docs/reference/networks) |
+| Check a signature, deployment or network | [Reference](/docs/reference), [SDK functions](/docs/reference/sdk), [contracts](/docs/contracts) and [networks](/docs/reference/networks) |
 | Run your own indexed read service | [Intuition Core](/docs/core), [local devnet](/docs/core/local-devnet) and [Core Query API](/docs/reference/core-query-api) |
 | Maintain a V1 integration | [V1 documentation](/docs/v1), [V1 GraphQL API](/docs/v1/graphql-api/overview) and [migration guide](/docs/get-started/migrate-from-v1) |
 | Get help or propose a change | [Community](/docs/community) and [contributor guide](/docs/community/contributing) |

@@ -98,7 +98,21 @@
     "Crossref",
     "Crunchbase",
     "Brandfetch",
-    "retriable"
+    "retriable",
+    "reentrancy",
+    "permissionless",
+    "Tokenomics",
+    "canonicalizer",
+    "Canonicalizer",
+    "preimage",
+    "disambiguator",
+    "keypair",
+    "ISTC",
+    "Sigur",
+    "Björk",
+    "STRAẞE",
+    "strasse",
+    "Ｍｅｔａ"
   ],
   "ignorePaths": ["_data_versioned_docs/**"]
 }

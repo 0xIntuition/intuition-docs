@@ -84,7 +84,7 @@ test('every shipped seed resolves in the authored trees and removing any one fai
       .docs.map((doc) => doc.id),
   );
   const shippedSeeds = SEEDS.filter((seed) => shippedIds.has(seed.v2));
-  assert.equal(shippedSeeds.length, 42);
+  assert.equal(shippedSeeds.length, 44);
   assert.deepEqual(map.pairs, shippedSeeds);
   assert.deepEqual(validateEquivalents(map, sourceLoaded), []);
   for (const seed of shippedSeeds) {

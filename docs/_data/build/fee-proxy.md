@@ -11,7 +11,7 @@ Route an atom creation or deposit through an affiliate’s FeeProxy and verify e
 
 ## Before you start
 
-Follow [Install and pin the packages](/docs/build/install) and [Create atoms](/docs/build/create-atoms). Identify the **FeeProxy** and its **MultiVault** on the same chain. Resolve the canonical FeeProxy with `getFeeProxyAddressFromChainId` from `@0xintuition/periphery`, or supply the verified address of a compatible local deployment. The swap-and-bridge router has a separate address and interface. Use the same public client for both read configurations. The builders verify that the proxy’s `multiVault()` points at the supplied MultiVault. [Contract deployments](/docs/reference/contracts/deployments) · [FeeProxy reference](/docs/reference/contracts/fee-proxy)
+Follow [Install and pin the packages](/docs/build/install) and [Create atoms](/docs/build/create-atoms). Identify the **FeeProxy** and its **MultiVault** on the same chain. Resolve the canonical FeeProxy with `getFeeProxyAddressFromChainId` from `@0xintuition/periphery`, or supply the verified address of a compatible local deployment. The swap-and-bridge router has a separate address and interface. Use the same public client for both read configurations. The builders verify that the proxy’s `multiVault()` points at the supplied MultiVault. [Contract deployments](/docs/contracts/deployments) · [FeeProxy reference](/docs/contracts/fee-proxy)
 
 ## Steps
 

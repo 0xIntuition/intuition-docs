@@ -46,12 +46,12 @@ const phaseOne = [
   doc('agents/skills.md', { kind: 'how-to', reader: '["agent"]' }),
   doc('community/index.md', { kind: 'reference' }),
 ];
-test('normative launch tree contains 135 ordered routes and cumulative phase totals', () => {
+test('normative launch tree contains 148 ordered routes and cumulative phase totals', () => {
   assert.deepEqual(
     [1, 2, 3, 4, 5].map(
       (phase) => rows.filter((row) => row.phase <= phase).length,
     ),
-    [3, 61, 95, 114, 135],
+    [3, 61, 95, 114, 148],
   );
   assert.deepEqual(
     rows.filter((row) => row.phase === 1).map((row) => row.route),

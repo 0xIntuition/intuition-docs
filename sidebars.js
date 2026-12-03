@@ -105,6 +105,52 @@ module.exports = {
       'examples/index',
     ),
     category(
+      'Smart contracts',
+      [
+        category('Core protocol', [
+          'contracts/multivault',
+          'contracts/bonding-curves',
+          'contracts/atom-wallets',
+        ]),
+        category('TRUST and rewards', [
+          'contracts/trust-token',
+          'contracts/trust-bonding',
+          'contracts/emissions',
+        ]),
+        category('Periphery', ['contracts/fee-proxy'], 'contracts/periphery'),
+        category('Governance and security', [
+          'contracts/governance',
+          'contracts/audits',
+        ]),
+        category('Integration reference', [
+          'contracts/deployments',
+          'contracts/configuration',
+          'contracts/events-and-errors',
+        ]),
+      ],
+      'contracts/index',
+    ),
+    category(
+      'Intuition Identifier',
+      [
+        category('Specification', [
+          'identifier/grammar',
+          'identifier/identity-classes',
+          'identifier/normalization',
+          'identifier/gen1',
+        ]),
+        category('Registries', [
+          'identifier/schemes',
+          'identifier/entity-types',
+        ]),
+        category('Implement and contribute', [
+          'identifier/conformance',
+          'identifier/governance',
+        ]),
+      ],
+      'identifier/index',
+    ),
+    category(
       'Reference',
       [
         category(
@@ -177,25 +223,10 @@ module.exports = {
           'reference/atom-services-api',
         ]),
         category(
-          'Contracts',
-          [
-            'reference/contracts/multivault',
-            'reference/contracts/fee-proxy',
-            'reference/contracts/trust-bonding',
-            'reference/contracts/governance',
-            'reference/contracts/configuration',
-            'reference/contracts/deployments',
-            'reference/contracts/events-and-errors',
-            'reference/contracts/audits',
-          ],
-          'reference/contracts/index',
-        ),
-        category(
           'Networks',
           ['reference/networks/faucet'],
           'reference/networks/index',
         ),
-        'reference/iid-schemes',
         'reference/predicates',
         'reference/compatibility',
         'reference/glossary',

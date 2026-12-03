@@ -70,6 +70,12 @@ The packaged text omits canonical §7.8, which separates identity bytes from com
 
 {/* generated:end */}
 
-If you have several candidate identifiers for one entity, its identity ladder orders them by the evidence available. For a social account, the strong platform ID comes before the handle. Once you have selected an IID, choose the representation profile that can carry the necessary evidence. [Social account ladder](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/entity-types/social-media-account.md) · [Identity ladders](/docs/concepts/identity-ladder) · [Representation profiles](/docs/concepts/representation-profiles)
+If you have several candidate identifiers for one entity, its identity ladder orders them by the evidence available. For a social account, the strong platform ID comes before the handle. Once you have selected an IID, choose the representation profile that can carry the necessary evidence. [Social account ladder](https://github.com/0xIntuition/intuition-identifier/blob/3e593247c0e7cb168b37368937167ed146d3868a/entity-types/social-media-account.md) · [Entity types and identity ladders](/docs/identifier/entity-types) · [Representation profiles](/docs/concepts/representation-profiles)
+
+## Related
+
+- [Identity classes and openness tiers](/docs/identifier/identity-classes) explains the Class column and how classes rank in a ladder.
+- [Conformance and test vectors](/docs/identifier/conformance) shows how to check a canonicalizer against the published vectors.
+- [Governance and contributing](/docs/identifier/governance) describes how to propose a new scheme.
 
 <AppliesTo />

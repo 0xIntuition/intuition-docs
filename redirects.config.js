@@ -25,7 +25,7 @@ const legacyRedirects = [
 const v2Renames = [];
 // Published on main after the V1 freeze; its maintained reference is in V2.
 const governanceRedirects = [
-  { from: `${current}/intuition-smart-contracts/governance`, to: `${current}/reference/contracts/governance` },
+  { from: `${current}/intuition-smart-contracts/governance`, to: `${current}/contracts/governance` },
 ];
 const redirects = [...legacyRedirects, ...governanceRedirects, ...v2Renames];
 
