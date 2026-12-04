@@ -69,7 +69,7 @@ function validateAgent(doc, page, fail) {
     // Keep bare URL examples as well as actual Markdown link destinations.
     const targets = page.prose.replace(/\[[^\]\n]*\]\(/g, '(');
     const bundles = targets.matchAll(
-      /(?:^|[\s(`<"'])(?:https:\/\/docs\.intuition\.systems)?((?:\/docs\/v1)?\/llms(?:-medium|-full)?\.txt)(?=$|[\s)>`"']|[.,;:!?](?:\s|$))/g,
+      /(?:^|[\s(`<"'])(?:https:\/\/www\.docs\.intuition\.systems)?((?:\/docs\/v1)?\/llms(?:-medium|-full)?\.txt)(?=$|[\s)>`"']|[.,;:!?](?:\s|$))/g,
     );
     const urls = new Set(Array.from(bundles, (match) => match[1]));
     if (urls.size !== 6 || !/\.md\b/.test(page.prose))

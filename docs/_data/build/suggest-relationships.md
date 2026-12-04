@@ -13,8 +13,8 @@ Build a relationship picker that proposes a recording’s artist using the Creat
 
 ```text
 Goal: suggest relationships for a recording and present them for a person to review.
-Read https://docs.intuition.systems/docs/build/suggest-relationships.md, https://docs.intuition.systems/docs/concepts/predicates.md and https://docs.intuition.systems/docs/reference/predicates.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/suggest-relationships.md, https://www.docs.intuition.systems/docs/concepts/predicates.md and https://www.docs.intuition.systems/docs/reference/predicates.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: a recording atom ID and candidate target atoms whose classifications my app has already checked.
 Use the recording Creation Profile to choose the relationship, and resolve its predicate from the registry.
 Reject a target whose classification does not fit the relationship, and say why.

@@ -13,9 +13,9 @@ Start with the index for the documentation generation your project uses. V2 cove
 
 | What you need | V2 | V1 |
 | --- | --- | --- |
-| A directory of pages with Markdown links | [`/llms.txt`](https://docs.intuition.systems/llms.txt) | [`/docs/v1/llms.txt`](https://docs.intuition.systems/docs/v1/llms.txt) |
-| Short page descriptions without code examples | [`/llms-medium.txt`](https://docs.intuition.systems/llms-medium.txt) | [`/docs/v1/llms-medium.txt`](https://docs.intuition.systems/docs/v1/llms-medium.txt) |
-| Complete page text with code examples | [`/llms-full.txt`](https://docs.intuition.systems/llms-full.txt) | [`/docs/v1/llms-full.txt`](https://docs.intuition.systems/docs/v1/llms-full.txt) |
+| A directory of pages with Markdown links | [`/llms.txt`](https://www.docs.intuition.systems/llms.txt) | [`/docs/v1/llms.txt`](https://www.docs.intuition.systems/docs/v1/llms.txt) |
+| Short page descriptions without code examples | [`/llms-medium.txt`](https://www.docs.intuition.systems/llms-medium.txt) | [`/docs/v1/llms-medium.txt`](https://www.docs.intuition.systems/docs/v1/llms-medium.txt) |
+| Complete page text with code examples | [`/llms-full.txt`](https://www.docs.intuition.systems/llms-full.txt) | [`/docs/v1/llms-full.txt`](https://www.docs.intuition.systems/docs/v1/llms-full.txt) |
 
 ## Fetch one page
 

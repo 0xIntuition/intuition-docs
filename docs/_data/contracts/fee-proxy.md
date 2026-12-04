@@ -46,7 +46,7 @@ After registering, the affiliate can call `updateAffiliateFees(fees)` and `updat
 
 ```text
 Goal: prepare my FeeProxy affiliate registration for me to send.
-Read https://docs.intuition.systems/docs/contracts/fee-proxy.md and https://docs.intuition.systems/docs/contracts/deployments.md.
+Read https://www.docs.intuition.systems/docs/contracts/fee-proxy.md and https://www.docs.intuition.systems/docs/contracts/deployments.md.
 Network: [Intuition mainnet or testnet]. Check the RPC chain ID before reading anything.
 Read registrationFee, maxFeeBps and maxFixedFee from FeeProxy. Check isAffiliateActive for my address, because each address can register only once.
 My fees: [deposit and creation rates in basis points, and any fixed fees]. Check each value against the caps.

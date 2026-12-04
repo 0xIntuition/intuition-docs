@@ -17,7 +17,7 @@ A Node CLI that reads one page of atoms, one page of triples and the predicate c
 
 ```text
 Goal: write a typed client for the Core Query API that fetches only what my app needs.
-Read https://docs.intuition.systems/docs/examples/core-query-api.md and https://docs.intuition.systems/docs/reference/core-query-api.md.
+Read https://www.docs.intuition.systems/docs/examples/core-query-api.md and https://www.docs.intuition.systems/docs/reference/core-query-api.md.
 My app needs: [for example atoms with their labels, and triples for one predicate].
 Request only those fields, one bounded page at a time, with explicit pagination.
 Check the HTTP status and response shape, and return structured errors instead of throwing on bad data.

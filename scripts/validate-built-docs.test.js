@@ -300,7 +300,7 @@ test('AC-10 validates actual footer links against shipped routes in both version
   }
 });
 test('sitemap excludes every V1 route and includes every shipped V2 doc', () => {
-  const xml = `<urlset><url><loc>https://docs.intuition.systems${v2}</loc></url></urlset>`;
+  const xml = `<urlset><url><loc>https://www.docs.intuition.systems${v2}</loc></url></urlset>`;
   assert.deepEqual(validateSitemap(xml, [v2]), []);
   assert.ok(validateSitemap(xml, [v2, `${v2}/community`]).length);
   assert.ok(validateSitemap(xml.replace(v2, v1), [v2]).length);
@@ -437,7 +437,7 @@ test('native trailing-slash metadata resolves canonical HTML, sitemap, banners a
     write(`build${route}`, 'Agent bundle');
   write(
     'build/sitemap.xml',
-    `<urlset>${source.map((page) => `<url><loc>https://docs.intuition.systems${page.route}</loc></url>`).join('')}</urlset>`,
+    `<urlset>${source.map((page) => `<url><loc>https://www.docs.intuition.systems${page.route}</loc></url>`).join('')}</urlset>`,
   );
   assert.equal(
     routeFile(path.join(root, 'build'), '/docs/'),
@@ -446,7 +446,7 @@ test('native trailing-slash metadata resolves canonical HTML, sitemap, banners a
   assert.deepEqual(run({ root, phase: 1 }).errors, []);
   assert.deepEqual(
     validateSitemap(
-      '<urlset><loc>https://docs.intuition.systems/docs/</loc></urlset>',
+      '<urlset><loc>https://www.docs.intuition.systems/docs/</loc></urlset>',
       ['/docs/'],
     ),
     [],

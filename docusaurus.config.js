@@ -21,7 +21,7 @@ const meta = {
   title: 'Intuition Docs',
   tagline:
     'Explore comprehensive documentation for Intuition, including guides, references, and best practices.',
-  url: 'https://docs.intuition.systems',
+  url: 'https://www.docs.intuition.systems',
   baseUrl: '/',
   favicon: '/img/intuitionLogoGithub.png',
   i18n: {

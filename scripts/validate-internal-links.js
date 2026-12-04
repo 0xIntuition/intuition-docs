@@ -71,8 +71,8 @@ function extractLinks(source, file) {
     for (const match of content.matchAll(pattern)) {
       let target = match[1];
       if (/^(?:https?:)?\/\//i.test(target)) {
-        const url = new URL(target, 'https://docs.intuition.systems');
-        if (url.origin !== 'https://docs.intuition.systems') continue;
+        const url = new URL(target, 'https://www.docs.intuition.systems');
+        if (url.origin !== 'https://www.docs.intuition.systems') continue;
         target = url.pathname;
       }
       target = target.split(/[?#]/, 1)[0].replace(/\/$/, '');

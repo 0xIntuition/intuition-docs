@@ -13,8 +13,8 @@ Test a contract interaction on Intuition testnet, or deploy on your own Anvil ch
 
 ```text
 Goal: set up a local test loop that deploys on Anvil, creates an atom and watches it appear in my own Core node.
-Read https://docs.intuition.systems/docs/build/test-locally.md, https://docs.intuition.systems/docs/core/local-devnet.md and https://docs.intuition.systems/docs/build/query-core.md.
-Use the pinned Core source revision and exact package versions from https://docs.intuition.systems/intuition-release.json.
+Read https://www.docs.intuition.systems/docs/build/test-locally.md, https://www.docs.intuition.systems/docs/core/local-devnet.md and https://www.docs.intuition.systems/docs/build/query-core.md.
+Use the pinned Core source revision and exact package versions from https://www.docs.intuition.systems/intuition-release.json.
 Deploy MultiVault on Anvil, then read the addresses and start block from the deployment state file instead of guessing them.
 Point the Core indexer at that chain, deployment and start block.
 Use only Anvil development accounts. Never use a key that holds real funds.

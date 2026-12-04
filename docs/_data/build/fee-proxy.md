@@ -13,8 +13,8 @@ Route an atom creation or deposit through an affiliate’s FeeProxy and verify e
 
 ```text
 Goal: route a deposit or atom creation through a FeeProxy affiliate, with the fee capped at what the user saw.
-Read https://docs.intuition.systems/docs/build/fee-proxy.md and https://docs.intuition.systems/docs/contracts/fee-proxy.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/fee-proxy.md and https://www.docs.intuition.systems/docs/contracts/fee-proxy.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: the affiliate address, the operation and the gross amount.
 Read the affiliate configuration and preview the fee and forwarded amount. Show both to the user, and set the fee guard to the fees shown.
 Check the MultiVault permissions the route needs. Prepare any missing approval as its own step, keeping the permission bits already granted.

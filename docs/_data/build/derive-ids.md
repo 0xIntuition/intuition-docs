@@ -13,8 +13,8 @@ Turn recording metadata into a canonical Intuition Identifier (IID), then calcul
 
 ```text
 Goal: derive deterministic identifiers for recordings, offline.
-Read https://docs.intuition.systems/docs/build/derive-ids.md, https://docs.intuition.systems/docs/concepts/deterministic-ids.md and https://docs.intuition.systems/docs/reference/packages/ids.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/derive-ids.md, https://www.docs.intuition.systems/docs/concepts/deterministic-ids.md and https://www.docs.intuition.systems/docs/reference/packages/ids.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: an ISRC and the recording metadata I provide.
 Output: the canonical IID, the exact atom bytes as hex, the atom ID, and the triple and counter-triple IDs for one example claim about the recording.
 Keep subject, predicate and object in order. Never use an IID where a 32-byte term ID is expected.

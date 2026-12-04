@@ -229,7 +229,7 @@ test('link validator includes both native generated indexes and all six bundle i
   );
   assert.equal(scanned.length, 6);
   const parsed = extractLinks(
-    `[Home](${versions.current.routeBase})\nSource: https://docs.intuition.systems${versions.v1.routeBase}/index\n<a href="${versions.v1.routeBase}/graphql-api/overview">GraphQL</a>`,
+    `[Home](${versions.current.routeBase})\nSource: https://www.docs.intuition.systems${versions.v1.routeBase}/index\n<a href="${versions.v1.routeBase}/graphql-api/overview">GraphQL</a>`,
     'llms-full.txt',
   );
   assert.equal(parsed.length, 3);
@@ -374,9 +374,13 @@ test('the real freeze command admits a verified correction and freezes its merge
     fs.writeFileSync(path.join(repo, file), body);
   };
   const query = `${v1}/graphql-api/query.md`;
+  const guide = `${v1}/guide.md`;
+  const oldGuide = '[Docs](https://docs.intuition.systems/docs/v1?q=1#intro)\n';
+  const canonicalGuide = '[Docs](https://www.docs.intuition.systems/docs/v1?q=1#intro)\n';
   const unusual = `${v1}/tutorials/odd\nname.md`;
   write('_data_versions.json', '["v1"]');
   write(query, 'query { oldField }');
+  write(guide, oldGuide);
   write(unusual, 'frozen');
   write('outside.md', 'outside');
   commit();
@@ -415,6 +419,20 @@ test('the real freeze command admits a verified correction and freezes its merge
       }),
     );
   const errors = () => runFreeze(repo, env).errors;
+  event(false);
+  write(guide, canonicalGuide);
+  commit();
+  assert.deepEqual(errors(), []);
+  write(guide, canonicalGuide + 'Unrelated prose edit\n');
+  commit();
+  assert.match(errors().join('\n'), /unlabelled/);
+  write(guide, canonicalGuide);
+  commit();
+  git('update-ref', main, 'HEAD');
+  write(guide, oldGuide);
+  commit();
+  assert.match(errors().join('\n'), /unlabelled/);
+  git('reset', '--hard', main);
   write(query, 'query { newField }');
   commit();
   event(false);

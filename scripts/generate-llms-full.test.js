@@ -535,7 +535,7 @@ test('curated coverage is scoped to the selected tree and rejects a missing area
 
 test('Source parsing ignores page-like content inside fenced examples', () => {
   const text =
-    '# Real\n\nSource: https://docs.intuition.systems/docs\n\n```md\n# Example\n\nSource: https://example.org/ignored\n```\n';
+    '# Real\n\nSource: https://www.docs.intuition.systems/docs\n\n```md\n# Example\n\nSource: https://example.org/ignored\n```\n';
   assert.deepEqual(extractFullRoutes(text), ['/docs']);
 });
 
@@ -558,14 +558,14 @@ test('curated Markdown conversion changes only known same-origin content destina
   const routes = new Set(['/docs', '/docs/v1/guide']);
   const head = [
     '[Home](/docs/?q=one%20two#part)',
-    '[Guide](https://docs.intuition.systems/docs/v1/guide)',
+    '[Guide](https://www.docs.intuition.systems/docs/v1/guide)',
     '[Index](/docs/v1/llms.txt)',
     '[Source](https://github.com/0xIntuition/packages)',
     '[External](https://outside.example/docs)',
     '[Asset](/docs/icon.png)',
     '[Missing](/docs/no-page)',
     '[Export](/docs.md)',
-    'Other versions: https://docs.intuition.systems/docs/v1/llms.txt',
+    'Other versions: https://www.docs.intuition.systems/docs/v1/llms.txt',
   ];
   const result = markdownDocLinks(head.join('\n'), routes);
   assert.deepEqual(result.split('\n'), [

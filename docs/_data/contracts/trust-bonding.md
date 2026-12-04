@@ -68,7 +68,7 @@ A successful claim emits `RewardsClaimed(user, recipient, amount)`. The Satellit
 
 ```text
 Goal: build a read-only checker that shows the reward status of a TrustBonding account.
-Read https://docs.intuition.systems/docs/contracts/trust-bonding.md and https://docs.intuition.systems/docs/contracts/emissions.md.
+Read https://www.docs.intuition.systems/docs/contracts/trust-bonding.md and https://www.docs.intuition.systems/docs/contracts/emissions.md.
 Network: Intuition mainnet, chain 1155. Check the RPC chain ID first.
 Input: an account address.
 Show the current epoch and when it ends, the lock amount and end, the reward claimable now for the previous epoch, and whether it was already claimed.

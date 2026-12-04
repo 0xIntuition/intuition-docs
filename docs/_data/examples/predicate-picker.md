@@ -17,8 +17,8 @@ Give a catalog editor two choices for **Paper Moon Demo**. Choosing **by artist*
 
 ```text
 Goal: adapt the predicate picker to my catalog.
-Read https://docs.intuition.systems/docs/examples/predicate-picker.md and https://docs.intuition.systems/docs/build/suggest-relationships.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/examples/predicate-picker.md and https://www.docs.intuition.systems/docs/build/suggest-relationships.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: [my subject record and a small set of candidate targets].
 Build the relationship menu from the subject's profile and filter the targets by classification for each relationship.
 Preview the selected subject, predicate and object in order, with the triple ID.

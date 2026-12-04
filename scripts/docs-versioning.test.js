@@ -10,7 +10,7 @@ const { versions, getVersion } = require('../docs-versions.config');
 const { legacyRedirects, v2Renames, redirects, createRedirects } = require('../redirects.config');
 const { rewriteTarget, transformContent, checkContent } = require('./codemods/v1-prefix-links');
 const { docMetadata, parseFrontMatter, readDocs, normalizeRoute, walkFiles } = require('./lib/docs-tree');
-const { applyLinkFixes, compareSnapshot, validateVersionMetadata } = require('./validate-v1-snapshot');
+const { canonicalizeDocsHost, isCanonicalHostCorrection, applyLinkFixes, compareSnapshot, validateVersionMetadata } = require('./validate-v1-snapshot');
 const { readBaseline, validateRoutes } = require('./validate-url-baseline');
 const ROOT = path.resolve(__dirname, '..');
 
@@ -95,7 +95,7 @@ test('codemod rewrites destinations only, preserving every query and hash', () =
     ['/docs/v1/protocol', '/docs/v1/protocol'],
     ['/docs/v10/foo', '/docs/v1/v10/foo'],
     ['/docstring', '/docstring'],
-    ['https://docs.intuition.systems/docs/a', 'https://docs.intuition.systems/docs/a'],
+    ['https://www.docs.intuition.systems/docs/a', 'https://www.docs.intuition.systems/docs/a'],
   ]);
   for (const [before, after] of cases) {
     assert.equal(rewriteTarget(before), after);
@@ -164,6 +164,26 @@ test('V1 inventory, sidebar and quickstart installs retain their frozen values',
   const quickstart = fs.readFileSync(path.join(ROOT, versions.v1.docsDir, 'quick-start/using-the-sdk.md'), 'utf8');
   assert.equal((quickstart.match(/@0xintuition\/[a-z-]+@latest/g) ?? []).length, 0);
   assert.equal((quickstart.match(/viem@latest/g) ?? []).length, 4);
+});
+
+test('V1 hostname maintenance preserves paths and rejects all other snapshot drift', () => {
+  const before = '[Guide](https://docs.intuition.systems/docs/v1/guide?q=1#step)\n';
+  const after = '[Guide](https://www.docs.intuition.systems/docs/v1/guide?q=1#step)\n';
+  const file = `${versions.v1.docsDir}/guide.md`;
+  assert.equal(canonicalizeDocsHost(before), after);
+  assert.equal(canonicalizeDocsHost(after), after);
+  for (const suffix of ['.example.org', '-other', '@example.org', ':8080']) {
+    const lookalike = `https://docs.intuition.systems${suffix}/docs`;
+    assert.equal(canonicalizeDocsHost(lookalike), lookalike);
+  }
+  assert.ok(isCanonicalHostCorrection(file, before, after));
+  assert.ok(!isCanonicalHostCorrection(file, after, before));
+  assert.ok(!isCanonicalHostCorrection(file, before, after + 'Changed prose\n'));
+  assert.ok(!isCanonicalHostCorrection(file, before, after.replace('/guide', '/other')));
+  assert.ok(!isCanonicalHostCorrection(file, after, after));
+  assert.ok(!isCanonicalHostCorrection('_data_versioned_sidebars/version-v1-sidebars.json', before, after));
+  assert.deepEqual(compareSnapshot(new Map([['guide.md', before]]), new Map([['guide.md', after]])), []);
+  assert.match(compareSnapshot(new Map([['guide.md', before]]), new Map([['guide.md', after + '\n']]))[0], /Unexpected snapshot content change/);
 });
 
 test('baseline checks root, HTML pages and redirect index pages, failing missing routes', (t) => {

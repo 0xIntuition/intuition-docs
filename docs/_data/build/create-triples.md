@@ -13,8 +13,8 @@ Create a relationship from three existing term IDs and verify the base triple an
 
 ```text
 Goal: create one triple on Intuition testnet and confirm both its vault and its counter vault.
-Read https://docs.intuition.systems/docs/build/create-triples.md, https://docs.intuition.systems/docs/concepts/triples.md and https://docs.intuition.systems/docs/contracts/multivault.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/create-triples.md, https://www.docs.intuition.systems/docs/concepts/triples.md and https://www.docs.intuition.systems/docs/contracts/multivault.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: subject, predicate and object term IDs, in that order.
 Confirm that all three terms exist on the selected MultiVault. Derive the triple and counter-triple IDs and check whether the triple already exists.
 Read the triple cost. Prepare the call, then stop. Show me the chain, contract, signer, term IDs, value and expected triple ID, and wait for my approval. Never sign or send it yourself.

@@ -17,8 +17,8 @@ Build a page that reads an atom from its testnet term ID. Connect a wallet to cr
 
 ```text
 Goal: bring this example's read-and-create flow into my React app on Intuition testnet.
-Read https://docs.intuition.systems/docs/examples/react-app.md and https://docs.intuition.systems/docs/build/react.md.
-Use exact package versions and peers from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/examples/react-app.md and https://www.docs.intuition.systems/docs/build/react.md.
+Use exact package versions and peers from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Keep the existing router, styling and wallet setup, and add only the providers this flow needs.
 Read an atom by term ID. Let the user create an atom from text, showing the exact bytes and payment before the wallet prompt.
 The user approves in their own wallet. Never sign for them.

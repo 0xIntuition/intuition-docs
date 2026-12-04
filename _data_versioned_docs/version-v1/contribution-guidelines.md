@@ -133,7 +133,7 @@ While we maintain consistent practices across all repositories, each has specifi
 
 - **GitHub Issues**: Use the Issues tab in the relevant repository for bug reports and feature requests
 - **Twitter**: Follow [@0xintuition](https://twitter.com/0xintuition) for updates
-- **Documentation**: Visit our [docs site](https://docs.intuition.systems) for comprehensive guides
+- **Documentation**: Visit our [docs site](https://www.docs.intuition.systems) for comprehensive guides
 
 ## What to Contribute
 

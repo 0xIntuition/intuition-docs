@@ -13,8 +13,8 @@ Use the same MultiVault deployment for a wallet-free atom lookup and a wallet-ap
 
 ```text
 Goal: add Intuition to my existing React app: read an atom by term ID, and create one with the connected wallet.
-Read https://docs.intuition.systems/docs/build/react.md, https://docs.intuition.systems/docs/examples/react-app.md and https://docs.intuition.systems/docs/reference/packages/react.md.
-Use exact package versions and peers from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/react.md, https://www.docs.intuition.systems/docs/examples/react-app.md and https://www.docs.intuition.systems/docs/reference/packages/react.md.
+Use exact package versions and peers from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Configure the providers for Intuition testnet, chain 13579, with the read and the write using the same MultiVault deployment.
 Show loading, empty and error states for the read.
 Before the wallet prompt, show the exact bytes, cost and chain. The user approves in their own wallet. Never sign for them.

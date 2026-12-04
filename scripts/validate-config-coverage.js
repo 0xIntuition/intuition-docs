@@ -6,6 +6,7 @@ const yaml = require('js-yaml');
 const { execFileSync, spawnSync } = require('node:child_process');
 const { versions } = require('../docs-versions.config');
 const { walkFiles } = require('./lib/docs-tree');
+const { isCanonicalHostCorrection } = require('./validate-v1-snapshot');
 const ROOT = path.resolve(__dirname, '..');
 const snapshotRoot = versions.v1.docsDir.split('/')[0];
 const FROZEN = [
@@ -26,6 +27,7 @@ function validateFreeze({
   currentHasSnapshot,
   changedFiles,
   nonModifications = [],
+  canonicalHostCorrections = [],
   labels = [],
   nightlyRun,
   repository,
@@ -38,7 +40,10 @@ function validateFreeze({
       errors.push('The foundation must not use the v1-exception label');
     return { errors, bootstrap: true };
   }
-  const touched = changedFiles.filter(isFrozen);
+  const touched = changedFiles.filter(
+    (file) => isFrozen(file) &&
+      (!canonicalHostCorrections.includes(file) || nonModifications.includes(file)),
+  );
   if (!labels.includes('v1-exception')) {
     if (touched.length)
       errors.push(
@@ -101,6 +106,16 @@ function runFreeze(root = ROOT, env = process.env) {
     changedFiles.push(diff[i + 1]);
     if (diff[i] !== 'M') nonModifications.push(diff[i + 1]);
   }
+  // Admit only an exact old-host -> canonical-host substitution in existing
+  // Markdown. Additions, deletions, type changes and all other byte edits stay frozen.
+  const mergeBase = execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], opts).trim();
+  const canonicalHostCorrections = changedFiles.filter((file) => {
+    if (!baseHasSnapshot || nonModifications.includes(file) ||
+        !file.startsWith(`${versions.v1.docsDir}/`) || !/\.mdx?$/.test(file)) return false;
+    const before = execFileSync('git', ['show', `${mergeBase}:${file}`], opts);
+    const after = execFileSync('git', ['show', `HEAD:${file}`], opts);
+    return isCanonicalHostCorrection(file, before, after);
+  });
   const event = env.GITHUB_EVENT_PATH
     ? JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
     : {};
@@ -131,6 +146,7 @@ function runFreeze(root = ROOT, env = process.env) {
     currentHasSnapshot: fs.existsSync(path.join(root, '_data_versions.json')),
     changedFiles,
     nonModifications,
+    canonicalHostCorrections,
     labels,
     nightlyRun,
     repository,
@@ -350,7 +366,7 @@ if (require.main === module) {
       const result = runFreeze();
       if (result.errors.length) throw new Error(result.errors.join('\n'));
       console.log(
-        `V1 freeze PASS: ${result.bootstrap ? 'initial snapshot byte proof retained' : 'snapshot unchanged or verified narrow GraphQL exception'}.`,
+        `V1 freeze PASS: ${result.bootstrap ? 'initial snapshot byte proof retained' : 'snapshot unchanged, canonical hostname correction, or verified narrow GraphQL exception'}.`,
       );
     } else {
       const errors = run();

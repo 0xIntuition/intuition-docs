@@ -19,8 +19,8 @@ Build three local entity anchors and two directed claims: a recording **byArtist
 
 ```text
 Goal: model my own catalog the way the music catalog example does, offline.
-Read https://docs.intuition.systems/docs/examples/music-catalog.md, https://docs.intuition.systems/docs/concepts/representation-profiles.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/examples/music-catalog.md, https://www.docs.intuition.systems/docs/concepts/representation-profiles.md and https://www.docs.intuition.systems/docs/identifier/entity-types.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Domain: [for example books, authors and series].
 Choose an entity type and identity ladder for each kind of record, and explain any identifier you could not use.
 Build the atoms and at least two directed claims. Print each atom's bytes, IID, profile and atom ID, and each claim's IDs.

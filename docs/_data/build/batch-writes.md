@@ -13,8 +13,8 @@ Create several terms and seed their vaults in dependency order, checking the res
 
 ```text
 Goal: create many atoms and triples from my dataset in dependency order, one reviewed stage at a time.
-Read https://docs.intuition.systems/docs/build/batch-writes.md, https://docs.intuition.systems/docs/build/create-atoms.md and https://docs.intuition.systems/docs/build/create-triples.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/batch-writes.md, https://www.docs.intuition.systems/docs/build/create-atoms.md and https://www.docs.intuition.systems/docs/build/create-triples.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: [my CSV or JSON of entities and relationships].
 Derive every ID offline first and skip terms that already exist. Put atoms before the triples that use them, and keep each stage within the MultiVault batch limit.
 For each stage, prepare the call and stop. Show me the stage contents, value and expected IDs, and wait for my approval. Never sign or send anything yourself.

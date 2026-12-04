@@ -1048,7 +1048,7 @@ test('agent entry asserts single visible MCP notice, bundle URLs and concrete sk
       .map((url) => `[${url}](${origin}${url})`)
       .join(' ') + ' .md';
   assert.equal(
-    check('docs-for-agents', markdown('https://docs.intuition.systems')),
+    check('docs-for-agents', markdown('https://www.docs.intuition.systems')),
     '',
   );
   assert.match(
@@ -1058,7 +1058,7 @@ test('agent entry asserts single visible MCP notice, bundle URLs and concrete sk
   assert.match(
     check(
       'docs-for-agents',
-      markdown('https://docs.intuition.systems').replace(
+      markdown('https://www.docs.intuition.systems').replace(
         'systems/docs/v1/llms.txt)',
         'systems/llms.txt)',
       ),

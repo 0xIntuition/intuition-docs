@@ -13,7 +13,7 @@ Run your own Core node from source and read its indexed graph through the Query 
 
 ```text
 Goal: read the graph from my own Core node with a small typed client.
-Read https://docs.intuition.systems/docs/build/query-core.md, https://docs.intuition.systems/docs/reference/core-query-api.md and https://docs.intuition.systems/docs/concepts/indexing-and-querying.md.
+Read https://www.docs.intuition.systems/docs/build/query-core.md, https://www.docs.intuition.systems/docs/reference/core-query-api.md and https://www.docs.intuition.systems/docs/concepts/indexing-and-querying.md.
 Build Core from its pinned source revision, not a moving branch. Wait for the health check before sending requests.
 Request one bounded page of atoms and follow pagination explicitly instead of reading everything.
 Check the HTTP status and response shape. Return structured errors for failures, and treat an empty page as a result.

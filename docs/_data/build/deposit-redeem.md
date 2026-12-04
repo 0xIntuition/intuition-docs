@@ -13,8 +13,8 @@ Deposit native assets into a term’s vault or redeem its shares for a payout, u
 
 ```text
 Goal: deposit into, or redeem from, one vault with a fresh quote and a safe minimum output.
-Read https://docs.intuition.systems/docs/build/deposit-redeem.md, https://docs.intuition.systems/docs/concepts/vaults.md and https://docs.intuition.systems/docs/contracts/bonding-curves.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/deposit-redeem.md, https://www.docs.intuition.systems/docs/concepts/vaults.md and https://www.docs.intuition.systems/docs/contracts/bonding-curves.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: the term ID, curve ID, holder address, and either a deposit amount in wei or a number of shares to redeem.
 Quote against current state. Set the minimum shares or minimum assets from that quote with a slippage tolerance I approve. Price a redemption for the actual holder.
 Prepare the call, then stop. Show me the chain, contract, signer, receiver, term, curve, value and minimum output, and wait for my approval. Never sign or send it yourself.
