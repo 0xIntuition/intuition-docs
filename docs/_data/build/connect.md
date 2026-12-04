@@ -13,8 +13,8 @@ Connect a read-only client to Intuition mainnet, testnet, or local Anvil and ver
 
 ```text
 Goal: write a read-only script that proves my app is talking to the right Intuition network.
-Read https://docs.intuition.systems/docs/build/connect.md, https://docs.intuition.systems/docs/reference/networks.md and https://docs.intuition.systems/docs/contracts/deployments.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/connect.md, https://www.docs.intuition.systems/docs/reference/networks.md and https://www.docs.intuition.systems/docs/contracts/deployments.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Network: Intuition testnet, chain 13579, unless I say otherwise. Resolve the MultiVault address for that chain from the deployments package.
 Before any contract call, read the RPC chain ID and stop with a clear error if it does not match.
 Then read getAtomCost and getAtomUriConfig from MultiVault and print them, with the cost in both wei and TRUST.

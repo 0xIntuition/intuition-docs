@@ -17,8 +17,8 @@ Review three candidates for an archived recording. One carries the same recordin
 
 ```text
 Goal: run the sameAs review from this example on my own records.
-Read https://docs.intuition.systems/docs/examples/identity-linking.md and https://docs.intuition.systems/docs/build/link-identities.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/examples/identity-linking.md and https://www.docs.intuition.systems/docs/build/link-identities.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: [one archived record and its candidate atoms, with their exact bytes].
 Preserve the historical bytes. For each candidate, record the evidence and approve or skip it with a reason. A matching title alone is not enough.
 Output an offline plan with the directed sameAs triple for each approved pair.

@@ -13,8 +13,8 @@ Use a Creation Profile to collect typed fields, validate values, and preview the
 
 ```text
 Goal: build a creation form for one entity type, driven by its Creation Profile.
-Read https://docs.intuition.systems/docs/build/creation-profiles.md, https://docs.intuition.systems/docs/concepts/classifications.md and https://docs.intuition.systems/docs/reference/packages/classifications.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/creation-profiles.md, https://www.docs.intuition.systems/docs/concepts/classifications.md and https://www.docs.intuition.systems/docs/reference/packages/classifications.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Entity type: [for example MusicRecording or Book].
 Generate the fields from the profile instead of hard-coding them. Validate values before building anything, and show each error beside its field.
 Preview the exact atom data and atom ID the form would create.

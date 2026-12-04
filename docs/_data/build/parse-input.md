@@ -13,8 +13,8 @@ Turn a pasted URL, IID, or text label into a local candidate that your applicati
 
 ```text
 Goal: add a local parser that turns whatever a user pastes into a candidate my app can review.
-Read https://docs.intuition.systems/docs/build/parse-input.md, https://docs.intuition.systems/docs/concepts/atom-parsing.md and https://docs.intuition.systems/docs/reference/packages/atom-parser.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/parse-input.md, https://www.docs.intuition.systems/docs/concepts/atom-parsing.md and https://www.docs.intuition.systems/docs/reference/packages/atom-parser.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: a pasted URL, IID or plain text label. Enforce a byte limit at the input boundary and pass the parser limit explicitly.
 Output: the result kind, the candidate and every warning, unchanged. Return structured errors for invalid identifiers and oversized input instead of throwing.
 Keep parsing local: pass remoteFetch: false, and do not fetch the URL or call any provider.

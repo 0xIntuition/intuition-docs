@@ -13,8 +13,8 @@ Create an atom on a selected MultiVault deployment and use its receipt to verify
 
 ```text
 Goal: create one atom on Intuition testnet and verify the result from its receipt.
-Read https://docs.intuition.systems/docs/build/create-atoms.md, https://docs.intuition.systems/docs/contracts/multivault.md and https://docs.intuition.systems/docs/contracts/configuration.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/create-atoms.md, https://www.docs.intuition.systems/docs/contracts/multivault.md and https://www.docs.intuition.systems/docs/contracts/configuration.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: the atom data [exact bytes or the builder input] and optional context URIs.
 Resolve MultiVault for chain 13579 and check the RPC chain ID first. Read the current atom cost and URI limits, and check the data and URIs against them.
 Prepare the call, then stop. Show me the chain, contract, signer, data, URIs, value and expected atom ID, and wait for my approval. Never sign or send it yourself.

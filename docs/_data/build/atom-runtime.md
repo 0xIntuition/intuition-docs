@@ -13,8 +13,8 @@ Process a batch of labels through one configured runtime and return an outcome f
 
 ```text
 Goal: process a batch of inputs through one configured atom runtime and get an outcome for every input.
-Read https://docs.intuition.systems/docs/build/atom-runtime.md, https://docs.intuition.systems/docs/concepts/atom-runtime.md and https://docs.intuition.systems/docs/reference/packages/atom-runtime.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/atom-runtime.md, https://www.docs.intuition.systems/docs/concepts/atom-runtime.md and https://www.docs.intuition.systems/docs/reference/packages/atom-runtime.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Configure local plugins and a memory cache. Set both concurrency limits explicitly and explain the values you chose.
 Return exactly one outcome per input, in input order, including failures and unknown classifications.
 Dispose of the runtime when the batch finishes, including after an error.

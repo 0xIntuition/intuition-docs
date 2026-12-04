@@ -23,7 +23,7 @@ const learn = [
   },
   {
     name: 'Docs',
-    href: 'https://docs.intuition.systems'
+    href: 'https://www.docs.intuition.systems/docs'
   },
   {
     name: 'Roadmap',

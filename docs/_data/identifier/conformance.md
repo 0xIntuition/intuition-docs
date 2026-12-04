@@ -42,7 +42,7 @@ The `gen1` vectors check only the value shape. To check a deriver, also reproduc
 
 ```text
 Goal: implement a canonicalizer for one IID scheme and prove it against the published test vectors.
-Read https://docs.intuition.systems/docs/identifier/conformance.md, https://docs.intuition.systems/docs/identifier/grammar.md and https://docs.intuition.systems/docs/identifier/schemes.md.
+Read https://www.docs.intuition.systems/docs/identifier/conformance.md, https://www.docs.intuition.systems/docs/identifier/grammar.md and https://www.docs.intuition.systems/docs/identifier/schemes.md.
 Scheme: [for example isrc or doi]. Follow the scheme document linked from the catalog, not memory.
 Write a pure function with no network, clock or locale input. It returns the canonical IID or a rejection.
 Fetch test-vectors.json from the specification repository at the revision these docs pin, and run every vector for the scheme.

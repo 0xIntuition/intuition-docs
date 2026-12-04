@@ -17,8 +17,8 @@ Build a recording form with a title, artist, album, recording code, and referenc
 
 ```text
 Goal: adapt the schema-backed creation form to a different entity type.
-Read https://docs.intuition.systems/docs/examples/atom-creation-form.md and https://docs.intuition.systems/docs/build/creation-profiles.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/examples/atom-creation-form.md and https://www.docs.intuition.systems/docs/build/creation-profiles.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Entity type: [for example Book or Movie].
 Generate the controls from that type's Creation Profile, validate the draft and preview the exact atom data and atom ID.
 Add a check that shows which field edits change the atom ID and which do not.

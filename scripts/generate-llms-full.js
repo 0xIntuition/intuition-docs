@@ -27,7 +27,7 @@ const { readDocs, normalizeRoute } = require('./lib/docs-tree');
 
 const ROOT = path.resolve(__dirname, '..');
 const V1_TIMESTAMPS_PATH = path.join(__dirname, 'llms-v1-last-updated.json');
-const BASE_URL = 'https://docs.intuition.systems';
+const BASE_URL = 'https://www.docs.intuition.systems';
 const LLMS_ARTIFACT_PATHS = new Set(
   Object.values(versions).flatMap((version) =>
     ['llms.txt', 'llms-medium.txt', 'llms-full.txt'].map(

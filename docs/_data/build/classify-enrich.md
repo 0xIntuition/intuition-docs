@@ -13,8 +13,8 @@ Interpret input, plan provider work, and preserve evidence without silently rewr
 
 ```text
 Goal: build an offline pipeline that parses, classifies and plans enrichment for my inputs while keeping evidence separate from identity.
-Read https://docs.intuition.systems/docs/build/classify-enrich.md, https://docs.intuition.systems/docs/concepts/atom-classification.md and https://docs.intuition.systems/docs/concepts/enrichment.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/classify-enrich.md, https://www.docs.intuition.systems/docs/concepts/atom-classification.md and https://www.docs.intuition.systems/docs/concepts/enrichment.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: a fixture file of [my labels, URLs or IIDs].
 Use an injected local provider fixture. Make no provider or network requests.
 For each input, return the parse result, the proposed classification, the planned capabilities and any field results, with the provenance of each field.

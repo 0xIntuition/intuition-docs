@@ -4,241 +4,241 @@ Version: V2
 Scope: V2 covers the packages in the release manifest and Intuition Core.
 Package source: https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea
 Core source revision: https://github.com/0xIntuition/intuition-core/tree/a402f880600f92969dc8fb013ca0f69fc9a02420
-Other versions: V1 — https://docs.intuition.systems/docs/v1/llms.txt
+Other versions: V1 — https://www.docs.intuition.systems/docs/v1/llms.txt
 
 Start with the system overview and offline quickstart, then follow the guides for your integration. V2 packages and Intuition Core have distinct read, processing, and transaction boundaries. The complete V1 documentation remains available through the other-version index above.
 
-- [llms-full.txt](https://docs.intuition.systems/llms-full.txt): Complete text of the shipped V2 pages
-- [llms-medium.txt](https://docs.intuition.systems/llms-medium.txt): Condensed V2 page summaries with metadata
+- [llms-full.txt](https://www.docs.intuition.systems/llms-full.txt): Complete text of the shipped V2 pages
+- [llms-medium.txt](https://www.docs.intuition.systems/llms-medium.txt): Condensed V2 page summaries with metadata
 
 ## Start here
 
-- [Intuition V2](https://docs.intuition.systems/docs.md): Choose an application, agent, Core, or plugin development path
-- [How the pieces fit](https://docs.intuition.systems/docs/get-started/how-it-fits.md): Understand the concept ladder, package layers, and Core services
-- [Offline quickstart](https://docs.intuition.systems/docs/get-started/quickstart.md): Derive an IID, representation profile, and atom ID without a network connection
-- [First on-chain write](https://docs.intuition.systems/docs/get-started/first-write.md): Create a testnet atom, deposit, and read the resulting position
-- [Choose your packages](https://docs.intuition.systems/docs/get-started/choose-packages.md): Map your task to published packages and their references
-- [Versions and release status](https://docs.intuition.systems/docs/get-started/versions.md): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
-- [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1.md): Compare APIs and locate replacement pages
+- [Intuition V2](https://www.docs.intuition.systems/docs.md): Choose an application, agent, Core, or plugin development path
+- [How the pieces fit](https://www.docs.intuition.systems/docs/get-started/how-it-fits.md): Understand the concept ladder, package layers, and Core services
+- [Offline quickstart](https://www.docs.intuition.systems/docs/get-started/quickstart.md): Derive an IID, representation profile, and atom ID without a network connection
+- [First on-chain write](https://www.docs.intuition.systems/docs/get-started/first-write.md): Create a testnet atom, deposit, and read the resulting position
+- [Choose your packages](https://www.docs.intuition.systems/docs/get-started/choose-packages.md): Map your task to published packages and their references
+- [Versions and release status](https://www.docs.intuition.systems/docs/get-started/versions.md): Check dual ESM/CommonJS releases, exact pins, source revisions, and installation hazards
+- [Migrate from V1](https://www.docs.intuition.systems/docs/get-started/migrate-from-v1.md): Compare APIs and locate replacement pages
 
-- [Governance](https://docs.intuition.systems/docs/contracts/governance.md): Understand veTRUST vetoes, timelocks, and retained multisig powers
+- [Governance](https://www.docs.intuition.systems/docs/contracts/governance.md): Understand veTRUST vetoes, timelocks, and retained multisig powers
 
 ## Learn the model
 
-- [Concept map](https://docs.intuition.systems/docs/concepts.md): Follow the reading order and distinguish identity, meaning, processing, and writes
-- [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles.md): Separate canonical profile rules, current builder behavior, and companion metadata
-- [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes.md): Understand plans, signing, submission, receipts, and indexing
+- [Concept map](https://www.docs.intuition.systems/docs/concepts.md): Follow the reading order and distinguish identity, meaning, processing, and writes
+- [Representation profiles](https://www.docs.intuition.systems/docs/concepts/representation-profiles.md): Separate canonical profile rules, current builder behavior, and companion metadata
+- [Protocol writes](https://www.docs.intuition.systems/docs/concepts/protocol-writes.md): Understand plans, signing, submission, receipts, and indexing
 
 ## Build an integration
 
-- [Build guides](https://docs.intuition.systems/docs/build.md): Choose a task from setting up a network to querying your Core node
-- [Install packages](https://docs.intuition.systems/docs/build/install.md): Select exact package versions, ESM or CommonJS setup, and required peers
-- [Creation Profiles](https://docs.intuition.systems/docs/build/creation-profiles.md): Inspect classification fields and build typed atom payloads
-- [Classify and enrich](https://docs.intuition.systems/docs/build/classify-enrich.md): Compose bounded processing and handle partial results
-- [Action plans](https://docs.intuition.systems/docs/build/action-plans.md): Prepare transaction envelopes before execution
-- [Query Core](https://docs.intuition.systems/docs/build/query-core.md): Read indexed data through the source-built Core Query API
-- [The SDK read client](https://docs.intuition.systems/docs/build/read-with-sdk.md): Understand why the hosted V1 client is not a V2 read path
-- [Worked examples](https://docs.intuition.systems/docs/examples.md): Follow complete projects for creation forms, predicate selection, identity linking, React applications, Core queries, and a music catalog
-- [Music catalog](https://docs.intuition.systems/docs/examples/music-catalog.md): Build synthetic identities, predicates, triples, and processing results offline
+- [Build guides](https://www.docs.intuition.systems/docs/build.md): Choose a task from setting up a network to querying your Core node
+- [Install packages](https://www.docs.intuition.systems/docs/build/install.md): Select exact package versions, ESM or CommonJS setup, and required peers
+- [Creation Profiles](https://www.docs.intuition.systems/docs/build/creation-profiles.md): Inspect classification fields and build typed atom payloads
+- [Classify and enrich](https://www.docs.intuition.systems/docs/build/classify-enrich.md): Compose bounded processing and handle partial results
+- [Action plans](https://www.docs.intuition.systems/docs/build/action-plans.md): Prepare transaction envelopes before execution
+- [Query Core](https://www.docs.intuition.systems/docs/build/query-core.md): Read indexed data through the source-built Core Query API
+- [The SDK read client](https://www.docs.intuition.systems/docs/build/read-with-sdk.md): Understand why the hosted V1 client is not a V2 read path
+- [Worked examples](https://www.docs.intuition.systems/docs/examples.md): Follow complete projects for creation forms, predicate selection, identity linking, React applications, Core queries, and a music catalog
+- [Music catalog](https://www.docs.intuition.systems/docs/examples/music-catalog.md): Build synthetic identities, predicates, triples, and processing results offline
 
 ## Build with agents or extend processing
 
-- [Build with AI agents](https://docs.intuition.systems/docs/agents.md): Follow the reading and verification contract before preparing actions
-- [Docs for agents](https://docs.intuition.systems/docs/agents/docs-for-agents.md): Fetch individual Markdown pages or a version-specific bundle
-- [Prepare transactions with the CLI](https://docs.intuition.systems/docs/agents/cli.md): Encode calldata for a human to review
-- [Agent skills](https://docs.intuition.systems/docs/agents/skills.md): Install the intuition and erc8004-agent-layer contract-level skills for V1 and V2
-- [Write a classification plugin](https://docs.intuition.systems/docs/core/classification-plugin.md): Implement and test a classifier and wire it into a Core source fork
+- [Build with AI agents](https://www.docs.intuition.systems/docs/agents.md): Follow the reading and verification contract before preparing actions
+- [Docs for agents](https://www.docs.intuition.systems/docs/agents/docs-for-agents.md): Fetch individual Markdown pages or a version-specific bundle
+- [Prepare transactions with the CLI](https://www.docs.intuition.systems/docs/agents/cli.md): Encode calldata for a human to review
+- [Agent skills](https://www.docs.intuition.systems/docs/agents/skills.md): Install the intuition and erc8004-agent-layer contract-level skills for V1 and V2
+- [Write a classification plugin](https://www.docs.intuition.systems/docs/core/classification-plugin.md): Implement and test a classifier and wire it into a Core source fork
 
 ## Operate Intuition Core
 
-- [Intuition Core](https://docs.intuition.systems/docs/core.md): Trace chain events into the node’s graph and Query API
-- [Run a node](https://docs.intuition.systems/docs/core/run-a-node.md): Build the pinned source and verify its indexing scope
-- [Enrichment providers](https://docs.intuition.systems/docs/core/enrichment-providers.md): Choose a provider and interpret partial results
-- [Write an enrichment plugin](https://docs.intuition.systems/docs/core/enrichment-plugin.md): Attach artifacts with an injected transport and test failure paths
+- [Intuition Core](https://www.docs.intuition.systems/docs/core.md): Trace chain events into the node’s graph and Query API
+- [Run a node](https://www.docs.intuition.systems/docs/core/run-a-node.md): Build the pinned source and verify its indexing scope
+- [Enrichment providers](https://www.docs.intuition.systems/docs/core/enrichment-providers.md): Choose a provider and interpret partial results
+- [Write an enrichment plugin](https://www.docs.intuition.systems/docs/core/enrichment-plugin.md): Attach artifacts with an injected transport and test failure paths
 
 ## Smart contracts and the Intuition Identifier
 
-- [Smart contracts](https://docs.intuition.systems/docs/contracts.md): Map every contract on Intuition and Base, its upgrade path and its artifacts
-- [MultiVault](https://docs.intuition.systems/docs/contracts/multivault.md): Create terms, deposit and redeem by curve, approve delegates, batch calls and trace fees
-- [Bonding curves](https://docs.intuition.systems/docs/contracts/bonding-curves.md): Look up registered curve IDs, pricing formulas and dynamic-fee curve steps
-- [Atom wallets](https://docs.intuition.systems/docs/contracts/atom-wallets.md): Find an atom's smart account, collect its deposit fees and claim ownership
-- [TRUST token](https://docs.intuition.systems/docs/contracts/trust-token.md): Distinguish TRUST on Base, native TRUST and WTRUST, and bridge between chains
-- [TrustBonding](https://docs.intuition.systems/docs/contracts/trust-bonding.md): Lock WTRUST, compute epoch rewards from utilization and claim in time
-- [Emissions](https://docs.intuition.systems/docs/contracts/emissions.md): Compute any epoch's emissions and follow the mint, bridge, claim and reclaim flow
-- [FeeProxy](https://docs.intuition.systems/docs/contracts/fee-proxy.md): Register as an affiliate and earn a fee on routed deposits and creations
-- [Periphery contracts](https://docs.intuition.systems/docs/contracts/periphery.md): Find the bridge, swap router and emissions automation contracts
-- [Deployments](https://docs.intuition.systems/docs/contracts/deployments.md): Look up every contract address by chain
-- [Intuition Identifier](https://docs.intuition.systems/docs/identifier.md): Read the IID specification overview and chapter map
-- [IID grammar](https://docs.intuition.systems/docs/identifier/grammar.md): Parse, validate and compare an IID string
-- [Entity types and identity ladders](https://docs.intuition.systems/docs/identifier/entity-types.md): Choose the identifier to mint for each of the 36 entity types
-- [The gen1 scheme](https://docs.intuition.systems/docs/identifier/gen1.md): Derive and reproduce a Class C identifier
-- [Conformance and test vectors](https://docs.intuition.systems/docs/identifier/conformance.md): Check an implementation against the 170 published vectors
+- [Smart contracts](https://www.docs.intuition.systems/docs/contracts.md): Map every contract on Intuition and Base, its upgrade path and its artifacts
+- [MultiVault](https://www.docs.intuition.systems/docs/contracts/multivault.md): Create terms, deposit and redeem by curve, approve delegates, batch calls and trace fees
+- [Bonding curves](https://www.docs.intuition.systems/docs/contracts/bonding-curves.md): Look up registered curve IDs, pricing formulas and dynamic-fee curve steps
+- [Atom wallets](https://www.docs.intuition.systems/docs/contracts/atom-wallets.md): Find an atom's smart account, collect its deposit fees and claim ownership
+- [TRUST token](https://www.docs.intuition.systems/docs/contracts/trust-token.md): Distinguish TRUST on Base, native TRUST and WTRUST, and bridge between chains
+- [TrustBonding](https://www.docs.intuition.systems/docs/contracts/trust-bonding.md): Lock WTRUST, compute epoch rewards from utilization and claim in time
+- [Emissions](https://www.docs.intuition.systems/docs/contracts/emissions.md): Compute any epoch's emissions and follow the mint, bridge, claim and reclaim flow
+- [FeeProxy](https://www.docs.intuition.systems/docs/contracts/fee-proxy.md): Register as an affiliate and earn a fee on routed deposits and creations
+- [Periphery contracts](https://www.docs.intuition.systems/docs/contracts/periphery.md): Find the bridge, swap router and emissions automation contracts
+- [Deployments](https://www.docs.intuition.systems/docs/contracts/deployments.md): Look up every contract address by chain
+- [Intuition Identifier](https://www.docs.intuition.systems/docs/identifier.md): Read the IID specification overview and chapter map
+- [IID grammar](https://www.docs.intuition.systems/docs/identifier/grammar.md): Parse, validate and compare an IID string
+- [Entity types and identity ladders](https://www.docs.intuition.systems/docs/identifier/entity-types.md): Choose the identifier to mint for each of the 36 entity types
+- [The gen1 scheme](https://www.docs.intuition.systems/docs/identifier/gen1.md): Derive and reproduce a Class C identifier
+- [Conformance and test vectors](https://www.docs.intuition.systems/docs/identifier/conformance.md): Check an implementation against the 170 published vectors
 
 ## Look up an API or get help
 
-- [Reference](https://docs.intuition.systems/docs/reference.md): Find packages, contracts, networks and definitions
-- [Core Query API](https://docs.intuition.systems/docs/reference/core-query-api.md): Look up graph operations, access requirements and responses
-- [Atom services API](https://docs.intuition.systems/docs/reference/atom-services-api.md): Process an input without persisting its output
-- [IID schemes](https://docs.intuition.systems/docs/identifier/schemes.md): Look up identifier namespaces and normalization examples
-- [Predicates](https://docs.intuition.systems/docs/reference/predicates.md): Find a relationship by name and atom ID
+- [Reference](https://www.docs.intuition.systems/docs/reference.md): Find packages, contracts, networks and definitions
+- [Core Query API](https://www.docs.intuition.systems/docs/reference/core-query-api.md): Look up graph operations, access requirements and responses
+- [Atom services API](https://www.docs.intuition.systems/docs/reference/atom-services-api.md): Process an input without persisting its output
+- [IID schemes](https://www.docs.intuition.systems/docs/identifier/schemes.md): Look up identifier namespaces and normalization examples
+- [Predicates](https://www.docs.intuition.systems/docs/reference/predicates.md): Find a relationship by name and atom ID
 
-- [Packages by layer](https://docs.intuition.systems/docs/reference/packages.md): Inspect all 21 packages, their runtime graph, and public entry points
-- [SDK API reference](https://docs.intuition.systems/docs/reference/sdk.md): Read declarations generated from the pinned package source
-- [Networks](https://docs.intuition.systems/docs/reference/networks.md): Look up chain IDs, RPC endpoints, explorers and the testnet faucet
-- [Compatibility](https://docs.intuition.systems/docs/reference/compatibility.md): Check the package, peer, contract, and Core compatibility boundaries
-- [Community](https://docs.intuition.systems/docs/community.md): Get help and connect with the Intuition community
-- [Release notes](https://docs.intuition.systems/docs/community/release-notes.md): Trace a change to its package release or Core revision
-- [Contribute to the docs](https://docs.intuition.systems/docs/community/contributing.md): Update a source region, sync the example and verify the page
+- [Packages by layer](https://www.docs.intuition.systems/docs/reference/packages.md): Inspect all 21 packages, their runtime graph, and public entry points
+- [SDK API reference](https://www.docs.intuition.systems/docs/reference/sdk.md): Read declarations generated from the pinned package source
+- [Networks](https://www.docs.intuition.systems/docs/reference/networks.md): Look up chain IDs, RPC endpoints, explorers and the testnet faucet
+- [Compatibility](https://www.docs.intuition.systems/docs/reference/compatibility.md): Check the package, peer, contract, and Core compatibility boundaries
+- [Community](https://www.docs.intuition.systems/docs/community.md): Get help and connect with the Intuition community
+- [Release notes](https://www.docs.intuition.systems/docs/community/release-notes.md): Trace a change to its package release or Core revision
+- [Contribute to the docs](https://www.docs.intuition.systems/docs/community/contributing.md): Update a source region, sync the example and verify the page
 
 ## Optional
 
 Complete directory: every authored documentation page, one line each.
 
-- [Intuition developer docs](https://docs.intuition.systems/docs.md)
-- [Build with AI agents](https://docs.intuition.systems/docs/agents.md)
-- [Prepare transactions with the CLI](https://docs.intuition.systems/docs/agents/cli.md)
-- [Docs for agents](https://docs.intuition.systems/docs/agents/docs-for-agents.md)
-- [Install the agent skills](https://docs.intuition.systems/docs/agents/skills.md)
-- [Build guides](https://docs.intuition.systems/docs/build.md)
-- [Build action plans and envelopes](https://docs.intuition.systems/docs/build/action-plans.md)
-- [Compose an atom runtime](https://docs.intuition.systems/docs/build/atom-runtime.md)
-- [Batch writes](https://docs.intuition.systems/docs/build/batch-writes.md)
-- [Classify and enrich atoms](https://docs.intuition.systems/docs/build/classify-enrich.md)
-- [Connect to a network](https://docs.intuition.systems/docs/build/connect.md)
-- [Create atoms](https://docs.intuition.systems/docs/build/create-atoms.md)
-- [Create triples](https://docs.intuition.systems/docs/build/create-triples.md)
-- [Build creation forms](https://docs.intuition.systems/docs/build/creation-profiles.md)
-- [Deposit and redeem](https://docs.intuition.systems/docs/build/deposit-redeem.md)
-- [Derive IDs and IIDs](https://docs.intuition.systems/docs/build/derive-ids.md)
-- [Route writes through the FeeProxy](https://docs.intuition.systems/docs/build/fee-proxy.md)
-- [Install and pin the packages](https://docs.intuition.systems/docs/build/install.md)
-- [Link identities with sameAs](https://docs.intuition.systems/docs/build/link-identities.md)
-- [Parse user input](https://docs.intuition.systems/docs/build/parse-input.md)
-- [Query a Core node](https://docs.intuition.systems/docs/build/query-core.md)
-- [Use React hooks](https://docs.intuition.systems/docs/build/react.md)
-- [The SDK read client](https://docs.intuition.systems/docs/build/read-with-sdk.md)
-- [Suggest relationships and pick predicates](https://docs.intuition.systems/docs/build/suggest-relationships.md)
-- [Test locally](https://docs.intuition.systems/docs/build/test-locally.md)
-- [Get help](https://docs.intuition.systems/docs/community.md)
-- [Contribute to the docs](https://docs.intuition.systems/docs/community/contributing.md)
-- [Ecosystem](https://docs.intuition.systems/docs/community/ecosystem.md)
-- [Release notes](https://docs.intuition.systems/docs/community/release-notes.md)
-- [Concept map](https://docs.intuition.systems/docs/concepts.md)
-- [Atom classification](https://docs.intuition.systems/docs/concepts/atom-classification.md)
-- [Atom parsing](https://docs.intuition.systems/docs/concepts/atom-parsing.md)
-- [Atom runtime and pipelines](https://docs.intuition.systems/docs/concepts/atom-runtime.md)
-- [Atoms](https://docs.intuition.systems/docs/concepts/atoms.md)
-- [Bonding curves](https://docs.intuition.systems/docs/concepts/bonding-curves.md)
-- [Classifications and Creation Profiles](https://docs.intuition.systems/docs/concepts/classifications.md)
-- [Deterministic IDs](https://docs.intuition.systems/docs/concepts/deterministic-ids.md)
-- [Enrichment](https://docs.intuition.systems/docs/concepts/enrichment.md)
-- [Fees, epochs and rewards](https://docs.intuition.systems/docs/concepts/fees-and-rewards.md)
-- [The identity ladder](https://docs.intuition.systems/docs/concepts/identity-ladder.md)
-- [The Intuition Identifier (IID)](https://docs.intuition.systems/docs/concepts/iid.md)
-- [The IID registry](https://docs.intuition.systems/docs/concepts/iid-registry.md)
-- [Schemes and canonical form](https://docs.intuition.systems/docs/concepts/iid-schemes.md)
-- [Indexing and querying](https://docs.intuition.systems/docs/concepts/indexing-and-querying.md)
-- [Predicates](https://docs.intuition.systems/docs/concepts/predicates.md)
-- [Protocol writes](https://docs.intuition.systems/docs/concepts/protocol-writes.md)
-- [Representation profiles](https://docs.intuition.systems/docs/concepts/representation-profiles.md)
-- [sameAs and identity linking](https://docs.intuition.systems/docs/concepts/same-as.md)
-- [schema.org vocabulary](https://docs.intuition.systems/docs/concepts/schema-org.md)
-- [Signals](https://docs.intuition.systems/docs/concepts/signals.md)
-- [Triples, counter-triples and nested triples](https://docs.intuition.systems/docs/concepts/triples.md)
-- [Vaults, shares and positions](https://docs.intuition.systems/docs/concepts/vaults.md)
-- [Smart contracts](https://docs.intuition.systems/docs/contracts.md)
-- [Atom wallets](https://docs.intuition.systems/docs/contracts/atom-wallets.md)
-- [Audits](https://docs.intuition.systems/docs/contracts/audits.md)
-- [Bonding curves](https://docs.intuition.systems/docs/contracts/bonding-curves.md)
-- [Configuration and URI limits](https://docs.intuition.systems/docs/contracts/configuration.md)
-- [Deployments](https://docs.intuition.systems/docs/contracts/deployments.md)
-- [Emissions](https://docs.intuition.systems/docs/contracts/emissions.md)
-- [Events and errors](https://docs.intuition.systems/docs/contracts/events-and-errors.md)
-- [FeeProxy](https://docs.intuition.systems/docs/contracts/fee-proxy.md)
-- [Governance](https://docs.intuition.systems/docs/contracts/governance.md)
-- [MultiVault](https://docs.intuition.systems/docs/contracts/multivault.md)
-- [Periphery contracts](https://docs.intuition.systems/docs/contracts/periphery.md)
-- [TrustBonding](https://docs.intuition.systems/docs/contracts/trust-bonding.md)
-- [TRUST token](https://docs.intuition.systems/docs/contracts/trust-token.md)
-- [Intuition Core](https://docs.intuition.systems/docs/core.md)
-- [Architecture](https://docs.intuition.systems/docs/core/architecture.md)
-- [Write a classification plugin](https://docs.intuition.systems/docs/core/classification-plugin.md)
-- [Configuration](https://docs.intuition.systems/docs/core/configuration.md)
-- [Write an enrichment plugin](https://docs.intuition.systems/docs/core/enrichment-plugin.md)
-- [Enrichment providers](https://docs.intuition.systems/docs/core/enrichment-providers.md)
-- [Scope what you index](https://docs.intuition.systems/docs/core/indexing-scope.md)
-- [Run a local devnet](https://docs.intuition.systems/docs/core/local-devnet.md)
-- [How Core uses the packages](https://docs.intuition.systems/docs/core/packages.md)
-- [Releases](https://docs.intuition.systems/docs/core/releases.md)
-- [Run your own node](https://docs.intuition.systems/docs/core/run-a-node.md)
-- [Troubleshooting](https://docs.intuition.systems/docs/core/troubleshooting.md)
-- [What you can build](https://docs.intuition.systems/docs/examples.md)
-- [Schema-backed atom creation form](https://docs.intuition.systems/docs/examples/atom-creation-form.md)
-- [Read the graph from Core's Query API](https://docs.intuition.systems/docs/examples/core-query-api.md)
-- [sameAs identity linking](https://docs.intuition.systems/docs/examples/identity-linking.md)
-- [Build a music catalog](https://docs.intuition.systems/docs/examples/music-catalog.md)
-- [Predicate picker with relationship suggestions](https://docs.intuition.systems/docs/examples/predicate-picker.md)
-- [React app with @0xintuition/react](https://docs.intuition.systems/docs/examples/react-app.md)
-- [Choose your packages](https://docs.intuition.systems/docs/get-started/choose-packages.md)
-- [Quickstart: your first on-chain write](https://docs.intuition.systems/docs/get-started/first-write.md)
-- [How the pieces fit](https://docs.intuition.systems/docs/get-started/how-it-fits.md)
-- [Migrate from V1](https://docs.intuition.systems/docs/get-started/migrate-from-v1.md)
-- [Quickstart: an atom ID and IID offline](https://docs.intuition.systems/docs/get-started/quickstart.md)
-- [Versions and release status](https://docs.intuition.systems/docs/get-started/versions.md)
-- [Intuition Identifier](https://docs.intuition.systems/docs/identifier.md)
-- [Conformance and test vectors](https://docs.intuition.systems/docs/identifier/conformance.md)
-- [Entity types and identity ladders](https://docs.intuition.systems/docs/identifier/entity-types.md)
-- [The gen1 scheme](https://docs.intuition.systems/docs/identifier/gen1.md)
-- [Governance and contributing](https://docs.intuition.systems/docs/identifier/governance.md)
-- [Grammar and comparison](https://docs.intuition.systems/docs/identifier/grammar.md)
-- [Identity classes and openness tiers](https://docs.intuition.systems/docs/identifier/identity-classes.md)
-- [NORM-1 normalization](https://docs.intuition.systems/docs/identifier/normalization.md)
-- [IID scheme catalog](https://docs.intuition.systems/docs/identifier/schemes.md)
-- [Reference](https://docs.intuition.systems/docs/reference.md)
-- [Atom services API](https://docs.intuition.systems/docs/reference/atom-services-api.md)
-- [Compatibility](https://docs.intuition.systems/docs/reference/compatibility.md)
-- [Core Query API](https://docs.intuition.systems/docs/reference/core-query-api.md)
-- [Glossary](https://docs.intuition.systems/docs/reference/glossary.md)
-- [Networks](https://docs.intuition.systems/docs/reference/networks.md)
-- [Testnet faucet](https://docs.intuition.systems/docs/reference/networks/faucet.md)
-- [Packages](https://docs.intuition.systems/docs/reference/packages.md)
-- [@0xintuition/atom-classification](https://docs.intuition.systems/docs/reference/packages/atom-classification.md)
-- [@0xintuition/atom-enrichment](https://docs.intuition.systems/docs/reference/packages/atom-enrichment.md)
-- [@0xintuition/atom-parser](https://docs.intuition.systems/docs/reference/packages/atom-parser.md)
-- [@0xintuition/atom-runtime](https://docs.intuition.systems/docs/reference/packages/atom-runtime.md)
-- [@0xintuition/classifications](https://docs.intuition.systems/docs/reference/packages/classifications.md)
-- [@0xintuition/cli](https://docs.intuition.systems/docs/reference/packages/cli.md)
-- [@0xintuition/curves](https://docs.intuition.systems/docs/reference/packages/curves.md)
-- [@0xintuition/deployments](https://docs.intuition.systems/docs/reference/packages/deployments.md)
-- [@0xintuition/ids](https://docs.intuition.systems/docs/reference/packages/ids.md)
-- [@0xintuition/iid](https://docs.intuition.systems/docs/reference/packages/iid.md)
-- [@0xintuition/iid-ladder](https://docs.intuition.systems/docs/reference/packages/iid-ladder.md)
-- [@0xintuition/iid-registry](https://docs.intuition.systems/docs/reference/packages/iid-registry.md)
-- [@0xintuition/iid-spec](https://docs.intuition.systems/docs/reference/packages/iid-spec.md)
-- [@0xintuition/periphery](https://docs.intuition.systems/docs/reference/packages/periphery.md)
-- [@0xintuition/pipeline-runtime](https://docs.intuition.systems/docs/reference/packages/pipeline-runtime.md)
-- [@0xintuition/predicates](https://docs.intuition.systems/docs/reference/packages/predicates.md)
-- [@0xintuition/primitives](https://docs.intuition.systems/docs/reference/packages/primitives.md)
-- [@0xintuition/protocol](https://docs.intuition.systems/docs/reference/packages/protocol.md)
-- [@0xintuition/react](https://docs.intuition.systems/docs/reference/packages/react.md)
-- [@0xintuition/schema-org](https://docs.intuition.systems/docs/reference/packages/schema-org.md)
-- [@0xintuition/sdk](https://docs.intuition.systems/docs/reference/packages/sdk.md)
-- [Predicate catalog](https://docs.intuition.systems/docs/reference/predicates.md)
-- [SDK function reference](https://docs.intuition.systems/docs/reference/sdk.md)
-- [API client](https://docs.intuition.systems/docs/reference/sdk/api.md)
-- [Dynamic-fee curve actions](https://docs.intuition.systems/docs/reference/sdk/dynamic-fee-curve.md)
-- [FeeProxy URI creation](https://docs.intuition.systems/docs/reference/sdk/fee-proxy.md)
-- [FeeProxy affiliate profile](https://docs.intuition.systems/docs/reference/sdk/fee-proxy-affiliate-profile.md)
-- [FeeProxy plans and execution](https://docs.intuition.systems/docs/reference/sdk/fee-proxy-builders.md)
-- [FeeProxy refund preparation](https://docs.intuition.systems/docs/reference/sdk/fee-proxy-claim-refund-if-any.md)
-- [MultiVault actions](https://docs.intuition.systems/docs/reference/sdk/multivault.md)
-- [Bridge action envelopes](https://docs.intuition.systems/docs/reference/sdk/plans-base.md)
-- [Dynamic-fee action envelopes](https://docs.intuition.systems/docs/reference/sdk/plans-dynamic-fee-curve.md)
-- [FeeProxy action envelopes](https://docs.intuition.systems/docs/reference/sdk/plans-fee-proxy.md)
-- [MultiVault action envelopes](https://docs.intuition.systems/docs/reference/sdk/plans-multivault.md)
-- [TrustBonding action envelopes](https://docs.intuition.systems/docs/reference/sdk/plans-trust-bonding.md)
-- [Portfolio reads](https://docs.intuition.systems/docs/reference/sdk/portfolio.md)
-- [Create and validate action envelopes](https://docs.intuition.systems/docs/reference/sdk/schema-create-agent-action-envelope.md)
-- [Resolve action targets](https://docs.intuition.systems/docs/reference/sdk/schema-resolve-agent-action-target.md)
-- [Action envelope types](https://docs.intuition.systems/docs/reference/sdk/schema-types.md)
-- [TrustBonding actions](https://docs.intuition.systems/docs/reference/sdk/trust-bonding.md)
+- [Intuition developer docs](https://www.docs.intuition.systems/docs.md)
+- [Build with AI agents](https://www.docs.intuition.systems/docs/agents.md)
+- [Prepare transactions with the CLI](https://www.docs.intuition.systems/docs/agents/cli.md)
+- [Docs for agents](https://www.docs.intuition.systems/docs/agents/docs-for-agents.md)
+- [Install the agent skills](https://www.docs.intuition.systems/docs/agents/skills.md)
+- [Build guides](https://www.docs.intuition.systems/docs/build.md)
+- [Build action plans and envelopes](https://www.docs.intuition.systems/docs/build/action-plans.md)
+- [Compose an atom runtime](https://www.docs.intuition.systems/docs/build/atom-runtime.md)
+- [Batch writes](https://www.docs.intuition.systems/docs/build/batch-writes.md)
+- [Classify and enrich atoms](https://www.docs.intuition.systems/docs/build/classify-enrich.md)
+- [Connect to a network](https://www.docs.intuition.systems/docs/build/connect.md)
+- [Create atoms](https://www.docs.intuition.systems/docs/build/create-atoms.md)
+- [Create triples](https://www.docs.intuition.systems/docs/build/create-triples.md)
+- [Build creation forms](https://www.docs.intuition.systems/docs/build/creation-profiles.md)
+- [Deposit and redeem](https://www.docs.intuition.systems/docs/build/deposit-redeem.md)
+- [Derive IDs and IIDs](https://www.docs.intuition.systems/docs/build/derive-ids.md)
+- [Route writes through the FeeProxy](https://www.docs.intuition.systems/docs/build/fee-proxy.md)
+- [Install and pin the packages](https://www.docs.intuition.systems/docs/build/install.md)
+- [Link identities with sameAs](https://www.docs.intuition.systems/docs/build/link-identities.md)
+- [Parse user input](https://www.docs.intuition.systems/docs/build/parse-input.md)
+- [Query a Core node](https://www.docs.intuition.systems/docs/build/query-core.md)
+- [Use React hooks](https://www.docs.intuition.systems/docs/build/react.md)
+- [The SDK read client](https://www.docs.intuition.systems/docs/build/read-with-sdk.md)
+- [Suggest relationships and pick predicates](https://www.docs.intuition.systems/docs/build/suggest-relationships.md)
+- [Test locally](https://www.docs.intuition.systems/docs/build/test-locally.md)
+- [Get help](https://www.docs.intuition.systems/docs/community.md)
+- [Contribute to the docs](https://www.docs.intuition.systems/docs/community/contributing.md)
+- [Ecosystem](https://www.docs.intuition.systems/docs/community/ecosystem.md)
+- [Release notes](https://www.docs.intuition.systems/docs/community/release-notes.md)
+- [Concept map](https://www.docs.intuition.systems/docs/concepts.md)
+- [Atom classification](https://www.docs.intuition.systems/docs/concepts/atom-classification.md)
+- [Atom parsing](https://www.docs.intuition.systems/docs/concepts/atom-parsing.md)
+- [Atom runtime and pipelines](https://www.docs.intuition.systems/docs/concepts/atom-runtime.md)
+- [Atoms](https://www.docs.intuition.systems/docs/concepts/atoms.md)
+- [Bonding curves](https://www.docs.intuition.systems/docs/concepts/bonding-curves.md)
+- [Classifications and Creation Profiles](https://www.docs.intuition.systems/docs/concepts/classifications.md)
+- [Deterministic IDs](https://www.docs.intuition.systems/docs/concepts/deterministic-ids.md)
+- [Enrichment](https://www.docs.intuition.systems/docs/concepts/enrichment.md)
+- [Fees, epochs and rewards](https://www.docs.intuition.systems/docs/concepts/fees-and-rewards.md)
+- [The identity ladder](https://www.docs.intuition.systems/docs/concepts/identity-ladder.md)
+- [The Intuition Identifier (IID)](https://www.docs.intuition.systems/docs/concepts/iid.md)
+- [The IID registry](https://www.docs.intuition.systems/docs/concepts/iid-registry.md)
+- [Schemes and canonical form](https://www.docs.intuition.systems/docs/concepts/iid-schemes.md)
+- [Indexing and querying](https://www.docs.intuition.systems/docs/concepts/indexing-and-querying.md)
+- [Predicates](https://www.docs.intuition.systems/docs/concepts/predicates.md)
+- [Protocol writes](https://www.docs.intuition.systems/docs/concepts/protocol-writes.md)
+- [Representation profiles](https://www.docs.intuition.systems/docs/concepts/representation-profiles.md)
+- [sameAs and identity linking](https://www.docs.intuition.systems/docs/concepts/same-as.md)
+- [schema.org vocabulary](https://www.docs.intuition.systems/docs/concepts/schema-org.md)
+- [Signals](https://www.docs.intuition.systems/docs/concepts/signals.md)
+- [Triples, counter-triples and nested triples](https://www.docs.intuition.systems/docs/concepts/triples.md)
+- [Vaults, shares and positions](https://www.docs.intuition.systems/docs/concepts/vaults.md)
+- [Smart contracts](https://www.docs.intuition.systems/docs/contracts.md)
+- [Atom wallets](https://www.docs.intuition.systems/docs/contracts/atom-wallets.md)
+- [Audits](https://www.docs.intuition.systems/docs/contracts/audits.md)
+- [Bonding curves](https://www.docs.intuition.systems/docs/contracts/bonding-curves.md)
+- [Configuration and URI limits](https://www.docs.intuition.systems/docs/contracts/configuration.md)
+- [Deployments](https://www.docs.intuition.systems/docs/contracts/deployments.md)
+- [Emissions](https://www.docs.intuition.systems/docs/contracts/emissions.md)
+- [Events and errors](https://www.docs.intuition.systems/docs/contracts/events-and-errors.md)
+- [FeeProxy](https://www.docs.intuition.systems/docs/contracts/fee-proxy.md)
+- [Governance](https://www.docs.intuition.systems/docs/contracts/governance.md)
+- [MultiVault](https://www.docs.intuition.systems/docs/contracts/multivault.md)
+- [Periphery contracts](https://www.docs.intuition.systems/docs/contracts/periphery.md)
+- [TrustBonding](https://www.docs.intuition.systems/docs/contracts/trust-bonding.md)
+- [TRUST token](https://www.docs.intuition.systems/docs/contracts/trust-token.md)
+- [Intuition Core](https://www.docs.intuition.systems/docs/core.md)
+- [Architecture](https://www.docs.intuition.systems/docs/core/architecture.md)
+- [Write a classification plugin](https://www.docs.intuition.systems/docs/core/classification-plugin.md)
+- [Configuration](https://www.docs.intuition.systems/docs/core/configuration.md)
+- [Write an enrichment plugin](https://www.docs.intuition.systems/docs/core/enrichment-plugin.md)
+- [Enrichment providers](https://www.docs.intuition.systems/docs/core/enrichment-providers.md)
+- [Scope what you index](https://www.docs.intuition.systems/docs/core/indexing-scope.md)
+- [Run a local devnet](https://www.docs.intuition.systems/docs/core/local-devnet.md)
+- [How Core uses the packages](https://www.docs.intuition.systems/docs/core/packages.md)
+- [Releases](https://www.docs.intuition.systems/docs/core/releases.md)
+- [Run your own node](https://www.docs.intuition.systems/docs/core/run-a-node.md)
+- [Troubleshooting](https://www.docs.intuition.systems/docs/core/troubleshooting.md)
+- [What you can build](https://www.docs.intuition.systems/docs/examples.md)
+- [Schema-backed atom creation form](https://www.docs.intuition.systems/docs/examples/atom-creation-form.md)
+- [Read the graph from Core's Query API](https://www.docs.intuition.systems/docs/examples/core-query-api.md)
+- [sameAs identity linking](https://www.docs.intuition.systems/docs/examples/identity-linking.md)
+- [Build a music catalog](https://www.docs.intuition.systems/docs/examples/music-catalog.md)
+- [Predicate picker with relationship suggestions](https://www.docs.intuition.systems/docs/examples/predicate-picker.md)
+- [React app with @0xintuition/react](https://www.docs.intuition.systems/docs/examples/react-app.md)
+- [Choose your packages](https://www.docs.intuition.systems/docs/get-started/choose-packages.md)
+- [Quickstart: your first on-chain write](https://www.docs.intuition.systems/docs/get-started/first-write.md)
+- [How the pieces fit](https://www.docs.intuition.systems/docs/get-started/how-it-fits.md)
+- [Migrate from V1](https://www.docs.intuition.systems/docs/get-started/migrate-from-v1.md)
+- [Quickstart: an atom ID and IID offline](https://www.docs.intuition.systems/docs/get-started/quickstart.md)
+- [Versions and release status](https://www.docs.intuition.systems/docs/get-started/versions.md)
+- [Intuition Identifier](https://www.docs.intuition.systems/docs/identifier.md)
+- [Conformance and test vectors](https://www.docs.intuition.systems/docs/identifier/conformance.md)
+- [Entity types and identity ladders](https://www.docs.intuition.systems/docs/identifier/entity-types.md)
+- [The gen1 scheme](https://www.docs.intuition.systems/docs/identifier/gen1.md)
+- [Governance and contributing](https://www.docs.intuition.systems/docs/identifier/governance.md)
+- [Grammar and comparison](https://www.docs.intuition.systems/docs/identifier/grammar.md)
+- [Identity classes and openness tiers](https://www.docs.intuition.systems/docs/identifier/identity-classes.md)
+- [NORM-1 normalization](https://www.docs.intuition.systems/docs/identifier/normalization.md)
+- [IID scheme catalog](https://www.docs.intuition.systems/docs/identifier/schemes.md)
+- [Reference](https://www.docs.intuition.systems/docs/reference.md)
+- [Atom services API](https://www.docs.intuition.systems/docs/reference/atom-services-api.md)
+- [Compatibility](https://www.docs.intuition.systems/docs/reference/compatibility.md)
+- [Core Query API](https://www.docs.intuition.systems/docs/reference/core-query-api.md)
+- [Glossary](https://www.docs.intuition.systems/docs/reference/glossary.md)
+- [Networks](https://www.docs.intuition.systems/docs/reference/networks.md)
+- [Testnet faucet](https://www.docs.intuition.systems/docs/reference/networks/faucet.md)
+- [Packages](https://www.docs.intuition.systems/docs/reference/packages.md)
+- [@0xintuition/atom-classification](https://www.docs.intuition.systems/docs/reference/packages/atom-classification.md)
+- [@0xintuition/atom-enrichment](https://www.docs.intuition.systems/docs/reference/packages/atom-enrichment.md)
+- [@0xintuition/atom-parser](https://www.docs.intuition.systems/docs/reference/packages/atom-parser.md)
+- [@0xintuition/atom-runtime](https://www.docs.intuition.systems/docs/reference/packages/atom-runtime.md)
+- [@0xintuition/classifications](https://www.docs.intuition.systems/docs/reference/packages/classifications.md)
+- [@0xintuition/cli](https://www.docs.intuition.systems/docs/reference/packages/cli.md)
+- [@0xintuition/curves](https://www.docs.intuition.systems/docs/reference/packages/curves.md)
+- [@0xintuition/deployments](https://www.docs.intuition.systems/docs/reference/packages/deployments.md)
+- [@0xintuition/ids](https://www.docs.intuition.systems/docs/reference/packages/ids.md)
+- [@0xintuition/iid](https://www.docs.intuition.systems/docs/reference/packages/iid.md)
+- [@0xintuition/iid-ladder](https://www.docs.intuition.systems/docs/reference/packages/iid-ladder.md)
+- [@0xintuition/iid-registry](https://www.docs.intuition.systems/docs/reference/packages/iid-registry.md)
+- [@0xintuition/iid-spec](https://www.docs.intuition.systems/docs/reference/packages/iid-spec.md)
+- [@0xintuition/periphery](https://www.docs.intuition.systems/docs/reference/packages/periphery.md)
+- [@0xintuition/pipeline-runtime](https://www.docs.intuition.systems/docs/reference/packages/pipeline-runtime.md)
+- [@0xintuition/predicates](https://www.docs.intuition.systems/docs/reference/packages/predicates.md)
+- [@0xintuition/primitives](https://www.docs.intuition.systems/docs/reference/packages/primitives.md)
+- [@0xintuition/protocol](https://www.docs.intuition.systems/docs/reference/packages/protocol.md)
+- [@0xintuition/react](https://www.docs.intuition.systems/docs/reference/packages/react.md)
+- [@0xintuition/schema-org](https://www.docs.intuition.systems/docs/reference/packages/schema-org.md)
+- [@0xintuition/sdk](https://www.docs.intuition.systems/docs/reference/packages/sdk.md)
+- [Predicate catalog](https://www.docs.intuition.systems/docs/reference/predicates.md)
+- [SDK function reference](https://www.docs.intuition.systems/docs/reference/sdk.md)
+- [API client](https://www.docs.intuition.systems/docs/reference/sdk/api.md)
+- [Dynamic-fee curve actions](https://www.docs.intuition.systems/docs/reference/sdk/dynamic-fee-curve.md)
+- [FeeProxy URI creation](https://www.docs.intuition.systems/docs/reference/sdk/fee-proxy.md)
+- [FeeProxy affiliate profile](https://www.docs.intuition.systems/docs/reference/sdk/fee-proxy-affiliate-profile.md)
+- [FeeProxy plans and execution](https://www.docs.intuition.systems/docs/reference/sdk/fee-proxy-builders.md)
+- [FeeProxy refund preparation](https://www.docs.intuition.systems/docs/reference/sdk/fee-proxy-claim-refund-if-any.md)
+- [MultiVault actions](https://www.docs.intuition.systems/docs/reference/sdk/multivault.md)
+- [Bridge action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/plans-base.md)
+- [Dynamic-fee action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/plans-dynamic-fee-curve.md)
+- [FeeProxy action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/plans-fee-proxy.md)
+- [MultiVault action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/plans-multivault.md)
+- [TrustBonding action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/plans-trust-bonding.md)
+- [Portfolio reads](https://www.docs.intuition.systems/docs/reference/sdk/portfolio.md)
+- [Create and validate action envelopes](https://www.docs.intuition.systems/docs/reference/sdk/schema-create-agent-action-envelope.md)
+- [Resolve action targets](https://www.docs.intuition.systems/docs/reference/sdk/schema-resolve-agent-action-target.md)
+- [Action envelope types](https://www.docs.intuition.systems/docs/reference/sdk/schema-types.md)
+- [TrustBonding actions](https://www.docs.intuition.systems/docs/reference/sdk/trust-bonding.md)

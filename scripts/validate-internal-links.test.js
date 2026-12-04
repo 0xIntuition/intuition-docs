@@ -21,7 +21,7 @@ test('Markdown URLs resolve only for authored documents, including the home rout
   const cases = [
     '/docs.md#intro',
     '/docs/v1.md?q=one',
-    'https://docs.intuition.systems/docs/v1/renamed.md?q=0#x',
+    'https://www.docs.intuition.systems/docs/v1/renamed.md?q=0#x',
     'https://elsewhere.test/docs/missing.md',
     '/docs/icon.png',
   ];
@@ -32,7 +32,7 @@ test('Markdown URLs resolve only for authored documents, including the home rout
   assert.deepEqual(run({ root, files: ['index.txt'] }).errors, []);
   fs.appendFileSync(
     path.join(root, 'index.txt'),
-    '\n[Missing](/docs/absent.md?x#y)',
+    '\n[Missing](https://www.docs.intuition.systems/docs/absent.md?x#y)',
   );
   assert.deepEqual(run({ root, files: ['index.txt'] }).errors, [
     'index.txt:6 → /docs/absent.md',

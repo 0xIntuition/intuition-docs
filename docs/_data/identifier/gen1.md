@@ -51,7 +51,7 @@ You can reproduce the hash with any Keccak-256 tool. With Foundry, `cast keccak 
 
 ```text
 Goal: implement gen1 derivation and reproduce the published worked example exactly.
-Read https://docs.intuition.systems/docs/identifier/gen1.md, https://docs.intuition.systems/docs/identifier/normalization.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
+Read https://www.docs.intuition.systems/docs/identifier/gen1.md, https://www.docs.intuition.systems/docs/identifier/normalization.md and https://www.docs.intuition.systems/docs/identifier/entity-types.md.
 Implement NORM-1 in its frozen step order, with full Unicode case folding instead of simple lowercasing.
 Build the preimage exactly as specified: c before f, keys in f sorted by UTF-16 code units, no whitespace and JCS string escaping.
 Hash with Keccak-256 and keep the first 16 bytes as lowercase hex. The rung tag is not part of the preimage.

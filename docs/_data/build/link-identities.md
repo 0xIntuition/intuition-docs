@@ -13,8 +13,8 @@ Prepare a `sameAs` triple when two existing atoms refer to the same recording an
 
 ```text
 Goal: decide whether two atoms describe the same recording and, if they do, plan a sameAs claim.
-Read https://docs.intuition.systems/docs/build/link-identities.md, https://docs.intuition.systems/docs/concepts/same-as.md and https://docs.intuition.systems/docs/identifier/entity-types.md.
-Use exact package versions from https://docs.intuition.systems/intuition-release.json and public entry points only.
+Read https://www.docs.intuition.systems/docs/build/link-identities.md, https://www.docs.intuition.systems/docs/concepts/same-as.md and https://www.docs.intuition.systems/docs/identifier/entity-types.md.
+Use exact package versions from https://www.docs.intuition.systems/intuition-release.json and public entry points only.
 Input: the exact original bytes of both atoms and the source records behind them.
 Compare entity level and identifiers, not titles alone. Record each piece of evidence and the decision.
 If the evidence supports a link, output the planned sameAs triple with its IDs. Otherwise output the reason for not linking.

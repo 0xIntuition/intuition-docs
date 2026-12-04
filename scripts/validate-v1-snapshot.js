@@ -13,6 +13,17 @@ const ROOT = path.resolve(__dirname, '..');
 // record must identify its file, oldTarget, newTarget, occurrences and evidence.
 const LINK_FIXES = [];
 
+// Site-wide hostname maintenance is independent of the frozen V1 content.
+// Match the complete HTTPS host so lookalike domains are never rewritten.
+function canonicalizeDocsHost(content) {
+  return content.replace(/https:\/\/docs\.intuition\.systems(?=$|[/?#\s)<>"'`])/g, 'https://www.docs.intuition.systems');
+}
+
+function isCanonicalHostCorrection(file, before, after) {
+  return file.startsWith(`${versions.v1.docsDir}/`) && /\.mdx?$/.test(file) &&
+    before !== after && canonicalizeDocsHost(before) === after;
+}
+
 function applyLinkFixes(content, relativePath, fixes = LINK_FIXES) {
   let expected = content;
   for (const fix of fixes.filter((entry) => entry.file === relativePath)) {
@@ -31,7 +42,7 @@ function compareSnapshot(baseFiles, snapshotFiles, fixes = LINK_FIXES) {
   for (const [relativePath, original] of baseFiles) {
     const actual = snapshotFiles.get(relativePath);
     if (actual === undefined) { failures.push(`Missing snapshot file: ${relativePath}`); continue; }
-    const expected = applyLinkFixes(transformContent(original), relativePath, fixes);
+    const expected = canonicalizeDocsHost(applyLinkFixes(transformContent(original), relativePath, fixes));
     if (actual !== expected) failures.push(`Unexpected snapshot content change: ${relativePath}`);
   }
   for (const relativePath of snapshotFiles.keys()) {
@@ -80,4 +91,4 @@ if (require.main === module) {
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
 
-module.exports = { LINK_FIXES, applyLinkFixes, compareSnapshot, validateSnapshot, validateVersionMetadata };
+module.exports = { LINK_FIXES, canonicalizeDocsHost, isCanonicalHostCorrection, applyLinkFixes, compareSnapshot, validateSnapshot, validateVersionMetadata };

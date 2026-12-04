@@ -1,12 +1,12 @@
 # Intuition Documentation
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-docs.intuition.systems-brightgreen)](https://docs.intuition.systems)
+[![Documentation](https://img.shields.io/badge/docs-www.docs.intuition.systems-brightgreen)](https://www.docs.intuition.systems/docs)
 [![Node Version](https://img.shields.io/badge/node-22.22%2B%20%7C%2024.13%2B-brightgreen)](https://nodejs.org)
 
 Welcome to the official documentation repository for **Intuition** — the world's first open, semantic, and decentralized knowledge graph. This repository contains comprehensive guides, API references, and developer resources for building with the trust protocol that's revolutionizing how we create, verify, and share knowledge online.
 
-**Live Documentation**: [docs.intuition.systems](https://docs.intuition.systems)
+**Live Documentation**: [www.docs.intuition.systems/docs](https://www.docs.intuition.systems/docs)
 
 ## Table of Contents
 
@@ -191,9 +191,9 @@ Each version has an index, a condensed bundle, and a full-text bundle. The root 
 
 | Format | V2 | V1 |
 | --- | --- | --- |
-| Index | [/llms.txt](https://docs.intuition.systems/llms.txt) | [/docs/v1/llms.txt](https://docs.intuition.systems/docs/v1/llms.txt) |
-| Condensed | [/llms-medium.txt](https://docs.intuition.systems/llms-medium.txt) | [/docs/v1/llms-medium.txt](https://docs.intuition.systems/docs/v1/llms-medium.txt) |
-| Full text | [/llms-full.txt](https://docs.intuition.systems/llms-full.txt) | [/docs/v1/llms-full.txt](https://docs.intuition.systems/docs/v1/llms-full.txt) |
+| Index | [/llms.txt](https://www.docs.intuition.systems/llms.txt) | [/docs/v1/llms.txt](https://www.docs.intuition.systems/docs/v1/llms.txt) |
+| Condensed | [/llms-medium.txt](https://www.docs.intuition.systems/llms-medium.txt) | [/docs/v1/llms-medium.txt](https://www.docs.intuition.systems/docs/v1/llms-medium.txt) |
+| Full text | [/llms-full.txt](https://www.docs.intuition.systems/llms-full.txt) | [/docs/v1/llms-full.txt](https://www.docs.intuition.systems/docs/v1/llms-full.txt) |
 
 Each index links directly to Markdown for individual pages. Append `.md` to the canonical HTML route after removing any trailing slash. The home pages export to `/docs.md` and `/docs/v1.md`. On older URLs, follow the client redirect or its canonical link before appending the extension. Each content page also advertises the absolute export URL in its HTML head with `rel="alternate"` and `type="text/markdown"`. The two generated V1 category indexes provide HTML only.
 
@@ -216,7 +216,7 @@ This documentation site is built with:
 ### Official Services
 
 - **[Intuition Website](https://intuition.systems)** — Learn about the project and team
-- **[Documentation](https://docs.intuition.systems)** — This documentation site (live)
+- **[Documentation](https://www.docs.intuition.systems/docs)** — This documentation site (live)
 - **[Protocol Explorer](https://portal.intuition.systems)** — Explore the knowledge graph
 - **[Network Hub](https://testnet.hub.intuition.systems/)** — Testnet development environment and tools
 - **[Forum](https://atlas.discourse.group)** — Community discussions and support
