@@ -45,7 +45,7 @@ export default function VersionSwitcher({
       (version) => activeDoc && version.name === activeVersion?.name,
     ) ??
     items.find((version) => version.name === preferredVersion?.name) ??
-    items.find((version) => version.name === 'current') ??
+    items.find((version) => version.isLast) ??
     items[0];
 
   useEffect(() => setOpen(false), [pathname, search, hash]);

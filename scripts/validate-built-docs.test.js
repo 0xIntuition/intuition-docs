@@ -185,6 +185,21 @@ test('AC-3/4/17 rejects wrong badges, indexing, edit links, banner copy and targ
   );
 });
 test('AC-10/26/27 rejects unlabelled V1 chrome and forbidden page-body links', () => {
+  for (const className of ['docs-brand', 'guides-top-header', 'docs-footer__brand']) {
+    const homeLink = `<a class="${className}" href="${v1}">Documentation</a>`;
+    assert.deepEqual(assertDocHtml(htmlV2 + homeLink, {
+      version: versions.current,
+      doc,
+    }), []);
+    assert.match(assertDocHtml(htmlV2 + homeLink.replace(`href="${v1}"`, `href="${v1}/graphql-api/overview"`), {
+      version: versions.current,
+      doc,
+    }).join('\n'), /unlabelled/);
+  }
+  assert.match(assertDocHtml(htmlV2 + `<a href="${v1}">Unlabelled</a>`, {
+    version: versions.current,
+    doc,
+  }).join('\n'), /unlabelled/);
   assert.match(
     assertDocHtml(htmlV2.replace('GraphQL API (V1)', 'GraphQL API'), {
       version: versions.current,

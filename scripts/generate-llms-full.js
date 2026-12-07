@@ -787,7 +787,7 @@ function parseSections(versionName = 'current', { rootDir = ROOT } = {}) {
     isEligibleDocFile(record.absolutePath, version, rootDir),
   );
   const routeMaps = buildDocRouteMaps(records, version, rootDir);
-  const manifest = version.isDefault ? readManifest(rootDir) : null;
+  const manifest = version.name === versions.current.name ? readManifest(rootDir) : null;
 
   return records.map((record) => {
     const {
@@ -871,7 +871,7 @@ function readCuratedIndexSource(version = versions.current, options = {}) {
     path.join(ROOT, version.llmsIndexSource),
     'utf-8',
   );
-  const withHeader = version.isDefault
+  const withHeader = version.name === versions.current.name
     ? source.replace(
         '<!-- version-header -->',
         generateHeader(version, 'index', options).trimEnd(),
@@ -928,7 +928,7 @@ function versionScope(version) {
 }
 
 function generateHeader(version, format = 'index', { manifest } = {}) {
-  if (version.isDefault && manifest === undefined) manifest = readManifest();
+  if (version.name === versions.current.name && manifest === undefined) manifest = readManifest();
   const suffix =
     format === 'full'
       ? ' — full text'
@@ -944,7 +944,7 @@ function generateHeader(version, format = 'index', { manifest } = {}) {
     `Version: ${version.label}`,
     `Scope: ${versionScope(version)}`,
   ];
-  if (version.isDefault) {
+  if (version.name === versions.current.name) {
     if (manifest) {
       if (
         manifest.source?.repository !==

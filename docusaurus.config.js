@@ -1,4 +1,4 @@
-const { versions, lastVersion, includeCurrentVersion } = require('./docs-versions.config');
+const { versions, lastVersion, defaultVersion, includeCurrentVersion } = require('./docs-versions.config');
 const { redirects, createRedirects } = require('./redirects.config');
 
 // CSS variables keep Prism's inline styles in sync with the active docs theme.
@@ -163,7 +163,7 @@ const config = {
       },
       navbar: {
         logo: {
-          href: '/docs',
+          href: defaultVersion.routeBase,
           src: '/logo/light.svg',
           srcDark: '/logo/dark.svg',
           alt: 'Intuition Documentation',
@@ -174,7 +174,7 @@ const config = {
         items: [
           {
             label: 'Documentation',
-            to: 'docs',
+            to: defaultVersion.routeBase,
             className: 'guides-top-header',
             position: 'left',
           },

@@ -244,6 +244,7 @@ test('switcher uses native document state, saves the preference and exposes both
     .map((version) => ({
       ...version,
       label: config[version.name].label,
+      isLast: config[version.name].isDefault,
       docs: version.docs.map((doc) => ({ ...doc, path: doc.path + '/' })),
     }))
     .reverse();
@@ -349,11 +350,13 @@ test('switcher uses native document state, saves the preference and exposes both
   html = render();
   assert.match(html, />V1<\/button>/);
   assert.deepEqual(currentLinks(html), [['V1', 'true']]);
+  preferredVersion = available[1];
+  assert.deepEqual(currentLinks(render()), [['V2', 'true']]);
   preferredVersion = { name: 'missing' };
-  assert.match(render(), />V2<\/button>/);
+  assert.match(render(), />V1<\/button>/);
   preferredVersion = undefined;
   html = render();
-  assert.deepEqual(currentLinks(html), [['V2', 'true']]);
+  assert.deepEqual(currentLinks(html), [['V1', 'true']]);
   assert.match(html, /href="\/docs\/\?x=1">V2/);
   assert.doesNotMatch(html, /#keep/);
 });

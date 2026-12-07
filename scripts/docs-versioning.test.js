@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { versions, getVersion } = require('../docs-versions.config');
+const { versions, getVersion, lastVersion, defaultVersion } = require('../docs-versions.config');
 const { legacyRedirects, v2Renames, redirects, createRedirects } = require('../redirects.config');
 const { rewriteTarget, transformContent, checkContent } = require('./codemods/v1-prefix-links');
 const { docMetadata, parseFrontMatter, readDocs, normalizeRoute, walkFiles } = require('./lib/docs-tree');
@@ -24,6 +24,9 @@ test('version table includes every required native and tooling value', () => {
   const fields = ['name', 'label', 'docsDir', 'routeBase', 'llmsDir', 'llmsIndexSource', 'isDefault', 'searchTag', 'path', 'banner', 'badge', 'noIndex'];
   for (const version of Object.values(versions)) for (const field of fields) assert.ok(Object.hasOwn(version, field), field);
   assert.equal(getVersion('v2'), versions.current);
+  assert.equal(lastVersion, 'v1');
+  assert.equal(defaultVersion, versions.v1);
+  assert.deepEqual(Object.values(versions).filter((version) => version.isDefault), [defaultVersion]);
   assert.throws(() => getVersion('future'), /Unknown documentation version/);
   assert.throws(() => getVersion('__proto__'), /Unknown documentation version/);
   assert.match(versions.v1.sourceCommit, /^[0-9a-f]{40}$/);
@@ -35,7 +38,7 @@ test('Docusaurus uses native version options and development-only filtering', ()
     return JSON.parse(stdout);
   }
   const production = config({ NODE_ENV: 'production', DOCS_VERSIONS: 'current' });
-  assert.equal(production.docs.lastVersion, 'current');
+  assert.equal(production.docs.lastVersion, 'v1');
   assert.equal(production.docs.includeCurrentVersion, true);
   assert.deepEqual(production.docs.versions, {
     current: { label: 'V2', path: '', banner: 'none', badge: true, noIndex: false },
@@ -48,6 +51,7 @@ test('Docusaurus uses native version options and development-only filtering', ()
   assert.equal(production.markdown.hooks.onBrokenMarkdownLinks, 'throw');
   assert.deepEqual(production.sitemap.ignorePatterns, ['**/tags/**', '/api/*', '/docs/v1/**']);
   assert.equal(production.navbar[0].label, 'Documentation');
+  assert.equal(production.navbar[0].to, '/docs/v1');
   assert.deepEqual(production.navbar[1], { type: 'custom-versionSwitcher', position: 'left' });
   assert.deepEqual(config({ NODE_ENV: 'development', DOCS_VERSIONS: ' current, v1 ' }).docs.onlyIncludeVersions, ['current', 'v1']);
   assert.equal(config({ NODE_ENV: 'development', DOCS_VERSIONS: '' }).docs.onlyIncludeVersions, undefined);

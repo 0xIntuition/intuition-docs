@@ -136,7 +136,7 @@ function exportMetadata(doc, version, manifest, baseUrl) {
     typeof metadata.description !== 'string'
   )
     throw new Error(`Missing native title/description: ${doc.id}`);
-  if (version.isDefault) {
+  if (version.name === versions.current.name) {
     const front = doc.frontMatter;
     if (
       typeof front.kind !== 'string' ||
