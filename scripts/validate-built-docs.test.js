@@ -599,11 +599,11 @@ test('built checker validates exact Markdown metadata, all deployment addresses 
 test('switcher requires both mapped destinations and exactly one accessible current version', () => {
   const { assertVersionSwitcher, parseHtml } = require('./validate-built-docs');
   const targets = [
-    { label: 'V2', href: '/docs/agents' },
+    { label: 'V2 (Beta)', href: '/docs/agents' },
     { label: 'V1', href: '/docs/v1/experimental-applications/mcp-server' },
   ];
   const html =
-    '<div data-docs-version-switcher="desktop"><button>V2</button><ul><li><a aria-current="page" href="/docs/agents/">V2</a></li><li><a href="' +
+    '<div data-docs-version-switcher="desktop"><button>V2 (Beta)</button><ul><li><a aria-current="page" href="/docs/agents/">V2 (Beta)</a></li><li><a href="' +
     targets[1].href +
     '">V1</a></li></ul></div>';
   assert.deepEqual(

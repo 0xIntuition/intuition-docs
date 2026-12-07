@@ -38,7 +38,12 @@ export default function VersionSwitcher({
   const toggle = useRef<HTMLButtonElement>(null);
   const listId = useId();
   const items = ['current', 'v1'].flatMap((name) =>
-    versions.filter((version) => version.name === name),
+    versions
+      .filter((version) => version.name === name)
+      .map((version) => ({
+        ...version,
+        label: version.name === 'current' ? `${version.label} (Beta)` : version.label,
+      })),
   );
   const displayed =
     items.find(

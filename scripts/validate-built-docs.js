@@ -190,6 +190,9 @@ function routeFile(build, route) {
   );
 }
 function assertVersionSwitcher(tree, version, targets) {
+  const label = version.name === versions.current.name
+    ? `${version.label} (Beta)`
+    : version.label;
   const switches = nodes(
     tree,
     (node) => node.attrs?.['data-docs-version-switcher'] === 'desktop',
@@ -201,9 +204,9 @@ function assertVersionSwitcher(tree, version, targets) {
   const current = links.filter((link) => link.attrs['aria-current'] === 'page');
   if (
     toggles.length !== 1 ||
-    visibleText(toggles[0]) !== version.label ||
+    visibleText(toggles[0]) !== label ||
     current.length !== 1 ||
-    visibleText(current[0]) !== version.label ||
+    visibleText(current[0]) !== label ||
     links.length !== targets.length ||
     targets.some(
       ({ label, href }, i) =>
@@ -884,7 +887,9 @@ function run({ root = ROOT, phase, buildLog } = {}) {
             entries.docs.find((item) => item.id === paired) ??
             entries.docs.find((item) => item.id === doc.id);
           return {
-            label: candidate.label,
+            label: candidate.name === versions.current.name
+              ? `${candidate.label} (Beta)`
+              : candidate.label,
             href: match?.path ?? candidate.routeBase,
           };
         });
