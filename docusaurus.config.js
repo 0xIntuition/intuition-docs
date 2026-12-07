@@ -1,5 +1,14 @@
-const { versions, lastVersion, includeCurrentVersion } = require('./docs-versions.config');
+const { versions, lastVersion, defaultVersion, includeCurrentVersion } = require('./docs-versions.config');
 const { redirects, createRedirects } = require('./redirects.config');
+
+const onlyIncludeVersions = process.env.NODE_ENV === 'development' && process.env.DOCS_VERSIONS
+  ? process.env.DOCS_VERSIONS.split(',').map((name) => name.trim()).filter(Boolean)
+  : undefined;
+// Keep the site default at V1, but let development load a subset without it.
+// Pass every requested name through so Docusaurus still rejects invalid filters.
+const docsLastVersion = onlyIncludeVersions && !onlyIncludeVersions.includes(lastVersion)
+  ? onlyIncludeVersions[0]
+  : lastVersion;
 
 // CSS variables keep Prism's inline styles in sync with the active docs theme.
 const docsCodeTheme = {
@@ -119,15 +128,13 @@ const config = {
           id: '_data',
           routeBasePath: versions.current.routeBase,
           ...defaultSettings,
-          lastVersion,
+          lastVersion: docsLastVersion,
           includeCurrentVersion,
           versions: Object.fromEntries(Object.values(versions).map(
             ({ name, label, path, banner, badge, noIndex }) =>
               [name, { label, path, banner, badge, noIndex }],
           )),
-          ...(process.env.NODE_ENV === 'development' && process.env.DOCS_VERSIONS
-            ? { onlyIncludeVersions: process.env.DOCS_VERSIONS.split(',').map((name) => name.trim()).filter(Boolean) }
-            : {}),
+          ...(onlyIncludeVersions ? { onlyIncludeVersions } : {}),
         },
         blog: false,
         theme: {
@@ -163,7 +170,7 @@ const config = {
       },
       navbar: {
         logo: {
-          href: '/docs',
+          href: defaultVersion.routeBase,
           src: '/logo/light.svg',
           srcDark: '/logo/dark.svg',
           alt: 'Intuition Documentation',
@@ -174,7 +181,7 @@ const config = {
         items: [
           {
             label: 'Documentation',
-            to: 'docs',
+            to: defaultVersion.routeBase,
             className: 'guides-top-header',
             position: 'left',
           },

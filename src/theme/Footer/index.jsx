@@ -5,6 +5,7 @@ import { useVersions } from '@docusaurus/plugin-content-docs/client';
 import { getDeveloperLinks } from '../../components/homepage/developerLinks.mjs';
 import HomeFooter from '../../components/homepage/HomeFooter';
 import { REPLAY_HREF } from '@site/src/learn/components/onboarding/landing';
+import { defaultVersion } from '@site/docs-versions.config';
 
 export default function FooterWrapper() {
   const { pathname } = useLocation();
@@ -18,7 +19,7 @@ export default function FooterWrapper() {
     return (
       <footer className="docs-footer">
         <div className="docs-footer__inner">
-          <Link to="/docs" className="docs-footer__brand">
+          <Link to={defaultVersion.routeBase} className="docs-footer__brand">
             Intuition / Docs
           </Link>
           <div className="docs-footer__developers">

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { EXAMPLE_ROUTES, readExampleGrid } = require('./lib/example-cards');
-const { versions } = require('../docs-versions.config');
+const { versions, defaultVersion } = require('../docs-versions.config');
 const { redirects, createRedirects } = require('../redirects.config');
 const { walkFiles, readDocs, normalizeRoute } = require('./lib/docs-tree');
 const {
@@ -190,6 +190,9 @@ function routeFile(build, route) {
   );
 }
 function assertVersionSwitcher(tree, version, targets) {
+  const label = version.name === versions.current.name
+    ? `${version.label} (Beta)`
+    : version.label;
   const switches = nodes(
     tree,
     (node) => node.attrs?.['data-docs-version-switcher'] === 'desktop',
@@ -201,9 +204,9 @@ function assertVersionSwitcher(tree, version, targets) {
   const current = links.filter((link) => link.attrs['aria-current'] === 'page');
   if (
     toggles.length !== 1 ||
-    visibleText(toggles[0]) !== version.label ||
+    visibleText(toggles[0]) !== label ||
     current.length !== 1 ||
-    visibleText(current[0]) !== version.label ||
+    visibleText(current[0]) !== label ||
     links.length !== targets.length ||
     targets.some(
       ({ label, href }, i) =>
@@ -393,7 +396,7 @@ function assertMarkdown(
     version: version.label,
     llms_index: llmsUrl(version),
   };
-  if (version.isDefault) {
+  if (version.name === versions.current.name) {
     const {
       kind,
       reader,
@@ -421,7 +424,7 @@ function assertMarkdown(
   } catch (error) {
     errors.push(`invalid Markdown front matter: ${error.message}`);
   }
-  if (version.isDefault && phase >= 5) {
+  if (version.name === versions.current.name && phase >= 5) {
     const block = {
       'identifier/schemes': 'iid-schemes',
       'reference/predicates': 'predicates',
@@ -432,10 +435,10 @@ function assertMarkdown(
         ...assertExportedTableRows(markdown, source, block, BASE_URL),
       );
   }
-  if (version.isDefault && phase >= 4 && doc.id === 'examples/index') {
+  if (version.name === versions.current.name && phase >= 4 && doc.id === 'examples/index') {
     errors.push(...assertExportedCards(markdown, source, BASE_URL));
   }
-  if (doc.id === 'contracts/deployments' && version.isDefault) {
+  if (doc.id === 'contracts/deployments' && version.name === versions.current.name) {
     // The source validator checks this generated block against the isolated pinned package.
     const block = source?.body.match(
       /\{\/\* generated:start deployments \*\/\}([\s\S]*?)\{\/\* generated:end \*\/\}/,
@@ -663,10 +666,17 @@ function assertDocHtml(
         (node) => node.tag === 'a' && !within(node, body),
       )) {
         const href = link.attrs.href || '';
+        // Home links follow the site's default version. Other links into V1
+        // from V2 chrome still need an explicit version label.
+        const defaultHome = href === defaultVersion.routeBase &&
+          ['docs-brand', 'guides-top-header', 'docs-footer__brand'].some(
+            (className) => hasClass(link, className),
+          );
         if (
           (href === versions.v1.routeBase ||
             href.startsWith(`${versions.v1.routeBase}/`)) &&
-          !/(?:\(V1\)$|^V1$)/.test(visibleText(link))
+          !/(?:\(V1\)$|^V1$)/.test(visibleText(link)) &&
+          !defaultHome
         )
           errors.push(`unlabelled V1 chrome link: ${href}`);
       }
@@ -867,8 +877,8 @@ function run({ root = ROOT, phase, buildLog } = {}) {
         }
         switchTargets = Object.values(versions).map((candidate) => {
           const entries = loaded.find((entry) => entry.name === candidate.name);
-          const side = version.isDefault ? 'v2' : 'v1';
-          const other = version.isDefault ? 'v1' : 'v2';
+          const side = version.name === versions.current.name ? 'v2' : 'v1';
+          const other = version.name === versions.current.name ? 'v1' : 'v2';
           const paired =
             candidate === version
               ? undefined
@@ -877,7 +887,9 @@ function run({ root = ROOT, phase, buildLog } = {}) {
             entries.docs.find((item) => item.id === paired) ??
             entries.docs.find((item) => item.id === doc.id);
           return {
-            label: candidate.label,
+            label: candidate.name === versions.current.name
+              ? `${candidate.label} (Beta)`
+              : candidate.label,
             href: match?.path ?? candidate.routeBase,
           };
         });

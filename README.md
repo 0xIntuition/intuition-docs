@@ -99,7 +99,7 @@ The built site will be in the `build/` directory.
 
 ## Documentation Structure
 
-This repository uses [Docusaurus](https://docusaurus.io/) with native docs versioning. V2 is the default at `/docs` and covers the new generation of Intuition packages and Intuition Core. V1 at `/docs/v1` preserves the documentation for the `intuition-ts` packages and `intuition-rs` services.
+This repository uses [Docusaurus](https://docusaurus.io/) with native docs versioning. V1 is the default navigation destination at `/docs/v1` and preserves the documentation for the `intuition-ts` packages and `intuition-rs` services. V2 remains at `/docs` and covers the new generation of Intuition packages and Intuition Core. Existing page and text-bundle URLs are independent of the default version.
 
 ```
 intuition-docs/

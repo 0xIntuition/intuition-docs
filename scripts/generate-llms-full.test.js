@@ -354,7 +354,7 @@ for (const version of Object.values(versions)) {
       assert.match(head, /Scope:/);
       assert.match(head, /Other versions:/);
       assert.doesNotMatch(head, /(?:SDK|protocol) [234]\.x/i);
-      if (version.isDefault) {
+      if (version.name === versions.current.name) {
         const manifest = require('../static/intuition-release.json');
         assert.ok(
           head.includes(

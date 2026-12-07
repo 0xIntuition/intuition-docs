@@ -5,6 +5,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import ThemedImage from '@theme/ThemedImage';
 import { useVersions } from '@docusaurus/plugin-content-docs/client';
 import { getDeveloperLinks } from './developerLinks.mjs';
+import { defaultVersion } from '@site/docs-versions.config';
 import {
   XIcon,
   DiscordIcon,
@@ -23,7 +24,7 @@ const learn = [
   },
   {
     name: 'Docs',
-    href: 'https://www.docs.intuition.systems/docs'
+    href: `https://www.docs.intuition.systems${defaultVersion.routeBase}`
   },
   {
     name: 'Roadmap',

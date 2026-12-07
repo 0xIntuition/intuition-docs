@@ -244,6 +244,7 @@ test('switcher uses native document state, saves the preference and exposes both
     .map((version) => ({
       ...version,
       label: config[version.name].label,
+      isLast: config[version.name].isDefault,
       docs: version.docs.map((doc) => ({ ...doc, path: doc.path + '/' })),
     }))
     .reverse();
@@ -305,7 +306,7 @@ test('switcher uses native document state, saves the preference and exposes both
     );
   const currentLinks = (html) =>
     Array.from(
-      html.matchAll(/<a\b[^>]*\baria-current="([^"]+)"[^>]*>(V[12])<\/a>/g),
+      html.matchAll(/<a\b[^>]*\baria-current="([^"]+)"[^>]*>(V1|V2 \(Beta\))<\/a>/g),
       ([, state, label]) => [label, state],
     );
   let html = render(true);
@@ -313,9 +314,9 @@ test('switcher uses native document state, saves the preference and exposes both
   assert.match(html, /^<li[^>]*data-docs-version-switcher="mobile"/);
   assert.match(
     html,
-    /<ul[^>]*><li[^>]*><a[^>]*href="\/docs\/agents\/skills\/\?x=1">V2<\/a><\/li><li[^>]*><a[^>]*aria-current="page"[^>]*href="\/docs\/v1\/getting-started\/ai-skills\/\?x=1#keep">V1<\/a>/,
+    /<ul[^>]*><li[^>]*><a[^>]*href="\/docs\/agents\/skills\/\?x=1">V2 \(Beta\)<\/a><\/li><li[^>]*><a[^>]*aria-current="page"[^>]*href="\/docs\/v1\/getting-started\/ai-skills\/\?x=1#keep">V1<\/a>/,
   );
-  handlers.get('V2')({});
+  handlers.get('V2 (Beta)')({});
   assert.equal(saved, 'current');
   assert.equal(mobileSelections, 1);
   html = render();
@@ -342,18 +343,20 @@ test('switcher uses native document state, saves the preference and exposes both
   preferredVersion = available[0];
   context = { activeVersion: available[1], activeDoc: { id: 'agents/skills' } };
   pathname = '/docs/agents/skills';
-  assert.deepEqual(currentLinks(render()), [['V2', 'page']]);
+  assert.deepEqual(currentLinks(render()), [['V2 (Beta)', 'page']]);
 
   context = {};
   pathname = '/faq';
   html = render();
   assert.match(html, />V1<\/button>/);
   assert.deepEqual(currentLinks(html), [['V1', 'true']]);
+  preferredVersion = available[1];
+  assert.deepEqual(currentLinks(render()), [['V2 (Beta)', 'true']]);
   preferredVersion = { name: 'missing' };
-  assert.match(render(), />V2<\/button>/);
+  assert.match(render(), />V1<\/button>/);
   preferredVersion = undefined;
   html = render();
-  assert.deepEqual(currentLinks(html), [['V2', 'true']]);
+  assert.deepEqual(currentLinks(html), [['V1', 'true']]);
   assert.match(html, /href="\/docs\/\?x=1">V2/);
   assert.doesNotMatch(html, /#keep/);
 });

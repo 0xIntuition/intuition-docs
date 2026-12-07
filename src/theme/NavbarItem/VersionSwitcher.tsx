@@ -38,14 +38,19 @@ export default function VersionSwitcher({
   const toggle = useRef<HTMLButtonElement>(null);
   const listId = useId();
   const items = ['current', 'v1'].flatMap((name) =>
-    versions.filter((version) => version.name === name),
+    versions
+      .filter((version) => version.name === name)
+      .map((version) => ({
+        ...version,
+        label: version.name === 'current' ? `${version.label} (Beta)` : version.label,
+      })),
   );
   const displayed =
     items.find(
       (version) => activeDoc && version.name === activeVersion?.name,
     ) ??
     items.find((version) => version.name === preferredVersion?.name) ??
-    items.find((version) => version.name === 'current') ??
+    items.find((version) => version.isLast) ??
     items[0];
 
   useEffect(() => setOpen(false), [pathname, search, hash]);
