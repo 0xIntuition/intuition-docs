@@ -158,7 +158,7 @@ intuition-docs/
 | `npm run format:docs` | `prettier -w docs` | Format only documentation files |
 | `npm run typecheck` | `tsc` | Run TypeScript type checking |
 | **Other** | | |
-| `npm run deploy` | `docusaurus deploy` | Deploy to hosting |
+| `npm run deploy` | Validated build, then `docusaurus deploy --skip-build` | Deploy to hosting |
 | `npm run swizzle` | `docusaurus swizzle` | Eject Docusaurus components |
 
 **Additional Commands**:
@@ -188,6 +188,8 @@ npm run write-heading-ids
 ## For AI Agents
 
 Each version has an index, a condensed bundle, and a full-text bundle. The root URLs contain V2. Use the `/docs/v1` URLs for V1.
+
+The site build generates all six from its exact source inputs. Checked-in bundles are a post-main mirror and can lag published content; source PRs do not need to refresh them. See [Documentation export lifecycle](LLM_EXPORTS.md) for validation, provenance, recovery and maintainer merge commands.
 
 | Format | V2 | V1 |
 | --- | --- | --- |

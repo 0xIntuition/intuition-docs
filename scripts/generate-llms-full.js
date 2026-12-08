@@ -21,18 +21,15 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
 const { versions, getVersion } = require('../docs-versions.config');
 const { readDocs, normalizeRoute } = require('./lib/docs-tree');
 
 const ROOT = path.resolve(__dirname, '..');
 const V1_TIMESTAMPS_PATH = path.join(__dirname, 'llms-v1-last-updated.json');
-const BASE_URL = 'https://www.docs.intuition.systems';
+const BASE_URL = require('../docusaurus.config').url.replace(/\/$/, '');
 const LLMS_ARTIFACT_PATHS = new Set(
-  Object.values(versions).flatMap((version) =>
-    ['llms.txt', 'llms-medium.txt', 'llms-full.txt'].map(
-      (name) => new URL(llmsUrl(version, name)).pathname,
-    ),
+  require('./lib/llms-artifacts').OUTPUTS.map(
+    (output) => '/' + output.relativePath,
   ),
 );
 // The curated source already ends with an `## Optional` section, so the
@@ -137,7 +134,13 @@ function resolveSourceRelativeDocRoute(hrefPath, sourceFile, routeMaps) {
 
 function resolveContentUrl(
   href,
-  { pageUrl = BASE_URL, sourceFile = '', routeMaps = null } = {},
+  {
+    pageUrl = BASE_URL,
+    sourceFile = '',
+    routeMaps = null,
+    version,
+    label = '',
+  } = {},
 ) {
   const trimmed = String(href || '').trim();
   if (!trimmed) return href;
@@ -153,6 +156,14 @@ function resolveContentUrl(
 
   // Static agent bundles are not authored document routes.
   if (LLMS_ARTIFACT_PATHS.has(pathPart)) {
+    // Legacy V1 prose used unqualified root bundle links. Explicit absolute
+    // URLs and links labelled V2 remain deliberate cross-version navigation.
+    if (
+      version === 'v1' &&
+      /^\/llms(?:-medium|-full)?\.txt$/.test(pathPart) &&
+      !/\bV2\b/i.test(label)
+    )
+      return `${llmsUrl(versions.v1, pathPart.slice(1))}${suffix}`;
     return `${BASE_URL}${pathPart}${suffix}`;
   }
 
@@ -166,7 +177,7 @@ function resolveContentUrl(
     return route ? `${BASE_URL}${route}${suffix}` : null;
   }
 
-  if (/^\.{1,2}\//.test(pathPart) && routeMaps) {
+  if (pathPart && !pathPart.startsWith('/') && routeMaps) {
     const route = resolveSourceRelativeDocRoute(
       pathPart,
       sourceFile,
@@ -307,42 +318,18 @@ function titleCase(str) {
 }
 
 // ---------------------------------------------------------------------------
-// Git last_updated extraction (batch for performance)
+// Frozen V1 provenance; V2 dates come only from authored front matter.
 // ---------------------------------------------------------------------------
 
-function getLastUpdatedMap(version = versions.current, rootDir = ROOT) {
+function getLastUpdatedMap(version = versions.current) {
   if (version.name === 'v1') {
     // Frozen provenance is captured from the source tree before the snapshot move.
     return new Map(
       Object.entries(JSON.parse(fs.readFileSync(V1_TIMESTAMPS_PATH, 'utf8'))),
     );
   }
-  const map = new Map();
-  try {
-    const output = execFileSync(
-      'git',
-      ['log', '--format=%aI', '--name-only', '--', version.docsDir],
-      {
-        cwd: rootDir,
-        encoding: 'utf8',
-        maxBuffer: 10 * 1024 * 1024,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      },
-    );
-    const prefix = `${version.docsDir}/`;
-    let currentDate = '';
-    for (const line of output.split('\n')) {
-      const trimmed = line.trim();
-      if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) currentDate = trimmed;
-      else if (trimmed.startsWith(prefix)) {
-        const relative = trimmed.slice(prefix.length);
-        if (!map.has(relative)) map.set(relative, currentDate);
-      }
-    }
-  } catch {
-    // Current docs may be generated from an archive without git history.
-  }
-  return map;
+  // V2 dates are authored metadata, never inferred from checkout history.
+  return new Map();
 }
 
 // ---------------------------------------------------------------------------
@@ -514,7 +501,16 @@ function cleanContent(
   } = {},
 ) {
   let content = body;
-  const linkContext = { pageUrl, sourceFile, routeMaps };
+  const linkContext = { pageUrl, sourceFile, routeMaps, version };
+  const linkLabel = (label, resolved) => {
+    if (
+      version === 'v1' &&
+      resolved?.split(/[?#]/)[0] === `${BASE_URL}/docs` &&
+      !/\bV2\b/i.test(label)
+    )
+      return `${label} (V2)`;
+    return label;
+  };
 
   // Pass 0: Handle fenced code blocks
   const preservedBlocks = [];
@@ -592,7 +588,11 @@ function cleanContent(
     ))
       content = content.slice(0, start) + text + content.slice(end);
   } else {
-    content = content.replace(/^([ \t]*```[\s\S]*?^[ \t]*```)/gm, protectCode);
+    content = content.replace(
+      /^([ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/gm,
+      protectCode,
+    );
+    content = content.replace(/(`+)([^\n]*?)\1/g, preserve);
   }
 
   // Pass 1: Remove import/export statements
@@ -638,9 +638,9 @@ function cleanContent(
       const href = getHtmlAttribute(attrs, 'href');
       const label = textFromHtml(text);
       if (!href) return label;
-      const resolved = resolveContentUrl(href, linkContext);
+      const resolved = resolveContentUrl(href, { ...linkContext, label });
       if (!resolved) return label;
-      return label ? `[${label}](${resolved})` : '';
+      return label ? `[${linkLabel(label, resolved)}](${resolved})` : '';
     },
   );
   content = content.replace(/<br\s*\/?>/gi, '\n');
@@ -651,13 +651,20 @@ function cleanContent(
 
   // Pass 7: Absolutize markdown links and images outside code fences.
   content = content.replace(
-    /(!?)\[([^\]\n]*)\]\(((?:\/(?!\/)|\.{1,2}\/|#)[^)\s]*)\)/g,
+    /(!?)\[([^\]\n]*)\]\(([^)\s]+)\)/g,
     (match, imagePrefix, label, href) => {
-      const resolved = resolveContentUrl(href, linkContext);
+      const resolved = resolveContentUrl(href, { ...linkContext, label });
       if (!resolved) {
         return imagePrefix ? label : label;
       }
-      return `${imagePrefix}[${label}](${resolved})`;
+      return `${imagePrefix}[${imagePrefix ? label : linkLabel(label, resolved)}](${resolved})`;
+    },
+  );
+  content = content.replace(
+    /^(\s*\[([^\]\n]+)\]:\s*)<?([^\s>]+)>?(.*)$/gm,
+    (match, prefix, label, href, rest) => {
+      const resolved = resolveContentUrl(href, { ...linkContext, label });
+      return resolved ? `${prefix}${resolved}${rest}` : match;
     },
   );
 
@@ -783,11 +790,20 @@ function parseSections(versionName = 'current', { rootDir = ROOT } = {}) {
   const version =
     typeof versionName === 'string' ? getVersion(versionName) : versionName;
   const lastUpdatedMap = getLastUpdatedMap(version, rootDir);
-  const records = readDocs(rootDir, version).filter((record) =>
-    isEligibleDocFile(record.absolutePath, version, rootDir),
-  );
+  const records = readDocs(rootDir, version)
+    .filter((record) =>
+      isEligibleDocFile(record.absolutePath, version, rootDir),
+    )
+    .sort((a, b) =>
+      a.relativePath < b.relativePath
+        ? -1
+        : a.relativePath > b.relativePath
+          ? 1
+          : 0,
+    );
   const routeMaps = buildDocRouteMaps(records, version, rootDir);
-  const manifest = version.name === versions.current.name ? readManifest(rootDir) : null;
+  const manifest =
+    version.name === versions.current.name ? readManifest(rootDir) : null;
 
   return records.map((record) => {
     const {
@@ -801,7 +817,17 @@ function parseSections(versionName = 'current', { rootDir = ROOT } = {}) {
     const url = `${BASE_URL}${route}`;
     const title = extractTitle(frontMatter, body, sourceFile);
     const description = extractDescription(frontMatter, body);
-    const lastUpdated = lastUpdatedMap.get(relativePath) || '';
+    const lastUpdated =
+      version.name === 'v1'
+        ? lastUpdatedMap.get(relativePath) || ''
+        : frontMatter.last_updated || '';
+    if (
+      lastUpdated &&
+      (typeof lastUpdated !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(lastUpdated) ||
+        !Number.isFinite(Date.parse(lastUpdated)))
+    )
+      throw new Error(`Invalid authored last_updated: ${relativePath}`);
     if (version.name === 'v1' && !lastUpdated) {
       throw new Error(`Missing frozen V1 last_updated for ${relativePath}`);
     }
@@ -871,12 +897,13 @@ function readCuratedIndexSource(version = versions.current, options = {}) {
     path.join(ROOT, version.llmsIndexSource),
     'utf-8',
   );
-  const withHeader = version.name === versions.current.name
-    ? source.replace(
-        '<!-- version-header -->',
-        generateHeader(version, 'index', options).trimEnd(),
-      )
-    : source;
+  const withHeader =
+    version.name === versions.current.name
+      ? source.replace(
+          '<!-- version-header -->',
+          generateHeader(version, 'index', options).trimEnd(),
+        )
+      : source;
   return withHeader.replace(/<!--[\s\S]*?-->\r?\n?/g, '');
 }
 
@@ -928,7 +955,8 @@ function versionScope(version) {
 }
 
 function generateHeader(version, format = 'index', { manifest } = {}) {
-  if (version.name === versions.current.name && manifest === undefined) manifest = readManifest();
+  if (version.name === versions.current.name && manifest === undefined)
+    manifest = readManifest();
   const suffix =
     format === 'full'
       ? ' — full text'
@@ -1031,6 +1059,8 @@ Condensed reference with metadata and prose, without code examples. For full con
 // ---------------------------------------------------------------------------
 
 function selectedVersions(args) {
+  if (args.filter((arg) => arg === '--version').length > 1)
+    throw new Error('Only one --version selector is allowed');
   const flag = args.indexOf('--version');
   const name = flag === -1 ? 'all' : args[flag + 1];
   if (!['current', 'v1', 'all'].includes(name)) {
@@ -1042,50 +1072,48 @@ function selectedVersions(args) {
 function main() {
   const args = process.argv.slice(2);
   const selected = selectedVersions(args);
-  const toStdout = args.includes('--stdout');
-  if (toStdout && selected.length !== 1) {
-    throw new Error('--stdout requires --version current or --version v1');
-  }
-  const fullOnly = args.includes('--full-only');
-  const mediumOnly = args.includes('--medium-only');
-  const indexOnly = args.includes('--index-only');
-  const outputs = [
-    ['llms-full.txt', generateFullTxt, !indexOnly && (!mediumOnly || fullOnly)],
-    [
-      'llms-medium.txt',
-      generateMediumTxt,
-      !indexOnly && (!fullOnly || mediumOnly),
-    ],
-    ['llms.txt', generateIndexTxt, indexOnly || (!fullOnly && !mediumOnly)],
-  ];
-  for (const version of selected) {
-    const sections = parseSections(version);
-    if (!sections.length)
-      throw new Error(`No authored pages found for ${version.label}`);
-    if (toStdout) {
-      process.stdout.write(generateFullTxt(sections, version));
+  let outputDir = path.join(ROOT, 'static');
+  let check = false;
+  let stdout = false;
+  const formats = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--version') {
+      i++;
       continue;
     }
-    const outputDir = path.join(ROOT, version.llmsDir);
-    fs.mkdirSync(outputDir, { recursive: true });
-    for (const [filename, generate, enabled] of outputs) {
-      if (!enabled) continue;
-      const outputPath = path.join(outputDir, filename);
-      fs.writeFileSync(outputPath, generate(sections, version), 'utf8');
-      console.log(
-        `Generated ${outputPath} (${sections.length} ${version.label} pages, ${Math.round(fs.statSync(outputPath).size / 1024)}KB)`,
-      );
-    }
+    if (arg === '--output-dir' && args[i + 1] && !args[i + 1].startsWith('--'))
+      outputDir = path.resolve(args[++i]);
+    else if (arg === '--check') check = true;
+    else if (arg === '--stdout') stdout = true;
+    else if (/^--(?:index|medium|full)-only$/.test(arg))
+      formats.push(arg.slice(2, -5));
+    else throw new Error(`Unknown or incomplete option: ${arg}`);
   }
-}
-
-if (require.main === module) {
-  try {
-    main();
-  } catch (error) {
-    console.error(error.message);
-    process.exitCode = 1;
+  if (formats.length > 1 || (stdout && (check || formats.length)))
+    throw new Error('Conflicting output options');
+  if (stdout) {
+    if (selected.length !== 1)
+      throw new Error('--stdout requires --version current or --version v1');
+    process.stdout.write(
+      generateFullTxt(parseSections(selected[0]), selected[0]),
+    );
+    return;
   }
+  const {
+    renderArtifacts,
+    writeArtifacts,
+    checkArtifacts,
+  } = require('./lib/llms-artifacts');
+  const artifacts = renderArtifacts({
+    selected,
+    ...(formats.length ? { formats } : {}),
+  });
+  if (check) checkArtifacts(outputDir, artifacts);
+  else writeArtifacts(outputDir, artifacts);
+  console.log(
+    `${check ? 'Verified' : 'Generated'} ${artifacts.length} LLM artifacts in ${outputDir}`,
+  );
 }
 
 module.exports = {
@@ -1111,3 +1139,12 @@ module.exports = {
   appliesToMarkdown,
   buildDocRouteMaps,
 };
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

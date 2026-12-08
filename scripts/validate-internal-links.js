@@ -9,9 +9,15 @@ const { redirects, createRedirects } = require('../redirects.config');
 const { readDocs, walkFiles, normalizeRoute } = require('./lib/docs-tree');
 const { createSlugger } = require('@docusaurus/utils');
 const ROOT = path.resolve(__dirname, '..');
-const LLMS_FILES = ['llms.txt', 'llms-medium.txt', 'llms-full.txt'];
+const { OUTPUTS, FORMATS } = require('./lib/llms-artifacts');
+const LLMS_FILES = Object.values(FORMATS);
+const BASE_URL = require('../docusaurus.config').url.replace(/\/$/, '');
 
-function buildValidPaths(root = ROOT, markdownRoutes = new Set()) {
+function buildValidPaths(
+  root = ROOT,
+  markdownRoutes = new Set(),
+  outputDir = path.join(root, 'static'),
+) {
   const paths = new Set();
   for (const version of Object.values(versions)) {
     for (const doc of readDocs(root, version)) {
@@ -31,7 +37,15 @@ function buildValidPaths(root = ROOT, markdownRoutes = new Set()) {
       paths.add(normalizeRoute(`${version.routeBase}/${slug}`));
     }
     for (const filename of LLMS_FILES) {
-      if (fs.existsSync(path.join(root, version.llmsDir, filename)))
+      if (
+        fs.existsSync(
+          path.join(
+            outputDir,
+            version.llmsDir.replace(/^static\/?/, ''),
+            filename,
+          ),
+        )
+      )
         paths.add(
           `/${path.posix.join(version.llmsDir.replace(/^static\/?/, ''), filename)}`,
         );
@@ -71,12 +85,13 @@ function extractLinks(source, file) {
     for (const match of content.matchAll(pattern)) {
       let target = match[1];
       if (/^(?:https?:)?\/\//i.test(target)) {
-        const url = new URL(target, 'https://www.docs.intuition.systems');
-        if (url.origin !== 'https://www.docs.intuition.systems') continue;
+        const url = new URL(target, BASE_URL);
+        if (url.origin !== BASE_URL) continue;
         target = url.pathname;
       }
       target = target.split(/[?#]/, 1)[0].replace(/\/$/, '');
       if (
+        OUTPUTS.some((output) => target === '/' + output.relativePath) ||
         target === versions.current.routeBase + '.md' ||
         target === versions.current.routeBase ||
         target.startsWith(`${versions.current.routeBase}/`)
@@ -88,26 +103,41 @@ function extractLinks(source, file) {
     }
   return matches;
 }
-function getFilesToScan(specificFiles = [], root = ROOT) {
+function getFilesToScan(
+  specificFiles = [],
+  root = ROOT,
+  outputDir = path.join(root, 'static'),
+  sources = true,
+) {
   if (specificFiles.length)
     return specificFiles.map((file) => path.resolve(root, file));
-  const files = Object.values(versions).flatMap((version) =>
-    readDocs(root, version).map((doc) => doc.absolutePath),
-  );
-  files.push(
-    ...walkFiles(path.join(root, 'src')).filter((file) =>
-      /\.(?:[cm]?[jt]sx?|html)$/.test(file),
-    ),
-  );
+  const files = sources
+    ? Object.values(versions).flatMap((version) =>
+        readDocs(root, version).map((doc) => doc.absolutePath),
+      )
+    : [];
+  if (sources)
+    files.push(
+      ...walkFiles(path.join(root, 'src')).filter((file) =>
+        /\.(?:[cm]?[jt]sx?|html)$/.test(file),
+      ),
+    );
   for (const version of Object.values(versions))
     for (const name of LLMS_FILES)
-      files.push(path.join(root, version.llmsDir, name));
+      files.push(
+        path.join(outputDir, version.llmsDir.replace(/^static\/?/, ''), name),
+      );
   return files;
 }
-function run({ root = ROOT, files = [] } = {}) {
+function run({
+  root = ROOT,
+  files = [],
+  outputDir = path.join(root, 'static'),
+  sources = true,
+} = {}) {
   const markdownRoutes = new Set();
-  const paths = buildValidPaths(root, markdownRoutes);
-  const targets = getFilesToScan(files, root);
+  const paths = buildValidPaths(root, markdownRoutes, outputDir);
+  const targets = getFilesToScan(files, root, outputDir, sources);
   const errors = [];
   for (const file of targets) {
     if (!fs.existsSync(file)) {
@@ -130,7 +160,16 @@ function run({ root = ROOT, files = [] } = {}) {
 }
 if (require.main === module) {
   try {
-    const result = run({ files: process.argv.slice(2) });
+    const args = process.argv.slice(2);
+    const flag = args.indexOf('--output-dir');
+    let outputDir;
+    if (flag >= 0) {
+      if (!args[flag + 1] || args[flag + 1].startsWith('--'))
+        throw new Error('--output-dir requires a directory');
+      outputDir = path.resolve(args[flag + 1]);
+      args.splice(flag, 2);
+    }
+    const result = run({ files: args, outputDir });
     if (result.errors.length) throw new Error(result.errors.join('\n'));
     console.log(
       `All internal links valid: ${result.count} files across both versions and six llms outputs.`,
