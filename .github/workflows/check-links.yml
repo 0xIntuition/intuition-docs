@@ -24,7 +24,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: node scripts/llms-mirror.js check-pr "$PR_NUMBER"
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/llms-mirror.js check-pr "$PR_NUMBER" "$EVENT_HEAD" "$EVENT_BASE"
       - run: npm run validate-generated-llms
       - run: npm test
 

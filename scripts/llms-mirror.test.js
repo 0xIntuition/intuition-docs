@@ -214,132 +214,252 @@ test('state decisions distinguish no-op, identical candidate, stale candidate an
   );
 });
 
-function harness(
-  t,
-  {
-    mainEqual = false,
-    existing = false,
-    candidateEqual = false,
-    advanceAt = Infinity,
-    leaseFailure = false,
-    permissionFailure = false,
-    legacy = false,
-  } = {},
-) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-mirror-test-'));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+// Stateful remote model: a successful branch push survives a later delivery
+// failure and the next invocation, as it does on GitHub.
+function harness(_t, options = {}) {
   const artifacts = OUTPUTS.map((output) => ({
     ...output,
     content: output.relativePath + '\n',
   }));
-  let mainReads = 0;
-  let head = source;
-  let branch = existing ? candidate : '';
-  const writes = [];
-  const legacyCommit = copy(commit);
-  legacyCommit.commit.message = `Generated from documentation changes in commit ${source}`;
-  const api = {
-    main: () => (++mainReads >= advanceAt ? newer : source),
-    branch: () => branch,
-    fetch: () => {},
-    commit: () =>
-      legacy && !writes.some((args) => args.includes('commit'))
-        ? legacyCommit
-        : commit,
-    files: () => files,
-    api: (endpoint) => {
-      if (endpoint.startsWith('pulls?')) return existing ? [pr] : [];
-      throw new Error(`Unexpected API ${endpoint}`);
-    },
-    read: (sha, file) =>
-      (sha === source && mainEqual) || (sha === candidate && candidateEqual)
-        ? artifacts.find((output) => output.repositoryPath === file).content
-        : null,
-    run: (args) => {
-      if (args[0] === 'rev-parse') return args[1] === 'HEAD' ? head : args[1];
-      if (args[0] === 'status') return '';
-      if (args[0] === 'diff') return 'static/llms-medium.txt';
-      writes.push(args);
-      if (args.includes('commit')) head = candidate;
-      if (args[0] === 'push') {
-        if (leaseFailure) throw new Error('lease rejected');
-        branch = head;
-      }
-      return '';
-    },
-    gh: (args) => {
-      writes.push(args);
-      if (permissionFailure)
-        throw new Error('Resource not accessible by integration');
-      return 'https://github.com/0xIntuition/intuition-docs/pull/42';
-    },
+  const state = {
+    main: source,
+    branch: options.existing ? candidate : '',
+    hasPr: Boolean(options.existing),
+    failures: options.permissionFailure ? Infinity : options.failures || 0,
+    writes: [],
+    staged: [],
+    commits: new Map([[candidate, copy(commit)]]),
+    equal: new Set(options.candidateEqual ? [candidate] : []),
+    equalMains: new Set(options.mainEqual ? [source] : []),
+    attempts: 0,
   };
-  return {
-    writes,
-    run: () =>
-      update({
+  if (options.newMainEqual) state.equalMains.add(newer);
+  if (options.legacy)
+    state.commits.get(candidate).commit.message =
+      `Generated from documentation changes in commit ${source}`;
+  const revision = (sha) =>
+    sha === newer && options.changedInputs !== false ? 'f'.repeat(64) : inputs;
+  const run = () => {
+    const invocationSource = state.main;
+    let reads = 0;
+    const api = {
+      main: () => {
+        reads++;
+        if (reads === options.advanceAt && state.main === source)
+          state.main = newer;
+        if (options.churn && reads > options.advanceAt && state.main === newer)
+          state.main = '9'.repeat(40);
+        return state.main;
+      },
+      branch: () => state.branch,
+      fetch: () => {},
+      commit: (sha) => state.commits.get(sha),
+      diff: (base, head) => state.commits.get(head)?.files || files,
+      api: (endpoint) => {
+        if (endpoint.includes('base='))
+          throw new Error('Must discover PRs on any base');
+        if (!endpoint.startsWith('pulls?'))
+          throw new Error(`Unexpected API ${endpoint}`);
+        return state.hasPr
+          ? [{ ...copy(pr), head: { ...pr.head, sha: state.branch } }]
+          : [];
+      },
+      read: (sha, file) =>
+        state.equal.has(sha) || state.equalMains.has(sha)
+          ? artifacts.find((output) => output.repositoryPath === file).content
+          : null,
+      run: (args) => {
+        if (args[0] === 'rev-parse') return invocationSource;
+        if (args[0] === 'status') return '';
+        state.writes.push(args);
+        if (args[0] === 'push') {
+          if (options.leaseFailure) throw new Error('lease rejected');
+          const head = args[3].split(':')[0];
+          state.branch = head;
+          state.equal.add(head);
+        }
+        return '';
+      },
+      gh: (args) => {
+        state.writes.push(args);
+        if (options.responseLost && args[1] === 'create') state.hasPr = true;
+        if (state.failures > 0) {
+          state.failures--;
+          throw new Error('Resource not accessible by integration');
+        }
+        state.hasPr = true;
+        return 'https://github.com/0xIntuition/intuition-docs/pull/42';
+      },
+    };
+    const stageFactory = (at, directory) => {
+      state.staged.push(at);
+      const root = path.join(directory, 'checkout');
+      fs.mkdirSync(root);
+      let head = at;
+      return {
         root,
-        api,
-        event: 'push',
-        ref: 'refs/heads/main',
         generate: () => artifacts,
-        validate: () => {},
-        revision: () => inputs,
-        working: () => inputs,
-      }),
+        working: () => revision(at),
+        dispose: () => {},
+        run: (args) => {
+          if (args[0] === 'rev-parse') return head;
+          if (args[0] === 'diff') return 'M\0static/llms-medium.txt\0';
+          state.writes.push(args);
+          if (args.includes('commit')) {
+            head = (++state.attempts).toString(16).padStart(40, '0');
+            const metadata = copy(commit);
+            metadata.sha = head;
+            metadata.parents = [{ sha: at }];
+            metadata.commit.message = `LLMS-Source: ${at}\nLLMS-Inputs: ${revision(at)}`;
+            state.commits.set(head, metadata);
+            if (!options.corruptCommit) state.equal.add(head);
+          }
+          return '';
+        },
+      };
+    };
+    return update({
+      api,
+      event: 'push',
+      ref: 'refs/heads/main',
+      stageFactory,
+      revision,
+      working: () => revision(invocationSource),
+    });
   };
+  return { state, run };
 }
 
-test('repeated identical candidates and no-op runs perform no remote writes; obsolete PR is preserved with exact-head guidance', (t) => {
+test('no-op, identical candidate and obsolete PR decisions do not write remotely', (t) => {
   for (const options of [
     { mainEqual: true },
     { existing: true, candidateEqual: true },
-    { mainEqual: true, existing: true },
+    { existing: true, mainEqual: true },
   ]) {
     const h = harness(t, options);
+    assert.ok(['noop', 'unchanged', 'obsolete'].includes(h.run().action));
+    assert.deepEqual(h.state.writes, []);
+  }
+});
+
+test('bounded same-run delivery retries the owned head without another push and relists a lost-response PR', (t) => {
+  for (const responseLost of [false, true]) {
+    const h = harness(t, { failures: 1, responseLost });
+    assert.equal(h.run().action, 'update');
+    assert.equal(h.state.writes.filter((args) => args[0] === 'push').length, 1);
+    assert.equal(h.state.writes.filter((args) => args[0] === 'pr').length, 2);
+    if (responseLost)
+      assert.equal(
+        h.state.writes.filter((args) => args[0] === 'pr')[1][1],
+        'edit',
+      );
+    assert.equal(h.run().action, 'unchanged');
+  }
+});
+
+test('durable refusal and changed-input post-push failure preserve the same orphan with exact recovery evidence', (t) => {
+  for (const options of [{ permissionFailure: true }, { advanceAt: 4 }]) {
+    const h = harness(t, options);
+    assert.throws(h.run, (error) => {
+      assert.match(error.message, /successful-push-this-run=true/);
+      assert.ok(error.message.includes(`candidate=${h.state.branch}`));
+      assert.ok(error.message.includes(`source=${source}`));
+      assert.match(error.message, /expected-SHA conditional cleanup/);
+      return true;
+    });
+    const writes = h.state.writes.length;
+    const orphan = h.state.branch;
+    assert.throws(h.run, /ownership cannot be inferred/);
+    assert.equal(h.state.branch, orphan);
+    assert.equal(h.state.writes.length, writes);
+    // Simulate authorized external cleanup after receipt/object/byte checks.
+    // The worker does not perform cleanup; a lease conflict must leave it alone.
+    const cleanup = (expected) => {
+      if (h.state.hasPr || h.state.branch !== expected)
+        throw new Error('cleanup lease/state conflict');
+      h.state.branch = '';
+    };
+    assert.throws(() => cleanup(candidate), /conflict/);
+    cleanup(orphan);
+    h.state.failures = 0;
+    assert.equal(h.run().action, 'update');
+    assert.equal(h.state.hasPr, true);
+    assert.throws(() => cleanup(h.state.branch), /conflict/);
+  }
+});
+
+test('pre-push equivalent-input advancement restarts from exact new main; changed inputs and further churn fail', (t) => {
+  for (const advanceAt of [1, 2, 3]) {
+    const h = harness(t, { advanceAt, changedInputs: false });
     const result = h.run();
-    assert.ok(['noop', 'unchanged', 'obsolete'].includes(result.action));
-    assert.deepEqual(h.writes, []);
+    assert.equal(result.source, newer);
+    assert.equal(h.state.commits.get(result.head).parents[0].sha, newer);
+    assert.equal(h.state.staged.at(-1), newer);
+    assert.equal(h.state.writes.filter((args) => args[0] === 'push').length, 1);
+    const changed = harness(t, { advanceAt });
+    assert.throws(changed.run, /changed inputs/);
+    assert.ok(!changed.state.writes.some((args) => args[0] === 'push'));
+  }
+  const churn = harness(t, { advanceAt: 1, changedInputs: false, churn: true });
+  assert.throws(churn.run, /restart exhausted/);
+  assert.ok(!churn.state.writes.some((args) => args[0] === 'push'));
+});
+
+test('equivalent inputs do not imply unchanged main mirror bytes: restart recomputes no-op and obsolete decisions', (t) => {
+  for (const existing of [false, true]) {
+    const h = harness(t, {
+      existing,
+      advanceAt: 2,
+      changedInputs: false,
+      newMainEqual: true,
+    });
+    const result = h.run();
+    assert.equal(result.source, newer);
+    assert.equal(result.action, existing ? 'obsolete' : 'noop');
+    assert.deepEqual(h.state.staged, [source, newer]);
+    assert.ok(
+      !h.state.writes.some((args) => args[0] === 'push' || args[0] === 'pr'),
+    );
   }
 });
 
-test('reversed completion and main advances at each publication boundary prevent delivery', (t) => {
-  for (const advanceAt of [1, 2, 3, 4]) {
-    const h = harness(t, { advanceAt });
-    assert.throws(h.run, /advanced/);
-    assert.ok(!h.writes.some((args) => args[0] === 'pr'));
-    if (advanceAt <= 3) assert.ok(!h.writes.some((args) => args[0] === 'push'));
-  }
-});
-
-test('lease and token failures are surfaced; successful delivery does not request merge or approval', (t) => {
+test('lease failures are surfaced and legacy candidates acquire current provenance without merge/approval', (t) => {
   assert.throws(harness(t, { leaseFailure: true }).run, /lease rejected/);
-  assert.throws(harness(t, { permissionFailure: true }).run, /not accessible/);
-  const h = harness(t);
+  const corrupt = harness(t, { corruptCommit: true });
+  assert.throws(corrupt.run, /candidate bytes/);
+  assert.ok(!corrupt.state.writes.some((args) => args[0] === 'push'));
+  const h = harness(t, { existing: true, candidateEqual: true, legacy: true });
   assert.equal(h.run().action, 'update');
+  assert.ok(h.state.writes.some((args) => args.includes('commit')));
   assert.ok(
-    h.writes.some(
-      (args) => args[0] === 'push' && args[1].startsWith('--force-with-lease='),
-    ),
+    h.state.writes.some((args) => args[0] === 'pr' && args[1] === 'edit'),
   );
-  assert.ok(h.writes.some((args) => args[0] === 'pr' && args[1] === 'create'));
   assert.ok(
-    !h.writes.some(
+    !h.state.writes.some(
       (args) => args.includes('merge') || args.includes('approve'),
     ),
   );
 });
 
-test('PR checks distinguish source changes from verified mirrors, and reject stale inputs, bytes, heads and denied reads', () => {
+test('PR checks pin event revisions and sole-parent delta, ignoring inconsistent live files API evidence', () => {
   const { checkPullRequest } = require('./llms-mirror');
   const artifacts = OUTPUTS.map((output) => ({
     ...output,
     content: output.relativePath,
   }));
   const make = () => ({
+    eventHead: candidate,
+    eventBase: source,
     api: {
-      api: () => ({ ...pr, state: 'open' }),
-      files: () => files,
+      api: () => ({ ...pr, state: 'open', base: { ref: 'main', sha: source } }),
+      files: () => {
+        throw new Error('Live PR files endpoint must never be used');
+      },
+      diff: (base, head) => {
+        assert.equal(base, source);
+        assert.equal(head, candidate);
+        return files;
+      },
       commit: () => commit,
       main: () => source,
       fetch: () => {},
@@ -353,30 +473,46 @@ test('PR checks distinguish source changes from verified mirrors, and reject sta
   assert.equal(checkPullRequest(42, make()).mirror, true);
   const ordinary = make();
   ordinary.api.api = () => ({ head: { ref: 'feature/source' } });
-  ordinary.api.files = () => [
+  ordinary.api.diff = () => [
     { filename: 'docs/_data/new.md', status: 'added' },
   ];
   assert.deepEqual(checkPullRequest(42, ordinary), { mirror: false });
   for (const mutate of [
-    (options) => {
-      options.revision = () => 'e'.repeat(64);
+    (o) => {
+      o.api.diff = () => [
+        ...files,
+        { filename: 'static/unrelated.txt', status: 'added' },
+      ];
     },
-    (options) => {
-      options.working = () => 'e'.repeat(64);
+    (o) => {
+      o.api.diff = (base, head, flags) =>
+        flags?.mergeBase
+          ? files
+          : [...files, { filename: 'static/unrelated.txt', status: 'added' }];
     },
-    (options) => {
-      options.api.read = () => null;
+    (o) => {
+      o.eventHead = newer;
+      o.api.diff = () => files;
     },
-    (options) => {
-      options.api.read = () => 'body drift';
+    (o) => {
+      o.revision = () => 'e'.repeat(64);
     },
-    (options) => {
+    (o) => {
+      o.working = () => 'e'.repeat(64);
+    },
+    (o) => {
+      o.api.read = () => null;
+    },
+    (o) => {
+      o.api.read = () => 'body drift';
+    },
+    (o) => {
       let calls = 0;
-      options.api.api = () =>
+      o.api.api = () =>
         ++calls === 1 ? pr : { ...pr, head: { ...pr.head, sha: newer } };
     },
-    (options) => {
-      options.api.api = () => {
+    (o) => {
+      o.api.api = () => {
         throw new Error('Resource not accessible by integration');
       };
     },
@@ -391,11 +527,174 @@ test('PR checks distinguish source changes from verified mirrors, and reject sta
     () => checkPullRequest(42, { ...closed, requireMirror: true }),
     /open PR/,
   );
+  const missingEvent = make();
+  delete missingEvent.eventHead;
+  assert.throws(() => checkPullRequest(42, missingEvent), /full commit SHA/);
 });
 
-test('identical legacy candidate is upgraded to current provenance before merge verification', (t) => {
-  const h = harness(t, { existing: true, candidateEqual: true, legacy: true });
-  assert.equal(h.run().action, 'update');
-  assert.ok(h.writes.some((args) => args.includes('commit')));
-  assert.ok(h.writes.some((args) => args[0] === 'pr' && args[1] === 'edit'));
+test('pinned local Git evidence includes every path/status despite stale API file metadata and later live heads', (t) => {
+  const { execFileSync } = require('node:child_process');
+  const { client, checkPullRequest, parseDiff } = require('./llms-mirror');
+  const { revisionFingerprint } = require('./lib/llms-inputs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-pinned-diff-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const run = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  const write = (file, content) => {
+    const target = path.join(root, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content);
+  };
+  const save = (message) => {
+    run('add', '.');
+    run(
+      '-c',
+      'user.name=GitHub Action',
+      '-c',
+      'user.email=action@github.com',
+      'commit',
+      '-qm',
+      message,
+    );
+    return run('rev-parse', 'HEAD');
+  };
+  run('init', '-q');
+  write('docs/input.md', 'source');
+  for (const output of OUTPUTS) write(output.repositoryPath, 'old');
+  const base = save('source');
+  const fingerprint = revisionFingerprint(base, root);
+  const artifacts = OUTPUTS.map((output) => ({
+    ...output,
+    content: output.relativePath,
+  }));
+  for (const output of artifacts) write(output.repositoryPath, output.content);
+  const good = save(
+    `mirror\n\nLLMS-Source: ${base}\nLLMS-Inputs: ${fingerprint}`,
+  );
+  const extra = 'static/extra\nwith\ttabs.txt';
+  write(extra, 'inert');
+  const bad = save(
+    `mirror\n\nLLMS-Source: ${good}\nLLMS-Inputs: ${fingerprint}`,
+  );
+  const local = client({ root });
+  assert.equal(revisionFingerprint(bad, root), fingerprint);
+  assert.equal(local.diff(base, bad).length, 7);
+  assert.ok(local.diff(base, bad).some((entry) => entry.filename === extra));
+  assert.equal(local.commit(bad).parents[0].sha, good);
+  let live = bad;
+  const api = {
+    ...local,
+    main: () => base,
+    fetch: () => {},
+    files: () =>
+      artifacts.map((output) => ({
+        filename: output.repositoryPath,
+        status: 'modified',
+      })),
+    api: () => ({
+      ...copy(pr),
+      head: { ...pr.head, sha: live },
+      base: { ref: 'main', sha: base },
+      state: 'open',
+    }),
+  };
+  const options = {
+    api,
+    eventBase: base,
+    eventHead: bad,
+    generate: () => artifacts,
+    revision: (sha) => revisionFingerprint(sha, root),
+    working: () => fingerprint,
+  };
+  assert.throws(() => checkPullRequest(42, options), /only the six export/);
+  assert.throws(
+    () => checkPullRequest(42, { ...options, eventHead: good }),
+    /Stale mirror event/,
+  );
+  live = good;
+  assert.equal(
+    checkPullRequest(42, { ...options, eventHead: good }).head,
+    good,
+  );
+  assert.throws(() => parseDiff('M\0path'), /Malformed/);
+  // --no-renames makes a rename's deletion visible even when both names are
+  // allowlisted; mirrors may only add/modify, never remove an output.
+  fs.renameSync(
+    path.join(root, OUTPUTS[0].repositoryPath),
+    path.join(root, OUTPUTS[1].repositoryPath),
+  );
+  const renamed = save('rename fixture');
+  assert.ok(
+    local.diff(bad, renamed).some((entry) => entry.status === 'removed'),
+  );
+  assert.throws(
+    () => assertFiles(local.diff(bad, renamed)),
+    /only the six export/,
+  );
+});
+
+test('clean source staging loads the exact fetched tree and removes only its disposable worktree', (t) => {
+  const { execFileSync } = require('node:child_process');
+  const { createSourceStage } = require('./llms-mirror');
+  const { revisionFingerprint } = require('./lib/llms-inputs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-stage-source-'));
+  const directory = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'llms-stage-output-'),
+  );
+  t.after(() => {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const run = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  const program = `const fs=require('node:fs'),path=require('node:path');
+    exports.renderArtifacts=()=>${JSON.stringify(OUTPUTS)}.map(o=>({...o,content:fs.readFileSync('source.txt','utf8')}));
+    exports.writeArtifacts=(directory,outputs)=>{for(const o of outputs){const p=path.join(directory,o.relativePath);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,o.content)}};
+    exports.validateArtifacts=(directory,outputs)=>{for(const o of outputs){if(fs.readFileSync(path.join(directory,o.relativePath),'utf8')!==o.content)throw Error('invalid staging')}};`;
+  fs.writeFileSync(path.join(root, 'scripts/lib/llms-artifacts.js'), program);
+  fs.writeFileSync(path.join(root, '.gitignore'), 'node_modules\n');
+  fs.writeFileSync(path.join(root, 'source.txt'), 'first tree');
+  run('init', '-q');
+  run('add', '.');
+  run(
+    '-c',
+    'user.name=Test',
+    '-c',
+    'user.email=test@example.org',
+    'commit',
+    '-qm',
+    'first',
+  );
+  const first = run('rev-parse', 'HEAD');
+  fs.writeFileSync(path.join(root, 'source.txt'), 'second tree');
+  run('add', '.');
+  run(
+    '-c',
+    'user.name=Test',
+    '-c',
+    'user.email=test@example.org',
+    'commit',
+    '-qm',
+    'second',
+  );
+  const original = run('rev-parse', 'HEAD');
+  const stage = createSourceStage(root, first, directory);
+  try {
+    assert.equal(stage.run(['rev-parse', 'HEAD']), first);
+    assert.equal(stage.working(), revisionFingerprint(first, root));
+    assert.deepEqual(
+      stage.generate().map((output) => output.content),
+      Array(6).fill('first tree'),
+    );
+    assert.equal(run('rev-parse', 'HEAD'), original);
+    assert.equal(run('status', '--porcelain'), '');
+  } finally {
+    stage.dispose();
+  }
+  assert.equal(fs.existsSync(stage.root), false);
+  assert.equal(
+    run('worktree', 'list', '--porcelain').split('worktree ').length,
+    2,
+  );
 });

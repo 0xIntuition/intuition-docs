@@ -375,3 +375,83 @@ test('build owns all six published bytes despite missing/stale mirrors and disca
   );
   assert.equal(fs.existsSync(path.join(root, 'build')), false);
 });
+
+test('angle-delimited prose destinations preserve canonical routes, suffixes and optional titles', () => {
+  const records = readDocs(ROOT, versions.v1);
+  const context = {
+    version: 'v1',
+    sourceFile: path.join(
+      ROOT,
+      versions.v1.docsDir,
+      'intuition-node/overview.md',
+    ),
+    pageUrl: `${BASE_URL}/docs/v1/intuition-node/overview`,
+    routeMaps: buildDocRouteMaps(records, versions.v1),
+  };
+  for (const suffix of ['', '#run', '?mode=x#toc']) {
+    for (const href of [
+      `<local-setup.md${suffix}>`,
+      `<./local-setup.md${suffix}>`,
+      `local-setup.md${suffix}`,
+    ]) {
+      for (const title of ['', ' "Setup title"', " 'Setup title'"]) {
+        const result = cleanContent(`[Setup](${href}${title})`, '', context);
+        assert.equal(
+          result,
+          `[Setup](${BASE_URL}/docs/v1/intuition-node/local-setup${suffix}${title})`,
+        );
+      }
+    }
+  }
+});
+
+test('visible V2 intent survives inline code and references independently of definition keys', () => {
+  const suffix = '?mode=x#toc';
+  for (const body of [
+    '[`V2` full](/llms-full.txt' + suffix + ')',
+    '[V2 Full][full]\n\n[full]: /llms-full.txt' + suffix,
+    '[`V2` Full][neutral]\n\n[neutral]: /llms-full.txt' + suffix,
+    '[Local Full][shared] and [V2 Full][shared]\n\n[shared]: /llms-full.txt' +
+      suffix,
+    '[V2 Full][]\n\n[V2 Full]: /llms-full.txt' + suffix,
+    '[V2 Full]\n\n[V2 Full]: /llms-full.txt' + suffix,
+  ]) {
+    const result = cleanContent(body, '', { version: 'v1' });
+    assert.ok(result.includes(`${BASE_URL}/llms-full.txt${suffix}`), result);
+    assert.ok(!result.includes('/docs/v1/llms-full.txt'), result);
+    if (body.includes('`V2`')) assert.ok(result.includes('`V2`'));
+  }
+  const reverse = cleanContent(
+    '[Local Full][V2-full]\n\n[V2-full]: /llms-full.txt' + suffix,
+    '',
+    { version: 'v1' },
+  );
+  assert.ok(reverse.includes(`${BASE_URL}/docs/v1/llms-full.txt${suffix}`));
+});
+
+test('V1 full protects complete same-marker fences with longer closers; medium removes them completely', () => {
+  for (const marker of ['`', '~']) {
+    for (const extra of [0, 1, 3]) {
+      const block = `${marker.repeat(3)}md\nimport literal from 'example';\n[Sample](/llms.txt)\n[Source](local-setup.md#run)\n${marker.repeat(3 + extra)}`;
+      const body = `Before.\n\n${block}\n\nAfter.`;
+      assert.equal(cleanContent(body, '', { version: 'v1' }), body);
+      const medium = cleanContent(body, '', {
+        version: 'v1',
+        stripCodeBlocks: true,
+      });
+      assert.equal(medium, 'Before.\n\nAfter.');
+      assert.ok(
+        !generateMediumTxt(
+          [
+            {
+              title: 'Example',
+              url: `${BASE_URL}/docs/v1/example`,
+              contentMedium: medium,
+            },
+          ],
+          versions.v1,
+        ).includes('import literal'),
+      );
+    }
+  }
+});

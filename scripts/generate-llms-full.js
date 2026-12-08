@@ -487,6 +487,36 @@ function serializeMdxComponents(content) {
   return output.join('\n');
 }
 
+// V1 permits legacy MDX that the current-tree AST parser cannot parse. Scan
+// line-bounded fences without interpreting their contents; CommonMark permits a
+// closing run of the same marker at least as long as its opener.
+function protectLegacyFences(content, protect) {
+  const lines = content.match(/[^\n]*\n|[^\n]+$/g) || [];
+  const result = [];
+  for (let i = 0; i < lines.length; i++) {
+    const opener = lines[i].match(/^[ \t]*(`{3,}|~{3,})([^\n]*)/);
+    if (!opener || (opener[1][0] === '`' && opener[2].includes('`'))) {
+      result.push(lines[i]);
+      continue;
+    }
+    let end = i + 1;
+    const closer = new RegExp(
+      '^[ \t]*' +
+        opener[1][0] +
+        '{' +
+        opener[1].length +
+        ',}[ \t]*(?:\\r?\\n)?$',
+    );
+    while (end < lines.length && !closer.test(lines[end])) end++;
+    // An unterminated fence also extends to EOF, never becomes prose.
+    const span = lines.slice(i, Math.min(end + 1, lines.length)).join('');
+    const newline = span.endsWith('\n') ? '\n' : '';
+    result.push(protect(newline ? span.slice(0, -1) : span) + newline);
+    i = end;
+  }
+  return result.join('');
+}
+
 function cleanContent(
   body,
   title,
@@ -506,7 +536,7 @@ function cleanContent(
     if (
       version === 'v1' &&
       resolved?.split(/[?#]/)[0] === `${BASE_URL}/docs` &&
-      !/\bV2\b/i.test(label)
+      !/\bV2\b/i.test(visibleLabel(label))
     )
       return `${label} (V2)`;
     return label;
@@ -519,6 +549,11 @@ function cleanContent(
     preservedBlocks.push(text);
     return `__CODE_BLOCK_${idx}__`;
   };
+  const visibleLabel = (label) =>
+    label.replace(
+      /__CODE_BLOCK_(\d+)__/g,
+      (match, index) => preservedBlocks[Number(index)] ?? match,
+    );
   const protectCode = (text) => (stripCodeBlocks ? '' : preserve(text));
   if (version === 'current') {
     const { parseMarkdownCode } = require('./lib/markdown-fences');
@@ -588,10 +623,7 @@ function cleanContent(
     ))
       content = content.slice(0, start) + text + content.slice(end);
   } else {
-    content = content.replace(
-      /^([ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/gm,
-      protectCode,
-    );
+    content = protectLegacyFences(content, protectCode);
     content = content.replace(/(`+)([^\n]*?)\1/g, preserve);
   }
 
@@ -638,7 +670,10 @@ function cleanContent(
       const href = getHtmlAttribute(attrs, 'href');
       const label = textFromHtml(text);
       if (!href) return label;
-      const resolved = resolveContentUrl(href, { ...linkContext, label });
+      const resolved = resolveContentUrl(href, {
+        ...linkContext,
+        label: visibleLabel(label),
+      });
       if (!resolved) return label;
       return label ? `[${linkLabel(label, resolved)}](${resolved})` : '';
     },
@@ -649,21 +684,47 @@ function cleanContent(
   content = content.replace(/^[ \t]*<svg\b[\s\S]*?<\/svg>[ \t]*$/gim, '');
   content = content.replace(/^[ \t]*<(?:svg|path)\b[^>]*\/?>[ \t]*$/gim, '');
 
-  // Pass 7: Absolutize markdown links and images outside code fences.
+  // Pass 7: Parse delimiters/title separately from the destination. This
+  // intentionally remains a small prose-link pass, outside protected code.
   content = content.replace(
-    /(!?)\[([^\]\n]*)\]\(([^)\s]+)\)/g,
-    (match, imagePrefix, label, href) => {
-      const resolved = resolveContentUrl(href, { ...linkContext, label });
-      if (!resolved) {
-        return imagePrefix ? label : label;
-      }
-      return `${imagePrefix}[${imagePrefix ? label : linkLabel(label, resolved)}](${resolved})`;
+    /(!?)\[([^\]\n]*)\]\(\s*(?:<([^<>\n]*)>|([^()\s]+))(\s+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?\s*\)/g,
+    (match, imagePrefix, label, angleHref, bareHref, title = '') => {
+      const href = angleHref ?? bareHref;
+      const resolved = resolveContentUrl(href, {
+        ...linkContext,
+        label: visibleLabel(label),
+      });
+      if (!resolved) return label;
+      return `${imagePrefix}[${imagePrefix ? label : linkLabel(label, resolved)}](${resolved}${title})`;
     },
   );
+  // A reference key is not a visible label. Shared definitions with any V2
+  // consumer keep their authored root endpoint rather than redirecting that use.
+  const referenceLabels = new Map();
+  const keyOf = (key) =>
+    visibleLabel(key).trim().replace(/\s+/g, ' ').toLowerCase();
+  const addReference = (key, label) => {
+    const normalized = keyOf(key);
+    referenceLabels.set(normalized, [
+      ...(referenceLabels.get(normalized) || []),
+      visibleLabel(label),
+    ]);
+  };
+  for (const match of content.matchAll(/\[([^\]\n]+)\]\[([^\]\n]*)\]/g))
+    addReference(match[2] || match[1], match[1]);
+  // Shortcut reference labels use their visible text as the definition key.
+  for (const match of content.matchAll(/(?<!\]|\[)\[([^\]\n]+)\](?!\(|:|\[)/g))
+    addReference(match[1], match[1]);
   content = content.replace(
     /^(\s*\[([^\]\n]+)\]:\s*)<?([^\s>]+)>?(.*)$/gm,
-    (match, prefix, label, href, rest) => {
-      const resolved = resolveContentUrl(href, { ...linkContext, label });
+    (match, prefix, key, href, rest) => {
+      const labels = referenceLabels.get(keyOf(key));
+      // Unused definitions provide no evidence of version intent; preserve.
+      if (!labels?.length) return match;
+      const resolved = resolveContentUrl(href, {
+        ...linkContext,
+        label: labels.join(' '),
+      });
       return resolved ? `${prefix}${resolved}${rest}` : match;
     },
   );

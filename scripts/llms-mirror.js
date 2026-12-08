@@ -10,7 +10,6 @@ const {
   OUTPUTS,
   renderArtifacts,
   writeArtifacts,
-  validateArtifacts,
   artifactHashes,
 } = require('./lib/llms-artifacts');
 const {
@@ -114,6 +113,28 @@ function decision({ mainEqual, candidateEqual, candidateCurrent, hasPr }) {
   return 'update';
 }
 
+// Parse Git's complete no-renames name/status stream, never a live PR files
+// response. NUL boundaries preserve filenames containing tabs/newlines.
+function parseDiff(output) {
+  if (!output) return [];
+  const parts = output.split('\0');
+  if (parts.pop() !== '' || parts.length % 2)
+    throw new Error('Malformed pinned Git diff');
+  const statuses = {
+    A: 'added',
+    M: 'modified',
+    D: 'removed',
+    T: 'typechanged',
+  };
+  const files = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    if (!statuses[parts[i]] || !parts[i + 1])
+      throw new Error('Unsupported pinned Git diff status');
+    files.push({ filename: parts[i + 1], status: statuses[parts[i]] });
+  }
+  return files;
+}
+
 function client({ root = ROOT } = {}) {
   const run = (args) => git(args, { root });
   const gh = (args) =>
@@ -133,8 +154,41 @@ function client({ root = ROOT } = {}) {
     run(['ls-remote', '--heads', 'origin', `refs/heads/${BRANCH}`]).split(
       /\s/,
     )[0] || '';
-  const files = (number) => api(`pulls/${number}/files?per_page=100`);
-  const commit = (sha) => api(`commits/${assertSha(sha)}`);
+  const diff = (base, head, { mergeBase = false } = {}) => {
+    assertSha(base);
+    assertSha(head);
+    const from = mergeBase ? assertSha(run(['merge-base', base, head])) : base;
+    return parseDiff(
+      run(['diff', '--name-status', '-z', '--no-renames', from, head, '--']),
+    );
+  };
+  const commit = (sha) => {
+    const [
+      oid,
+      parents,
+      authorName,
+      authorEmail,
+      committerName,
+      committerEmail,
+      message,
+    ] = run([
+      'show',
+      '--no-patch',
+      '--format=%H%x00%P%x00%an%x00%ae%x00%cn%x00%ce%x00%B',
+      assertSha(sha),
+    ]).split('\0');
+    return {
+      sha: oid,
+      parents: parents
+        ? parents.split(' ').map((parent) => ({ sha: assertSha(parent) }))
+        : [],
+      commit: {
+        author: { name: authorName, email: authorEmail },
+        committer: { name: committerName, email: committerEmail },
+        message,
+      },
+    };
+  };
   const read = (sha, file) => {
     try {
       return execFileSync('git', ['show', `${assertSha(sha)}:${file}`], {
@@ -146,7 +200,79 @@ function client({ root = ROOT } = {}) {
       return null;
     }
   };
-  return { run, gh, api, main, fetch, branch, files, commit, read };
+  return { run, gh, api, main, fetch, branch, diff, commit, read };
+}
+
+function verifyCandidate(api, pr, head, { legacy = false, base } = {}) {
+  api.fetch(head);
+  const commit = api.commit(head);
+  if (commit.parents?.length !== 1)
+    throw new Error('Mirror must have one source parent');
+  const parent = assertSha(commit.parents[0].sha);
+  api.fetch(parent);
+  const provenance = assertProvenance(pr, api.diff(parent, head), commit, {
+    legacy,
+  });
+  if (base) assertFiles(api.diff(base, head, { mergeBase: true }));
+  return provenance;
+}
+
+// Each attempt gets a detached, disposable source tree. A bounded restart never
+// rebases a candidate or changes the original checkout's branch/working files.
+function createSourceStage(root, source, directory) {
+  const checkout = path.join(directory, 'source');
+  const output = path.join(directory, 'outputs');
+  git(['worktree', 'add', '--detach', checkout, assertSha(source)], { root });
+  const dispose = () =>
+    git(['worktree', 'remove', '--force', checkout], { root });
+  try {
+    fs.symlinkSync(
+      path.join(root, 'node_modules'),
+      path.join(checkout, 'node_modules'),
+      'dir',
+    );
+    return {
+      root: checkout,
+      run: (args) => git(args, { root: checkout }),
+      working: () => workingFingerprint(checkout),
+      generate: () => {
+        execFileSync(
+          process.execPath,
+          [
+            '-e',
+            "const a=require('./scripts/lib/llms-artifacts'); const out=a.renderArtifacts(); a.writeArtifacts(process.argv[1],out); a.validateArtifacts(process.argv[1],out);",
+            output,
+          ],
+          { cwd: checkout, stdio: 'inherit' },
+        );
+        return OUTPUTS.map((entry) => ({
+          ...entry,
+          content: fs.readFileSync(
+            path.join(output, entry.relativePath),
+            'utf8',
+          ),
+        }));
+      },
+      dispose,
+    };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}
+
+function recoveryMessage(
+  { head, source, inputs, expected, receipt = false },
+  reason,
+) {
+  return `${reason}\nMirror recovery required: repository=${REPOSITORY}; branch=${BRANCH}; candidate=${head}; source=${source}; inputs=${inputs}; previous-branch=${expected || '(absent)'}; successful-push-this-run=${receipt}. Preserve the branch. Follow LLM_EXPORTS.md “Stranded candidate recovery”: authenticate the authorized successful-push run, verify the sole-parent/allowlisted Git delta and reproduced bytes, recheck main/branch/no-PR state, then use expected-SHA conditional cleanup only if authorized. Stop on uncertain ownership, any PR or a lease conflict; never create a human-owned mirror PR.`;
+}
+
+class RestartFromMain extends Error {
+  constructor(sha) {
+    super(`Restart once from equivalent-input main ${sha}`);
+    this.sha = sha;
+  }
 }
 
 function update({
@@ -154,157 +280,215 @@ function update({
   api = client({ root }),
   event = process.env.GITHUB_EVENT_NAME,
   ref = process.env.GITHUB_REF,
-  generate = renderArtifacts,
-  validate = validateArtifacts,
+  stageFactory = (source, directory) =>
+    createSourceStage(root, source, directory),
   revision = (sha) => revisionFingerprint(sha, root),
   working = () => workingFingerprint(root),
 } = {}) {
   assertTrigger(event, ref);
-  const source = assertSha(api.run(['rev-parse', 'HEAD']));
-  assertFresh(source, api.main());
+  let source = assertSha(api.run(['rev-parse', 'HEAD']));
   if (api.run(['status', '--porcelain']))
     throw new Error('Mirror generation requires a clean committed checkout');
   const inputs = revision(source);
   if (inputs !== working())
     throw new Error('Working inputs differ from the source commit');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-mirror-'));
-  try {
-    const artifacts = generate();
-    writeArtifacts(stage, artifacts);
-    validate(stage, artifacts);
-    const expected = api.branch();
-    let candidateInputs;
-    const prs = api.api(
-      `pulls?state=open&base=main&head=0xIntuition:${BRANCH}&per_page=100`,
-    );
-    if (prs.length > 1)
-      throw new Error('Multiple mirror PRs require maintainer reconciliation');
-    const pr = prs[0];
-    if (pr) {
-      if (pr.head.sha !== expected)
-        throw new Error('Mirror branch changed during discovery');
-      assertProvenance(pr, api.files(pr.number), api.commit(expected), {
-        legacy: true,
-      });
-    }
-    if (expected) {
-      api.fetch(expected);
-      // Even an orphaned branch must have only generated changes and the
-      // expected bot commit shape before we overwrite it.
-      const existing = api.commit(expected);
-      const owner =
-        pr ||
-        api
-          .api(
-            `pulls?state=all&base=main&head=0xIntuition:${BRANCH}&per_page=100`,
-          )
-          .find((candidate) => candidate.head.sha === expected);
-      if (!owner)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-mirror-'));
+    let stage;
+    let pushed;
+    const beforePush = () => {
+      const latest = api.main();
+      if (latest === source) return;
+      api.fetch(latest);
+      if (revision(latest) !== inputs)
         throw new Error(
-          'Existing branch has no verified bot PR; preserve it for a maintainer',
+          'Main advanced with changed inputs; run from current main',
         );
-      candidateInputs = assertProvenance(owner, existing.files, existing, {
-        legacy: true,
-      }).inputs;
-    }
-    const action = decision({
-      mainEqual: sameOutputs((file) => api.read(source, file), artifacts),
-      candidateEqual:
-        Boolean(expected) &&
-        sameOutputs((file) => api.read(expected, file), artifacts),
-      candidateCurrent:
-        Boolean(expected) &&
-        candidateInputs === inputs &&
-        revision(expected) === inputs,
-      hasPr: Boolean(pr),
-    });
-    assertFresh(source, api.main());
-    if (api.branch() !== expected)
-      throw new Error('Mirror branch changed; retry without overwriting it');
-    if (action === 'obsolete') {
-      // Closing a PR has no compare-and-swap API. Preserve the branch and emit
-      // an exact-head close instruction instead of racing a newer writer.
+      if (attempt)
+        throw new Error(
+          'Main kept advancing; bounded restart exhausted; run from current main',
+        );
+      throw new RestartFromMain(latest);
+    };
+    try {
+      beforePush();
+      api.fetch(source);
+      stage = stageFactory(source, directory);
+      if (
+        stage.run(['rev-parse', 'HEAD']) !== source ||
+        stage.working() !== inputs
+      )
+        throw new Error('Staging does not match the exact source commit');
+      const artifacts = stage.generate();
+      if (stage.working() !== inputs)
+        throw new Error('Inputs changed during staging');
+      const expected = api.branch();
+      const list = (state = 'open') =>
+        api.api(`pulls?state=${state}&head=0xIntuition:${BRANCH}&per_page=100`);
+      const prs = list();
+      if (prs.length > 1)
+        throw new Error(
+          'Multiple mirror PRs require maintainer reconciliation',
+        );
+      const pr = prs[0];
+      if (pr && pr.head.sha !== expected)
+        throw new Error('Mirror branch changed during discovery');
+      let candidateInputs;
+      if (expected) {
+        const owner =
+          pr ||
+          list('all').find((candidate) => candidate.head.sha === expected);
+        if (!owner) {
+          api.fetch(expected);
+          const parent =
+            api.commit(expected).parents?.[0]?.sha || '(unverified)';
+          throw new Error(
+            recoveryMessage(
+              {
+                head: expected,
+                source: parent,
+                inputs: '(unverified)',
+                expected,
+              },
+              'Existing branch has no verified bot PR; ownership cannot be inferred from commit text or bytes.',
+            ),
+          );
+        }
+        candidateInputs = verifyCandidate(api, owner, expected, {
+          legacy: true,
+          base: source,
+        }).inputs;
+      }
+      const action = decision({
+        mainEqual: sameOutputs((file) => api.read(source, file), artifacts),
+        candidateEqual:
+          Boolean(expected) &&
+          sameOutputs((file) => api.read(expected, file), artifacts),
+        candidateCurrent:
+          Boolean(expected) &&
+          candidateInputs === inputs &&
+          revision(expected) === inputs,
+        hasPr: Boolean(pr),
+      });
+      beforePush();
+      if (api.branch() !== expected)
+        throw new Error('Mirror branch changed; retry without overwriting it');
+      if (action === 'obsolete') {
+        console.log(
+          `Obsolete bot-only PR #${pr.number} at ${expected}: main ${source} already has these artifacts. Maintainer: recheck both SHAs, then close this PR; do not merge it.`,
+        );
+        return { action, source, head: expected, pr: pr.number };
+      }
+      if (action === 'noop' || action === 'unchanged') {
+        console.log(`Mirror ${action}; no commit, push or PR mutation.`);
+        return { action, source, head: expected };
+      }
+      let head = expected;
+      if (action === 'update') {
+        writeArtifacts(path.join(stage.root, 'static'), artifacts);
+        stage.run(['add', '--', ...ALLOWED]);
+        assertFiles(
+          parseDiff(
+            stage.run([
+              'diff',
+              '--cached',
+              '--name-status',
+              '-z',
+              '--no-renames',
+            ]),
+          ),
+        );
+        stage.run([
+          '-c',
+          'user.name=GitHub Action',
+          '-c',
+          'user.email=action@github.com',
+          'commit',
+          '-m',
+          `${TITLE}\n\nLLMS-Source: ${source}\nLLMS-Inputs: ${inputs}`,
+        ]);
+        head = assertSha(stage.run(['rev-parse', 'HEAD']));
+        assertFiles(api.diff(source, head));
+        if (!sameOutputs((file) => api.read(head, file), artifacts))
+          throw new Error(
+            'Committed candidate bytes differ from validated staging',
+          );
+        beforePush();
+        api.run(leaseArgs(expected, head));
+        pushed = { head, source, inputs, expected, receipt: true };
+        console.log(
+          `LLMS successful push: ${JSON.stringify({ ...pushed, branch: BRANCH, run: process.env.GITHUB_RUN_ID || null })}`,
+        );
+      }
+      const bodyFile = path.join(directory, 'pr-body.md');
+      fs.writeFileSync(
+        bodyFile,
+        `Checked-in export mirror; site builds generate their own complete artifacts.\n\nSource: ${source}\nInput fingerprint: ${inputs}\n\nOutput SHA-256:\n\n\`\`\`json\n${JSON.stringify(artifactHashes(artifacts), null, 2)}\n\`\`\`\n\nApprove the GITHUB_TOKEN-created workflows, wait for head-specific PR checks, then run the documented current-base verification before checked manual merge. No auto-merge is requested. Raw GitHub files may lag published exports.\n`,
+      );
+      // Retry delivery at most once, only while this invocation holds evidence
+      // of its own successful push. Every retry re-lists and verifies the PR.
+      for (let delivery = 0; ; delivery++) {
+        assertFresh(source, api.main());
+        if (api.branch() !== head)
+          throw new Error('Mirror head changed before PR delivery');
+        const open = list();
+        if (open.length > 1)
+          throw new Error(
+            'Multiple mirror PRs require maintainer reconciliation',
+          );
+        if (open[0]) verifyCandidate(api, open[0], head, { base: source });
+        try {
+          if (open[0])
+            api.gh([
+              'pr',
+              'edit',
+              String(open[0].number),
+              '--repo',
+              REPOSITORY,
+              '--body-file',
+              bodyFile,
+            ]);
+          else
+            api.gh([
+              'pr',
+              'create',
+              '--repo',
+              REPOSITORY,
+              '--base',
+              'main',
+              '--head',
+              BRANCH,
+              '--title',
+              TITLE,
+              '--body-file',
+              bodyFile,
+            ]);
+          break;
+        } catch (error) {
+          if (!pushed || delivery) throw error;
+          console.log(
+            `PR delivery failed; rechecking the same successfully pushed candidate before one retry: ${error.message}`,
+          );
+        }
+      }
       console.log(
-        `Obsolete bot-only PR #${pr.number} at ${expected}: main already has these artifacts. Maintainer: recheck both SHAs, then close this PR; do not merge it.`,
+        `Mirror candidate ${head} delivered. Maintainer workflow approval and checked manual merge are required.`,
       );
-      return { action, source, head: expected, pr: pr.number };
+      return { action, source, head };
+    } catch (error) {
+      if (pushed) throw new Error(recoveryMessage(pushed, error.message));
+      if (!(error instanceof RestartFromMain)) throw error;
+      source = error.sha;
+      console.log(error.message);
+    } finally {
+      try {
+        stage?.dispose();
+      } finally {
+        fs.rmSync(directory, { recursive: true, force: true });
+      }
     }
-    if (action === 'noop' || action === 'unchanged') {
-      console.log(`Mirror ${action}; no commit, push or PR mutation.`);
-      return { action, source, head: expected };
-    }
-    if (action === 'update') {
-      writeArtifacts(path.join(root, 'static'), artifacts);
-      api.run(['add', '--', ...ALLOWED]);
-      const changed = api
-        .run(['diff', '--cached', '--name-only'])
-        .split('\n')
-        .filter(Boolean);
-      if (!changed.length || changed.some((file) => !ALLOWED.has(file)))
-        throw new Error('Unexpected mirror changeset');
-      api.run([
-        '-c',
-        'user.name=GitHub Action',
-        '-c',
-        'user.email=action@github.com',
-        'commit',
-        '-m',
-        `${TITLE}\n\nLLMS-Source: ${source}\nLLMS-Inputs: ${inputs}`,
-      ]);
-      assertFresh(source, api.main());
-      api.run(leaseArgs(expected, 'HEAD'));
-    }
-    const head = assertSha(
-      api.run(['rev-parse', action === 'update' ? 'HEAD' : expected]),
-    );
-    assertFresh(source, api.main());
-    if (api.branch() !== head)
-      throw new Error(
-        'Mirror head changed before PR delivery; retry from current main',
-      );
-    const body = `Checked-in export mirror; site builds generate their own complete artifacts.\n\nSource: ${source}\nInput fingerprint: ${inputs}\n\nOutput SHA-256:\n\n\`\`\`json\n${JSON.stringify(artifactHashes(artifacts), null, 2)}\n\`\`\`\n\nApprove the GITHUB_TOKEN-created workflows, wait for all required checks, then run the documented current-base verification immediately before a checked manual merge. No auto-merge is requested. Raw GitHub files may lag published exports.\n`;
-    const bodyFile = path.join(stage, 'pr-body.md');
-    fs.writeFileSync(bodyFile, body);
-    // Re-list after the push. A concurrent external creator must be verified,
-    // never silently reused based only on the fixed branch name.
-    const open = api.api(
-      `pulls?state=open&base=main&head=0xIntuition:${BRANCH}&per_page=100`,
-    );
-    if (open.length > 1)
-      throw new Error('Multiple mirror PRs require maintainer reconciliation');
-    if (open[0]) {
-      assertProvenance(open[0], api.files(open[0].number), api.commit(head));
-      api.gh([
-        'pr',
-        'edit',
-        String(open[0].number),
-        '--repo',
-        REPOSITORY,
-        '--body-file',
-        bodyFile,
-      ]);
-    } else
-      api.gh([
-        'pr',
-        'create',
-        '--repo',
-        REPOSITORY,
-        '--base',
-        'main',
-        '--head',
-        BRANCH,
-        '--title',
-        TITLE,
-        '--body-file',
-        bodyFile,
-      ]);
-    console.log(
-      `Mirror candidate ${head} delivered. Maintainer workflow approval and checked manual merge are required.`,
-    );
-    return { action, source, head };
-  } finally {
-    fs.rmSync(stage, { recursive: true, force: true });
   }
+  throw new Error('Bounded main restart exhausted');
 }
 
 function checkPullRequest(
@@ -312,6 +496,8 @@ function checkPullRequest(
   {
     api = client(),
     requireMirror = false,
+    eventHead,
+    eventBase,
     generate = renderArtifacts,
     revision = revisionFingerprint,
     working = workingFingerprint,
@@ -322,20 +508,31 @@ function checkPullRequest(
   const pr = api.api(`pulls/${number}`);
   if (requireMirror && pr.state !== 'open')
     throw new Error('Merge verification requires an open PR');
-  const files = api.files(number);
+  const head = assertSha(
+    eventHead ?? (requireMirror ? pr.head.sha : undefined),
+  );
+  const eventBaseSha = assertSha(
+    eventBase ?? (requireMirror ? pr.base.sha : undefined),
+  );
+  api.fetch(head);
+  api.fetch(eventBaseSha);
+  const files = api.diff(eventBaseSha, head, { mergeBase: true });
   const onlyOutputs =
     files.length > 0 && files.every((file) => ALLOWED.has(file.filename));
   const claimsMirror = pr.head?.ref === BRANCH;
   if (!onlyOutputs && !claimsMirror && !requireMirror) {
     console.log(
-      'Source PR: generated staging validation applies; no committed mirror freshness requirement.',
+      'Source PR event: generated staging validation applies; no committed mirror freshness requirement.',
     );
     return { mirror: false };
   }
-  const head = assertSha(pr.head.sha);
-  const provenance = assertProvenance(pr, files, api.commit(head));
+  if (pr.head.sha !== head)
+    throw new Error(
+      'Stale mirror event: live PR head differs from the checked event',
+    );
+  assertFiles(files);
+  const provenance = verifyCandidate(api, pr, head);
   const base = api.main();
-  api.fetch(head);
   api.fetch(base);
   const inputs = revision(base);
   if (
@@ -346,32 +543,33 @@ function checkPullRequest(
     throw new Error(
       'Mirror inputs are stale against current main; regenerate before merge',
     );
-  // CI checks out the PR merge revision. Its inputs must equal current main;
-  // a local maintainer can use the same command from matching main inputs.
   if (working() !== inputs)
     throw new Error(
       'Run verification from a checkout with the current main inputs',
     );
-  const artifacts = generate();
-  if (!sameOutputs((file) => api.read(head, file), artifacts))
+  if (!sameOutputs((file) => api.read(head, file), generate()))
     throw new Error('Committed mirror is missing or stale');
   assertFresh(base, api.main());
   if (api.api(`pulls/${number}`).head.sha !== head)
     throw new Error('PR head changed during verification');
   console.log(
-    `Mirror freshness verified: PR #${number}, head ${head}, main ${base}, inputs ${inputs}. This is not a merge authorization or an atomic merge guard.`,
+    `Mirror freshness verified: PR #${number}, event head ${head}, event base ${eventBaseSha}, current main ${base}, inputs ${inputs}. This is not a merge authorization or an atomic merge guard.`,
   );
   return { mirror: true, head, base, inputs };
 }
 if (require.main === module) {
   try {
-    const [mode, number] = process.argv.slice(2);
+    const [mode, number, eventHead, eventBase] = process.argv.slice(2);
     if (mode === 'update') update();
     else if (mode === 'check-pr' || mode === 'verify-merge')
-      checkPullRequest(number, { requireMirror: mode === 'verify-merge' });
+      checkPullRequest(number, {
+        requireMirror: mode === 'verify-merge',
+        eventHead,
+        eventBase,
+      });
     else
       throw new Error(
-        'Usage: llms-mirror.js update | check-pr <number> | verify-merge <number>',
+        'Usage: llms-mirror.js update | check-pr <number> <event-head> <event-base> | verify-merge <number>',
       );
   } catch (error) {
     console.error(error.message);
@@ -388,6 +586,9 @@ module.exports = {
   leaseArgs,
   sameOutputs,
   decision,
+  parseDiff,
+  client,
+  createSourceStage,
   update,
   checkPullRequest,
 };

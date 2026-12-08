@@ -333,7 +333,10 @@ test('Launch workflow coverage requires isolated installs and all source synchro
     ],
     ['generate-llms-txt.yml', 'node scripts/llms-mirror.js update'],
     ['check-links.yml', 'npm run validate-generated-llms'],
-    ['check-links.yml', 'node scripts/llms-mirror.js check-pr "$PR_NUMBER"'],
+    [
+      'check-links.yml',
+      'node scripts/llms-mirror.js check-pr "$PR_NUMBER" "$EVENT_HEAD" "$EVENT_BASE"',
+    ],
     [
       'validate-sdk-examples.yml',
       'node --experimental-strip-types examples/v2/quickstart/quickstart.ts',
