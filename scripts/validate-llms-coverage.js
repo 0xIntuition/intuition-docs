@@ -22,7 +22,6 @@ const {
 const { readDocs } = require('./lib/docs-tree');
 const ROOT = path.resolve(__dirname, '..');
 const STATIC_DIR = path.join(ROOT, versions.current.llmsDir);
-const LINK_VALIDATOR = path.join(__dirname, 'validate-internal-links.js');
 const INDEX_DIRECTORY_MARKER = `\n${INDEX_DIRECTORY_INTRO}\n\n`;
 
 function sorted(values) {
@@ -176,21 +175,25 @@ function extractCuratedTargets(curated) {
     .map((url) => url.pathname);
 }
 
-function validateCuratedLinks(curated, curatedTargets) {
+function validateCuratedLinks(
+  curated,
+  curatedTargets,
+  { outputDir = STATIC_DIR, root = ROOT } = {},
+) {
   // Use the canonical validator for authored routes and redirects.
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-curated-links-'));
   try {
     const tempFile = path.join(tempDir, 'llms-curated.txt');
     fs.writeFileSync(tempFile, curated, 'utf8');
-    const result = spawnSync(process.execPath, [LINK_VALIDATOR, tempFile], {
-      cwd: ROOT,
-      encoding: 'utf8',
+    const result = require('./validate-internal-links').run({
+      root,
+      outputDir,
+      files: [tempFile],
     });
-    if (result.status !== 0) {
+    if (result.errors.length)
       throw new Error(
-        `curated link validation failed:\n${result.stdout || ''}${result.stderr || ''}`.trim(),
+        `curated link validation failed:\n${result.errors.join('\n')}`,
       );
-    }
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
@@ -203,9 +206,15 @@ function validateCuratedLinks(curated, curatedTargets) {
       !target.startsWith(versions.current.routeBase + '/'),
   );
   const missing = staticTargets.filter((target) => {
-    const file = path.resolve(STATIC_DIR, target.replace(/^\/+/, ''));
+    const { OUTPUTS } = require('./lib/llms-artifacts');
+    const directory = OUTPUTS.some(
+      (output) => target === '/' + output.relativePath,
+    )
+      ? outputDir
+      : path.join(root, 'static');
+    const file = path.resolve(directory, target.replace(/^\/+/, ''));
     return (
-      !file.startsWith(`${STATIC_DIR}${path.sep}`) ||
+      !file.startsWith(`${directory}${path.sep}`) ||
       !fs.existsSync(file) ||
       !fs.statSync(file).isFile()
     );
@@ -277,8 +286,11 @@ function validateFrozenTimestamps(content, sections) {
   }
 }
 
-function validateRealArtifacts(version) {
-  const sections = getEligibleSections(version);
+function validateRealArtifacts(
+  version,
+  { outputDir = STATIC_DIR, root = ROOT } = {},
+) {
+  const sections = getEligibleSections(version, { rootDir: root });
   if (!sections.length)
     throw new Error(`No authored pages found for ${version.label}`);
   if (version.name === 'v1') {
@@ -293,7 +305,10 @@ function validateRealArtifacts(version) {
       `generator emitted duplicate eligible routes: ${duplicates.join(', ')}`,
     );
   const read = (name) =>
-    fs.readFileSync(path.join(ROOT, version.llmsDir, name), 'utf8');
+    fs.readFileSync(
+      path.join(outputDir, version.llmsDir.replace(/^static\/?/, ''), name),
+      'utf8',
+    );
   const full = read('llms-full.txt');
   const medium = read('llms-medium.txt');
   const index = read('llms.txt');
@@ -325,7 +340,7 @@ function validateRealArtifacts(version) {
   }
   const docRoutes = new Set(
     Object.values(versions).flatMap((entry) =>
-      readDocs(ROOT, entry).map((doc) => doc.route),
+      readDocs(root, entry).map((doc) => doc.route),
     ),
   );
   const curated = markdownDocLinks(readCuratedIndexSource(version), docRoutes);
@@ -340,7 +355,7 @@ function validateRealArtifacts(version) {
   const routes = targets.filter(isExport).map((target) => target.slice(0, -3));
   if (targets.some((target) => docRoutes.has(target.replace(/\/$/, ''))))
     throw new Error('Curated index contains an HTML document destination');
-  validateCuratedLinks(curated, targets);
+  validateCuratedLinks(curated, targets, { outputDir, root });
   const areas = validateCuratedAreaCoverage(sections, routes);
   console.log(
     `✅ ${version.label} curated area coverage: ${areas.actual}/${areas.expected} top-level docs areas`,
@@ -348,14 +363,23 @@ function validateRealArtifacts(version) {
 }
 
 function main() {
-  const selected = selectedVersions(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const selected = selectedVersions(args);
+  const directoryFlag = args.indexOf('--output-dir');
+  if (
+    directoryFlag >= 0 &&
+    (!args[directoryFlag + 1] || args[directoryFlag + 1].startsWith('--'))
+  )
+    throw new Error('--output-dir requires a directory');
+  const outputDir =
+    directoryFlag >= 0 ? path.resolve(args[directoryFlag + 1]) : STATIC_DIR;
   for (const version of selected) {
     if (process.argv.includes('--self-test-omission')) {
       runOmissionFixture(version);
       throw new Error('omission self-test unexpectedly passed');
     }
     proveOmissionFixtureFails(version);
-    validateRealArtifacts(version);
+    validateRealArtifacts(version, { outputDir });
   }
   console.log('✅ llms coverage validation passed');
 }
@@ -370,6 +394,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  validateRealArtifacts,
   compareRouteSets,
   extractFullRoutes,
   extractMediumRoutes,

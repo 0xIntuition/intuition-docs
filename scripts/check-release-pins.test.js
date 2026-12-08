@@ -7,6 +7,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const {
   inspectText,
+  inspectGeneratedHeader,
   validateManifest,
   checkReleasePins,
   EXAMPLE_PEER_PINS,
@@ -179,22 +180,27 @@ test('rejects caret example dependencies and --write repairs manifest packages',
   assert.deepEqual(checkReleasePins({ root }).errors, []);
 });
 
-test('checks all generated V2 llms heads without scanning cleaned page exceptions', (t) => {
+test('source pin checks ignore stale mirrors while staging header checks reject them without rewriting', (t) => {
   const { root, write } = fixture(t);
-  write(
-    'static/llms-full.txt',
-    '# Intuition Docs (V2)\n\n@0xintuition/sdk@latest\n\n# Page body\n@0xintuition/sdk@alpha\n',
-  );
-  assert.match(
-    checkReleasePins({ root }).errors.join('\n'),
-    /static\/llms-full.txt:3.*exact/,
-  );
-  assert.deepEqual(checkReleasePins({ root, write: true }).errors, []);
-  const source = fs.readFileSync(
-    path.join(root, 'static/llms-full.txt'),
-    'utf8',
-  );
-  assert.ok(source.includes('@0xintuition/sdk@' + sdkVersion));
-  assert.match(source, /sdk@alpha/);
-  assert.deepEqual(checkReleasePins({ root }).errors, []);
+  const source =
+    '# Intuition Docs (V2)\n\n@0xintuition/sdk@latest\n\n# Page body\n@0xintuition/sdk@alpha\n';
+  for (const name of ['llms.txt', 'llms-medium.txt', 'llms-full.txt']) {
+    const file = `static/${name}`;
+    write(file, source);
+    assert.match(
+      inspectGeneratedHeader(source, file, manifest).errors.join('\n'),
+      /:3.*exact/,
+    );
+    assert.deepEqual(
+      inspectGeneratedHeader(
+        source.replace('sdk@latest', 'sdk@' + sdkVersion),
+        file,
+        manifest,
+      ).errors,
+      [],
+    );
+    assert.deepEqual(checkReleasePins({ root }).errors, []);
+    assert.deepEqual(checkReleasePins({ root, write: true }).errors, []);
+    assert.equal(fs.readFileSync(path.join(root, file), 'utf8'), source);
+  }
 });

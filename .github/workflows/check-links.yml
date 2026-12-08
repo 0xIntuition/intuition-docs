@@ -20,8 +20,14 @@ jobs:
           node-version: '22.22.0'
           cache: npm
       - run: npm ci
-      - run: npm run validate-links
-      - run: npm run validate-llms-coverage
+      - name: Verify mirror provenance and current-base freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/llms-mirror.js check-pr "$PR_NUMBER" "$EVENT_HEAD" "$EVENT_BASE"
+      - run: npm run validate-generated-llms
       - run: npm test
 
   build:

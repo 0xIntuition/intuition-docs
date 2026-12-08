@@ -331,7 +331,12 @@ test('Launch workflow coverage requires isolated installs and all source synchro
       'validate-sdk-examples.yml',
       'node examples/v2/music-catalog/src/enrichment-plugin.ts',
     ],
-    ['generate-llms-txt.yml', 'npm run generate-llms'],
+    ['generate-llms-txt.yml', 'node scripts/llms-mirror.js update'],
+    ['check-links.yml', 'npm run validate-generated-llms'],
+    [
+      'check-links.yml',
+      'node scripts/llms-mirror.js check-pr "$PR_NUMBER" "$EVENT_HEAD" "$EVENT_BASE"',
+    ],
     [
       'validate-sdk-examples.yml',
       'node --experimental-strip-types examples/v2/quickstart/quickstart.ts',
@@ -376,7 +381,8 @@ test('the real freeze command admits a verified correction and freezes its merge
   const query = `${v1}/graphql-api/query.md`;
   const guide = `${v1}/guide.md`;
   const oldGuide = '[Docs](https://docs.intuition.systems/docs/v1?q=1#intro)\n';
-  const canonicalGuide = '[Docs](https://www.docs.intuition.systems/docs/v1?q=1#intro)\n';
+  const canonicalGuide =
+    '[Docs](https://www.docs.intuition.systems/docs/v1?q=1#intro)\n';
   const unusual = `${v1}/tutorials/odd\nname.md`;
   write('_data_versions.json', '["v1"]');
   write(query, 'query { oldField }');

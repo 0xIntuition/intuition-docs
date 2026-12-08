@@ -101,6 +101,8 @@ const resourcesHTML = fs.readFileSync('./src/snippets/resources.html', 'utf-8');
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   ...meta,
+  // The validated build stages all six bundles before Docusaurus resolves links.
+  staticDirectories: ['static', ...(process.env.LLMS_STATIC_DIR ? [process.env.LLMS_STATIC_DIR] : [])],
   plugins,
   future: {
     experimental_faster: true,

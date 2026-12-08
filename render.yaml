@@ -4,7 +4,7 @@ services:
     env: static
     previews:
       generation: automatic
-    buildCommand: npm ci; npm run build
+    buildCommand: npm ci && npm run build
     staticPublishPath: ./build
     routes:
       - type: rewrite

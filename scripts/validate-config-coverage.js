@@ -41,8 +41,10 @@ function validateFreeze({
     return { errors, bootstrap: true };
   }
   const touched = changedFiles.filter(
-    (file) => isFrozen(file) &&
-      (!canonicalHostCorrections.includes(file) || nonModifications.includes(file)),
+    (file) =>
+      isFrozen(file) &&
+      (!canonicalHostCorrections.includes(file) ||
+        nonModifications.includes(file)),
   );
   if (!labels.includes('v1-exception')) {
     if (touched.length)
@@ -108,10 +110,19 @@ function runFreeze(root = ROOT, env = process.env) {
   }
   // Admit only an exact old-host -> canonical-host substitution in existing
   // Markdown. Additions, deletions, type changes and all other byte edits stay frozen.
-  const mergeBase = execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], opts).trim();
+  const mergeBase = execFileSync(
+    'git',
+    ['merge-base', 'origin/main', 'HEAD'],
+    opts,
+  ).trim();
   const canonicalHostCorrections = changedFiles.filter((file) => {
-    if (!baseHasSnapshot || nonModifications.includes(file) ||
-        !file.startsWith(`${versions.v1.docsDir}/`) || !/\.mdx?$/.test(file)) return false;
+    if (
+      !baseHasSnapshot ||
+      nonModifications.includes(file) ||
+      !file.startsWith(`${versions.v1.docsDir}/`) ||
+      !/\.mdx?$/.test(file)
+    )
+      return false;
     const before = execFileSync('git', ['show', `${mergeBase}:${file}`], opts);
     const after = execFileSync('git', ['show', `HEAD:${file}`], opts);
     return isCanonicalHostCorrection(file, before, after);
@@ -303,7 +314,12 @@ function validateCoverage({
         'validate-sdk-examples.yml',
         'node examples/v2/music-catalog/src/enrichment-plugin.ts',
       ],
-      ['generate-llms-txt.yml', 'npm run generate-llms'],
+      ['generate-llms-txt.yml', 'node scripts/llms-mirror.js update'],
+      ['check-links.yml', 'npm run validate-generated-llms'],
+      [
+        'check-links.yml',
+        'node scripts/llms-mirror.js check-pr "$PR_NUMBER" "$EVENT_HEAD" "$EVENT_BASE"',
+      ],
       [
         'validate-sdk-examples.yml',
         'node --experimental-strip-types examples/v2/quickstart/quickstart.ts > "$RUNNER_TEMP/quickstart-output.txt"',
@@ -318,11 +334,10 @@ function validateCoverage({
     if (!llms.includes('static/intuition-release.json'))
       errors.push('llms generation must watch the release manifest');
   }
-  for (const version of Object.values(versions))
-    if (!llms.includes(`${version.llmsDir}/llms*.txt`))
-      errors.push(
-        `llms bot must validate and commit outputs in ${version.llmsDir}`,
-      );
+  // The mirror controller and build share a tested exact-six inventory.
+  // Do not require the old shell glob/commit implementation in the workflow.
+  if (packageJson.scripts?.build !== 'node scripts/build-docs.js')
+    errors.push('Site builds must use the validated export entry point');
   return errors;
 }
 function run(root = ROOT) {
@@ -347,12 +362,9 @@ function run(root = ROOT) {
       path.join(root, 'static/intuition-release.json'),
     ),
   });
-  const labelFiles = [
-    ...walkFiles(path.join(root, 'src/theme')),
-    ...['llms.txt', 'llms-medium.txt', 'llms-full.txt'].map((name) =>
-      path.join(root, versions.current.llmsDir, name),
-    ),
-  ].filter((file) => fs.existsSync(file));
+  // Bundle label checks run against fresh staging in validateArtifacts;
+  // source PRs must not depend on the checked-in mirror being fresh.
+  const labelFiles = walkFiles(path.join(root, 'src/theme'));
   for (const file of labelFiles)
     if (/SDK [34]\.x|protocol [23]\.x/i.test(fs.readFileSync(file, 'utf8')))
       errors.push(

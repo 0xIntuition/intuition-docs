@@ -4062,25 +4062,6 @@ Problems with this approach:
 [... see full docs for complete content]
 
 ---
-title: "Primitives Overview"
-description: "Understanding Intuition's core primitives - Atoms, Triples, and Signals - the building blocks of a decentralized knowledge graph"
-last_updated: "2026-07-29T16:33:04+01:00"
-source: "https://www.docs.intuition.systems/docs/v1/intuition-concepts/primitives"
----
-
-# Primitives Overview
-
-Intuition's data model is built on three fundamental primitives that work together to create a rich, self-regulating knowledge graph. These primitives form the foundation of the ecosystem and enable the creation of a structured, semantic web of trust.
-
-## Atoms
-
-The basic entities or identifiers - unique decentralized identifiers for everything in existence. Think of them as the nodes in the knowledge graph, or the words in the dictionary. Atoms are Intuition's atomic unit of knowledge, enabling unique, persistent, canonical identifiers for all things - not just people.
-
-## Triples
-
-[... see full docs for complete content]
-
----
 title: "Capturing Signal"
 description: "Advanced techniques for capturing and interpreting signal in the knowledge graph"
 last_updated: "2026-01-05T17:16:01-08:00"
@@ -4234,6 +4215,25 @@ Establish hierarchical or categorical relationships.
 ## Best Practices
 
 ### 1. Use Atomic Components
+
+[... see full docs for complete content]
+
+---
+title: "Primitives Overview"
+description: "Understanding Intuition's core primitives - Atoms, Triples, and Signals - the building blocks of a decentralized knowledge graph"
+last_updated: "2026-07-29T16:33:04+01:00"
+source: "https://www.docs.intuition.systems/docs/v1/intuition-concepts/primitives"
+---
+
+# Primitives Overview
+
+Intuition's data model is built on three fundamental primitives that work together to create a rich, self-regulating knowledge graph. These primitives form the foundation of the ecosystem and enable the creation of a structured, semantic web of trust.
+
+## Atoms
+
+The basic entities or identifiers - unique decentralized identifiers for everything in existence. Think of them as the nodes in the knowledge graph, or the words in the dictionary. Atoms are Intuition's atomic unit of knowledge, enabling unique, persistent, canonical identifiers for all things - not just people.
+
+## Triples
 
 [... see full docs for complete content]
 

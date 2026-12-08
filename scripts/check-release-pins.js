@@ -319,6 +319,17 @@ function trackedExamples(root) {
     )
     .map((file) => path.join(root, file));
 }
+function inspectGeneratedHeader(source, relative, manifest) {
+  // Page-body exceptions are checked at source, before serialization removes
+  // their markers. Check only the generated release header, without writing.
+  const boundary = source.search(/\n(?:---\r?\n|# [^\n]+\r?\n)/);
+  return inspectText(
+    boundary < 0 ? source : source.slice(0, boundary),
+    relative,
+    manifest,
+  );
+}
+
 function checkReleasePins({
   root = path.resolve(__dirname, '..'),
   write = false,
@@ -328,29 +339,19 @@ function checkReleasePins({
   );
   const errors = validateManifest(manifest);
   if (errors.length) return { errors, checked: 0, changed: [] };
-  const llmsFiles = ['llms.txt', 'llms-medium.txt', 'llms-full.txt'].map(
-    (file) => path.join(root, versions.current.llmsDir, file),
-  );
   const files = [
     ...walkFiles(path.join(root, versions.current.docsDir)).filter((file) =>
       /\.(?:mdx?|tsx?)$/.test(file),
     ),
     ...trackedExamples(root),
     path.join(root, versions.current.llmsIndexSource),
-    ...llmsFiles,
   ].filter((file) => fs.existsSync(file));
   const changed = [];
   for (const file of files) {
     const source = fs.readFileSync(file, 'utf8');
     const relative = path.relative(root, file).split(path.sep).join('/');
-    // The generated full/medium bundles contain cleaned page bodies, whose
-    // exceptions were already checked at their source. Inspect only their head.
-    const boundary = llmsFiles.includes(file)
-      ? source.search(/\n(?:---\r?\n|# [^\n]+\r?\n)/)
-      : -1;
-    const head = boundary < 0 ? source : source.slice(0, boundary);
-    const result = inspectText(head, relative, manifest, { write });
-    if (boundary >= 0) result.text += source.slice(boundary);
+    // Committed mirrors may lag. Generated header checks belong to staging.
+    const result = inspectText(source, relative, manifest, { write });
     errors.push(...result.errors);
     if (write && result.text !== source) {
       fs.writeFileSync(file, result.text);
@@ -417,6 +418,7 @@ if (require.main === module) {
 module.exports = {
   validateManifest,
   inspectText,
+  inspectGeneratedHeader,
   checkReleasePins,
   EXAMPLE_PEER_PINS,
 };
