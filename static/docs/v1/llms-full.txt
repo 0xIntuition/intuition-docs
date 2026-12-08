@@ -41508,11 +41508,13 @@ Follow these 4 queries step-by-step. Each one builds on the previous to achieve 
         current_share_price
         market_cap
         position_count
+      }
+    }
 
     creator {
       id
       label
-
+    }
     created_at
 
 }`,
@@ -41547,11 +41549,13 @@ Follow these 4 queries step-by-step. Each one builds on the previous to achieve 
         current_share_price
         market_cap
         position_count
+      }
+    }
 
     creator {
       id
       label
-
+    }
     created_at
 
 }`,

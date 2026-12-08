@@ -143,7 +143,7 @@ test('source resolution respects IDs, slugs, nested paths, suffixes and intentio
   const sourceFile = path.join(root, versions.v1.docsDir, 'nested/origin.md');
   const routeMaps = buildDocRouteMaps(records, versions.v1, root);
   const code = '```md\n[Code](target.mdx?q=1#x)\n[Code](/llms.txt)\n```';
-  const body = `[Bare](target.mdx?q=1#x) [Nested](../nested/target.mdx#z)\n[Ref][target]\n[target]: target.mdx?q=1#ref\n[Local](/llms.txt#x) [V2 index](/llms.txt) [Explicit](${BASE_URL}/llms.txt)\n![Asset](/img/logo.png)\n\`[Literal](target.mdx)\`\n${code}`;
+  const body = `[Bare](target.mdx?q=1#x) [Nested](../nested/target.mdx#z)\n[Ref][target]\n\n[target]: target.mdx?q=1#ref\n\n[Local](/llms.txt#x) [V2 index](/llms.txt) [Explicit](${BASE_URL}/llms.txt)\n![Asset](/img/logo.png)\n\`[Literal](target.mdx)\`\n${code}`;
   const output = cleanContent(
     body +
       '\n[ID](source-name.md?mode=1#id) [Home](/docs) [Other version](/docs#intro)',
@@ -453,5 +453,241 @@ test('V1 full protects complete same-marker fences with longer closers; medium r
         ).includes('import literal'),
       );
     }
+  }
+});
+
+const plainParser = require('@mdx-js/mdx').createProcessor({ format: 'md' });
+function markdownNodes(markdown, type) {
+  const found = [];
+  const visit = (node) => {
+    if (node.type === type) found.push(node);
+    node.children?.forEach(visit);
+  };
+  visit(plainParser.parse(markdown));
+  return found;
+}
+function nodeOverviewContext() {
+  return {
+    version: 'v1',
+    sourceFile: path.join(
+      ROOT,
+      versions.v1.docsDir,
+      'intuition-node/overview.md',
+    ),
+    pageUrl: `${BASE_URL}/docs/v1/intuition-node/overview`,
+    routeMaps: buildDocRouteMaps(readDocs(ROOT, versions.v1), versions.v1),
+  };
+}
+
+test('plain Markdown code-node offsets bound indented markers and list dedents without consuming prose', () => {
+  const context = nodeOverviewContext();
+  const canonical = `${BASE_URL}/docs/v1/intuition-node/local-setup#toc`;
+  for (const marker of ['~', '`']) {
+    for (const { input, range, medium } of [
+      {
+        input: `Before.\n\n    ${marker.repeat(3)}\n\nAfter [Setup](local-setup.md#toc).`,
+        range: [9, 16],
+        medium: `Before.\n\nAfter [Setup](${canonical}).`,
+      },
+      {
+        input: `- Step\n\n  ${marker.repeat(3)}md\n  sample\n\nAfter [Setup](local-setup.md#toc).`,
+        range: [10, 25],
+        medium: `- Step\n\n  \nAfter [Setup](${canonical}).`,
+      },
+    ]) {
+      const code = markdownNodes(input, 'code');
+      assert.equal(code.length, 1);
+      assert.deepEqual(
+        [code[0].position.start.offset, code[0].position.end.offset],
+        range,
+      );
+      assert.equal(markdownNodes(input, 'link').length, 1);
+      const full = cleanContent(input, '', context);
+      assert.equal(
+        full,
+        input.replace('](local-setup.md#toc)', `](${canonical})`),
+      );
+      const stripped = cleanContent(input, '', {
+        ...context,
+        stripCodeBlocks: true,
+      });
+      assert.equal(stripped, medium);
+      assert.equal(markdownNodes(stripped, 'code').length, 0);
+      assert.equal(markdownNodes(stripped, 'link')[0].url, canonical);
+      assert.equal(markdownNodes(full, 'code')[0].value, code[0].value);
+      for (const [formatter, content] of [
+        [generateFullTxt, full],
+        [generateMediumTxt, stripped],
+      ]) {
+        const output = formatter(
+          [
+            {
+              title: 'Probe',
+              url: context.pageUrl,
+              contentFull: content,
+              contentMedium: content,
+            },
+          ],
+          versions.v1,
+        );
+        assert.ok(output.endsWith(content + '\n'));
+        assert.ok(output.includes(`After [Setup](${canonical}).`));
+      }
+    }
+    const unmatched = `Before.\n\n${marker.repeat(3)}md\nsample\n\nInside [Setup](local-setup.md#toc).`;
+    const code = markdownNodes(unmatched, 'code')[0];
+    assert.deepEqual(
+      [code.position.start.offset, code.position.end.offset],
+      [9, 58],
+    );
+    assert.equal(cleanContent(unmatched, '', context), unmatched);
+    assert.equal(
+      cleanContent(unmatched, '', { ...context, stripCodeBlocks: true }),
+      'Before.',
+    );
+  }
+});
+
+test('angle URLs with spaces remain parsed links with exact query, fragment and title in both formats', () => {
+  const context = nodeOverviewContext();
+  for (const suffix of [
+    '?mode=two words#toc',
+    '?mode=two%20words#toc',
+    '?mode=x#toc',
+    '#toc',
+    '',
+  ]) {
+    for (const stripCodeBlocks of [false, true]) {
+      const input = `[Setup](<local-setup.md${suffix}> "Run locally")`;
+      assert.equal(
+        markdownNodes(input, 'link')[0].url,
+        `local-setup.md${suffix}`,
+      );
+      const content = cleanContent(input, '', { ...context, stripCodeBlocks });
+      const link = markdownNodes(content, 'link');
+      assert.equal(link.length, 1, content);
+      assert.equal(
+        link[0].url,
+        `${BASE_URL}/docs/v1/intuition-node/local-setup${suffix}`,
+      );
+      assert.equal(link[0].title, 'Run locally');
+      const formatter = stripCodeBlocks ? generateMediumTxt : generateFullTxt;
+      const exported = formatter(
+        [
+          {
+            title: 'Probe',
+            url: context.pageUrl,
+            contentFull: content,
+            contentMedium: content,
+          },
+        ],
+        versions.v1,
+      );
+      assert.ok(
+        markdownNodes(exported, 'link').some(
+          (node) => node.url === link[0].url && node.title === 'Run locally',
+        ),
+      );
+    }
+  }
+});
+
+test('reference consumers follow Markdown escape parity and adjacent shortcut boundaries', () => {
+  const suffix = '?mode=x#toc';
+  for (let slashes = 0; slashes <= 3; slashes++) {
+    const input =
+      '\\'.repeat(slashes) +
+      '[V2 Full][full]\n\n[full]: /llms-full.txt' +
+      suffix;
+    const usage = markdownNodes(input, 'linkReference')[0];
+    assert.equal(usage.referenceType, slashes % 2 ? 'shortcut' : 'full');
+    assert.equal(usage.children[0].value, slashes % 2 ? 'full' : 'V2 Full');
+    if (slashes === 1)
+      assert.deepEqual(
+        [usage.position.start.offset, usage.position.end.offset],
+        [10, 16],
+      );
+    for (const stripCodeBlocks of [false, true]) {
+      const content = cleanContent(input, '', {
+        version: 'v1',
+        stripCodeBlocks,
+      });
+      assert.equal(
+        markdownNodes(content, 'definition')[0].url,
+        BASE_URL + (slashes % 2 ? '/docs/v1' : '') + '/llms-full.txt' + suffix,
+      );
+      assert.equal(
+        markdownNodes(content, 'linkReference')[0].referenceType,
+        usage.referenceType,
+      );
+      assert.ok(content.startsWith(input.split('\n')[0]));
+    }
+  }
+});
+
+test('legacy opaque HTML uses only bounded closed fences and keeps indented presentation prose', () => {
+  const context = nodeOverviewContext();
+  const canonical = `${BASE_URL}/docs/v1/intuition-node/local-setup#toc`;
+  for (const marker of ['~', '`']) {
+    const block = `    ${marker.repeat(3)}md\n    import literal from 'example';\n    [Literal](/llms.txt)\n    ${marker.repeat(5)}`;
+    const input = `Before.\n\n<div>\n${block}\n</div>\n\nAfter [Setup](local-setup.md#toc).`;
+    assert.equal(markdownNodes(input, 'code').length, 0);
+    assert.ok(markdownNodes(input, 'html')[0].value.includes(block));
+    const full = cleanContent(input, '', context);
+    assert.ok(full.includes(block));
+    const medium = cleanContent(input, '', {
+      ...context,
+      stripCodeBlocks: true,
+    });
+    assert.equal(medium, `Before.\n\nAfter [Setup](${canonical}).`);
+    const uncertain = `<div>\n${marker.repeat(3)}md\nuncertain prose\n</div>\n\nAfter [Setup](local-setup.md#toc).`;
+    assert.equal(markdownNodes(uncertain, 'code').length, 0);
+    for (const stripCodeBlocks of [false, true]) {
+      const result = cleanContent(uncertain, '', {
+        ...context,
+        stripCodeBlocks,
+      });
+      assert.ok(result.includes('uncertain prose'));
+      assert.ok(result.includes(`After [Setup](${canonical}).`));
+    }
+  }
+  const sections = parseSections('v1');
+  const overview = sections.find(
+    (section) => section.relativePath === 'graphql-api/overview.mdx',
+  );
+  for (const content of [overview.contentFull, overview.contentMedium]) {
+    assert.ok(
+      content.includes('[SDK Integrate with Intuition smart contracts'),
+    );
+    assert.ok(
+      content.includes('[Custom Queries Create bespoke GraphQL queries'),
+    );
+    assert.ok(!content.includes('<SdkIcon'));
+  }
+  const useCases = sections.find(
+    (section) => section.relativePath === 'graphql-api/use-cases/overview.mdx',
+  );
+  assert.ok(
+    useCases.contentMedium.includes('[Discovering the Most Trusted Accounts'),
+  );
+  // The only real full-body delta is preservation of two indented code spans
+  // already present in this legacy source; no query source is edited/repaired.
+  const source = readDocs(ROOT, versions.v1).find(
+    (doc) => doc.relativePath === 'tutorials/queries/top-dapps.mdx',
+  );
+  const spans = markdownNodes(source.body, 'code').filter((node) =>
+    node.value.startsWith('term {'),
+  );
+  assert.equal(spans.length, 2);
+  const exported = sections.find(
+    (section) => section.relativePath === source.relativePath,
+  );
+  for (const span of spans) {
+    const original = source.body.slice(
+      span.position.start.offset,
+      span.position.end.offset,
+    );
+    assert.ok(exported.contentFull.includes(original));
+    assert.match(original, /position_count\n {6}}\n {4}}/);
   }
 });

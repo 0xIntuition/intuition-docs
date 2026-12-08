@@ -16,6 +16,7 @@ const {
   assertFiles,
   assertFresh,
   leaseArgs,
+  parsePushStatus,
   decision,
   update,
 } = require('./llms-mirror');
@@ -121,11 +122,12 @@ test('off-main dispatch and stale writers are rejected; leases use the exact obs
   assert.throws(() => assertFresh(source, newer), /advanced/);
   assert.deepEqual(leaseArgs(candidate, 'HEAD'), [
     'push',
+    '--porcelain',
     `--force-with-lease=refs/heads/${BRANCH}:${candidate}`,
     'origin',
     `HEAD:refs/heads/${BRANCH}`,
   ]);
-  assert.ok(leaseArgs('', 'HEAD')[1].endsWith(':'));
+  assert.ok(leaseArgs('', 'HEAD')[2].endsWith(':'));
   assert.throws(() => leaseArgs('untrusted', 'HEAD'), /SHA/);
 });
 
@@ -274,9 +276,13 @@ function harness(_t, options = {}) {
         state.writes.push(args);
         if (args[0] === 'push') {
           if (options.leaseFailure) throw new Error('lease rejected');
-          const head = args[3].split(':')[0];
+          const head = args.at(-1).split(':')[0];
+          const result = options.pushResult
+            ? options.pushResult(args)
+            : `To local-fixture\n*\t${args.at(-1)}\t[new branch]\nDone\n`;
           state.branch = head;
           state.equal.add(head);
+          return result;
         }
         return '';
       },
@@ -306,7 +312,9 @@ function harness(_t, options = {}) {
           if (args[0] === 'diff') return 'M\0static/llms-medium.txt\0';
           state.writes.push(args);
           if (args.includes('commit')) {
-            head = (++state.attempts).toString(16).padStart(40, '0');
+            head =
+              options.candidateHead ||
+              (++state.attempts).toString(16).padStart(40, '0');
             const metadata = copy(commit);
             metadata.sha = head;
             metadata.parents = [{ sha: at }];
@@ -365,6 +373,19 @@ test('durable refusal and changed-input post-push failure preserve the same orph
       assert.ok(error.message.includes(`candidate=${h.state.branch}`));
       assert.ok(error.message.includes(`source=${source}`));
       assert.match(error.message, /expected-SHA conditional cleanup/);
+      assert.ok(error.message.includes(`inputs=${inputs}`));
+      assert.ok(error.message.includes(`branch=${BRANCH}`));
+      assert.match(error.message, /previous-branch=\(absent\)/);
+      assert.match(error.message, /push-status=\{"flag":"\*","mapping":/);
+      assert.doesNotMatch(error.message, /discard|run from current main|rerun/);
+      if (options.advanceAt) {
+        assert.match(error.message, /Main advanced after the proven push/);
+        assert.ok(error.message.includes(`current-main=${newer}`));
+        assert.equal(
+          h.state.writes.filter((args) => args[0] === 'pr').length,
+          0,
+        );
+      }
       return true;
     });
     const writes = h.state.writes.length;
@@ -696,5 +717,180 @@ test('clean source staging loads the exact fetched tree and removes only its dis
   assert.equal(
     run('worktree', 'list', '--porcelain').split('worktree ').length,
     2,
+  );
+});
+
+// File-protocol Git proves status semantics independently of the remote model.
+function localPushFixture(t) {
+  const { execFileSync } = require('node:child_process');
+  const { client } = require('./llms-mirror');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-push-receipt-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const sender = path.join(root, 'sender');
+  const remote = path.join(root, 'receiver.git');
+  fs.mkdirSync(sender);
+  const run = (...args) =>
+    execFileSync('git', args, {
+      cwd: sender,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trimEnd();
+  run('init', '-q');
+  run('init', '--bare', '-q', remote);
+  run('remote', 'add', 'origin', remote);
+  const commit = (body) => {
+    fs.writeFileSync(path.join(sender, 'file'), body);
+    run('add', 'file');
+    run(
+      '-c',
+      'user.name=Test',
+      '-c',
+      'user.email=test@example.org',
+      'commit',
+      '-qm',
+      body,
+    );
+    return run('rev-parse', 'HEAD');
+  };
+  const first = commit('first');
+  const second = commit('second');
+  const local = client({ root: sender });
+  return {
+    first,
+    second,
+    push: (args) => local.run(args),
+    tip: () => run('--git-dir', remote, 'rev-parse', `refs/heads/${BRANCH}`),
+  };
+}
+
+test('real bare Git receipts distinguish creation, fast-forward, force, up-to-date and lease refusal', (t) => {
+  const f = localPushFixture(t);
+  for (const [expected, head, flag] of [
+    ['', f.first, '*'],
+    [f.first, f.second, ' '],
+    [f.second, f.first, '+'],
+  ]) {
+    const output = f.push(leaseArgs(expected, head));
+    assert.equal(parsePushStatus(output, head).flag, flag);
+    assert.equal(f.tip(), head);
+  }
+  for (const expected of ['', f.second]) {
+    const output = f.push(leaseArgs(expected, f.first));
+    assert.match(output, /\n=\t/);
+    assert.throws(() => parsePushStatus(output, f.first), /did not prove/);
+    assert.equal(f.tip(), f.first);
+  }
+  assert.throws(
+    () => f.push(leaseArgs(f.second, f.second)),
+    /stale info|failed to push/,
+  );
+  assert.equal(f.tip(), f.first);
+});
+
+test('already-present exact candidate with absent or stale expectation never grants delivery ownership', (t) => {
+  const f = localPushFixture(t);
+  f.push(leaseArgs('', f.first));
+  for (const existing of [false, true]) {
+    const h = harness(t, {
+      existing,
+      candidateHead: f.first,
+      pushResult: f.push,
+    });
+    assert.throws(h.run, (error) => {
+      assert.match(error.message, /Push ownership unproven/);
+      assert.match(error.message, /successful-push-this-run=false/);
+      assert.match(error.message, /push-status=\(unproven\)/);
+      assert.ok(error.message.includes(`candidate=${f.first}`));
+      return true;
+    });
+    assert.equal(f.tip(), f.first);
+    assert.equal(h.state.writes.filter((args) => args[0] === 'pr').length, 0);
+    if (!existing) {
+      const writes = h.state.writes.length;
+      assert.throws(h.run, /ownership cannot be inferred/);
+      assert.equal(h.state.writes.length, writes);
+    }
+  }
+});
+
+test('unrelated, missing, ambiguous and malformed push statuses cannot produce a receipt or PR delivery', (t) => {
+  const mapping = `${candidate}:refs/heads/${BRANCH}`;
+  for (const output of [
+    '',
+    'Everything up-to-date',
+    `To local\n*\t${mapping}\t[new branch]\nDone\nextra`,
+    `To local\n*\t${mapping}\t[new branch]\n*\t${mapping}\t[new branch]\nDone`,
+    `To local\n*\t${candidate}:refs/heads/other\t[new branch]\nDone`,
+    `To local\n*\t${newer}:refs/heads/${BRANCH}\t[new branch]\nDone`,
+    `To local\n* ${mapping} [new branch]\nDone`,
+    `To local\n*\t${mapping}\t\nDone`,
+    `To local\n!\t${mapping}\t[rejected]\nDone`,
+    `To local\n-\t${mapping}\t[deleted]\nDone`,
+  ]) {
+    assert.throws(() => parsePushStatus(output, candidate), /did not prove/);
+    const h = harness(t, {
+      candidateHead: candidate,
+      pushResult: () => output,
+    });
+    assert.throws(h.run, /successful-push-this-run=false/);
+    assert.equal(h.state.branch, candidate);
+    assert.ok(!h.state.writes.some((args) => args[0] === 'pr'));
+  }
+});
+
+test('real proven local push supports bounded retry and observation-only post-push recovery', (t) => {
+  for (const options of [{ failures: 1 }, { advanceAt: 4 }]) {
+    const f = localPushFixture(t);
+    const h = harness(t, {
+      ...options,
+      candidateHead: f.first,
+      pushResult: f.push,
+    });
+    if (options.failures) {
+      assert.equal(h.run().action, 'update');
+      assert.equal(h.state.writes.filter((args) => args[0] === 'pr').length, 2);
+      assert.equal(h.run().action, 'unchanged');
+    } else {
+      assert.throws(h.run, (error) => {
+        assert.match(error.message, /Main advanced after the proven push/);
+        assert.match(error.message, /successful-push-this-run=true/);
+        assert.ok(error.message.includes(`candidate=${f.first}`));
+        assert.doesNotMatch(
+          error.message,
+          /discard|run from current main|rerun/,
+        );
+        return true;
+      });
+      assert.equal(h.state.writes.filter((args) => args[0] === 'pr').length, 0);
+      const writes = h.state.writes.length;
+      assert.throws(h.run, /ownership cannot be inferred/);
+      assert.equal(h.state.writes.length, writes);
+    }
+    assert.equal(h.state.writes.filter((args) => args[0] === 'push').length, 1);
+    assert.equal(f.tip(), f.first);
+  }
+});
+
+test('a transport error after a real write preserves the ambiguous ref without a receipt or delivery', (t) => {
+  const f = localPushFixture(t);
+  const messages = [];
+  t.mock.method(console, 'log', (message) => messages.push(message));
+  const h = harness(t, {
+    candidateHead: f.first,
+    pushResult: (args) => {
+      f.push(args);
+      throw new Error('transport failed; remote outcome unknown');
+    },
+  });
+  assert.throws(h.run, (error) => {
+    assert.match(error.message, /transport failed; remote outcome unknown/);
+    assert.match(error.message, /successful-push-this-run=false/);
+    assert.ok(error.message.includes(`candidate=${f.first}`));
+    return true;
+  });
+  assert.equal(f.tip(), f.first);
+  assert.ok(!h.state.writes.some((args) => args[0] === 'pr'));
+  assert.ok(
+    !messages.some((message) => message.startsWith('LLMS successful push:')),
   );
 });

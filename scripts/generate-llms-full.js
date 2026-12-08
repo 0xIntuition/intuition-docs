@@ -23,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { versions, getVersion } = require('../docs-versions.config');
 const { readDocs, normalizeRoute } = require('./lib/docs-tree');
+const plainMarkdown = require('@mdx-js/mdx').createProcessor({ format: 'md' });
 
 const ROOT = path.resolve(__dirname, '..');
 const V1_TIMESTAMPS_PATH = path.join(__dirname, 'llms-v1-last-updated.json');
@@ -487,34 +488,70 @@ function serializeMdxComponents(content) {
   return output.join('\n');
 }
 
-// V1 permits legacy MDX that the current-tree AST parser cannot parse. Scan
-// line-bounded fences without interpreting their contents; CommonMark permits a
-// closing run of the same marker at least as long as its opener.
-function protectLegacyFences(content, protect) {
-  const lines = content.match(/[^\n]*\n|[^\n]+$/g) || [];
-  const result = [];
-  for (let i = 0; i < lines.length; i++) {
-    const opener = lines[i].match(/^[ \t]*(`{3,}|~{3,})([^\n]*)/);
-    if (!opener || (opener[1][0] === '`' && opener[2].includes('`'))) {
-      result.push(lines[i]);
-      continue;
-    }
-    let end = i + 1;
-    const closer = new RegExp(
-      '^[ \t]*' +
-        opener[1][0] +
-        '{' +
-        opener[1].length +
-        ',}[ \t]*(?:\\r?\\n)?$',
-    );
-    while (end < lines.length && !closer.test(lines[end])) end++;
-    // An unterminated fence also extends to EOF, never becomes prose.
-    const span = lines.slice(i, Math.min(end + 1, lines.length)).join('');
-    const newline = span.endsWith('\n') ? '\n' : '';
-    result.push(protect(newline ? span.slice(0, -1) : span) + newline);
-    i = end;
-  }
-  return result.join('');
+// Frozen legacy MDX is inspected as plain Markdown, without modern MDX
+// validation or preprocessing. Only parser-established spans are protected;
+// container dedents and indented marker text must not consume later prose.
+function protectLegacyCode(content, protectBlock) {
+  const replacements = [];
+  const add = (start, end) => {
+    if (
+      Number.isInteger(start) &&
+      Number.isInteger(end) &&
+      start >= 0 &&
+      end > start &&
+      end <= content.length
+    )
+      replacements.push({
+        start,
+        end,
+        text: protectBlock(content.slice(start, end)),
+      });
+  };
+  const visit = (node) => {
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
+    if (node.type === 'code') {
+      // Legacy MDX indents presentation tags that plain Markdown calls code.
+      // Keep those ambiguous spans in the existing component/prose serializer.
+      if (!/^\s*<\/?[A-Za-z]/.test(content.slice(start, end))) add(start, end);
+    } else if (node.type === 'html') {
+      // Plain Markdown keeps HTML opaque. Preserve the existing legacy support
+      // for closed fences inside it, bounded to this node (never guessed EOF).
+      const lines = [
+        ...content.slice(start, end).matchAll(/[^\n]*\n|[^\n]+$/g),
+      ];
+      for (let i = 0; i < lines.length; i++) {
+        const opener = lines[i][0].match(/^([ \t]*)(`{3,}|~{3,})([^\n]*)/);
+        if (!opener || (opener[2][0] === '`' && opener[3].includes('`')))
+          continue;
+        const closer = new RegExp(
+          '^' +
+            opener[1] +
+            opener[2][0] +
+            '{' +
+            opener[2].length +
+            ',}[ \t]*(?:\r?\n)?$',
+        );
+        let closing = i + 1;
+        while (closing < lines.length && !closer.test(lines[closing][0]))
+          closing++;
+        if (closing === lines.length) continue;
+        add(
+          start + lines[i].index,
+          start +
+            lines[closing].index +
+            lines[closing][0].replace(/\n$/, '').length,
+        );
+        i = closing;
+      }
+    } else node.children?.forEach(visit);
+  };
+  visit(plainMarkdown.parse(content));
+  for (const { start, end, text } of replacements.sort(
+    (a, b) => b.start - a.start,
+  ))
+    content = content.slice(0, start) + text + content.slice(end);
+  return content;
 }
 
 function cleanContent(
@@ -623,7 +660,7 @@ function cleanContent(
     ))
       content = content.slice(0, start) + text + content.slice(end);
   } else {
-    content = protectLegacyFences(content, protectCode);
+    content = protectLegacyCode(content, protectCode);
     content = content.replace(/(`+)([^\n]*?)\1/g, preserve);
   }
 
@@ -695,7 +732,8 @@ function cleanContent(
         label: visibleLabel(label),
       });
       if (!resolved) return label;
-      return `${imagePrefix}[${imagePrefix ? label : linkLabel(label, resolved)}](${resolved}${title})`;
+      const destination = /[\s()]/.test(resolved) ? `<${resolved}>` : resolved;
+      return `${imagePrefix}[${imagePrefix ? label : linkLabel(label, resolved)}](${destination}${title})`;
     },
   );
   // A reference key is not a visible label. Shared definitions with any V2
@@ -710,11 +748,16 @@ function cleanContent(
       visibleLabel(label),
     ]);
   };
-  for (const match of content.matchAll(/\[([^\]\n]+)\]\[([^\]\n]*)\]/g))
-    addReference(match[2] || match[1], match[1]);
-  // Shortcut reference labels use their visible text as the definition key.
-  for (const match of content.matchAll(/(?<!\]|\[)\[([^\]\n]+)\](?!\(|:|\[)/g))
-    addReference(match[1], match[1]);
+  // Parse restored literals so inline-code labels retain their visible text,
+  // while escaped brackets and adjacent shortcuts follow Markdown grammar.
+  const visibleText = (node) =>
+    node.value ?? node.alt ?? (node.children || []).map(visibleText).join('');
+  const collectReferences = (node) => {
+    if (node.type === 'linkReference' || node.type === 'imageReference')
+      addReference(node.identifier, visibleText(node));
+    node.children?.forEach(collectReferences);
+  };
+  collectReferences(plainMarkdown.parse(visibleLabel(content)));
   content = content.replace(
     /^(\s*\[([^\]\n]+)\]:\s*)<?([^\s>]+)>?(.*)$/gm,
     (match, prefix, key, href, rest) => {

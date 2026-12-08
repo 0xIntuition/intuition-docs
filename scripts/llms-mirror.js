@@ -92,10 +92,31 @@ function leaseArgs(expected, destination) {
   if (expected) assertSha(expected);
   return [
     'push',
+    '--porcelain',
     `--force-with-lease=refs/heads/${BRANCH}:${expected || ''}`,
     'origin',
     `${destination}:refs/heads/${BRANCH}`,
   ];
+}
+// Exit zero can mean an already-present candidate despite a stale lease.
+// Only this invocation's exact porcelain creation/update proves a write. Do
+// not trim status lines: a leading space is Git's fast-forward status flag.
+function parsePushStatus(output, head) {
+  const mapping = `${assertSha(head)}:refs/heads/${BRANCH}`;
+  const lines = String(output).split(/\r?\n/);
+  if (lines.at(-1) === '') lines.pop();
+  const status = lines[1]?.match(/^([ *+])\t([^\t]+)\t([^\t\r\n]+)$/);
+  if (
+    lines.length !== 3 ||
+    !/^To \S.*$/.test(lines[0]) ||
+    lines[2] !== 'Done' ||
+    !status ||
+    status[2] !== mapping
+  )
+    throw new Error(
+      'Git porcelain did not prove an exact candidate-to-fixed-ref write',
+    );
+  return { flag: status[1], mapping: status[2] };
 }
 function sameOutputs(read, artifacts) {
   return artifacts.every((output) => {
@@ -262,10 +283,10 @@ function createSourceStage(root, source, directory) {
 }
 
 function recoveryMessage(
-  { head, source, inputs, expected, receipt = false },
+  { head, source, inputs, expected, receipt = false, pushStatus },
   reason,
 ) {
-  return `${reason}\nMirror recovery required: repository=${REPOSITORY}; branch=${BRANCH}; candidate=${head}; source=${source}; inputs=${inputs}; previous-branch=${expected || '(absent)'}; successful-push-this-run=${receipt}. Preserve the branch. Follow LLM_EXPORTS.md “Stranded candidate recovery”: authenticate the authorized successful-push run, verify the sole-parent/allowlisted Git delta and reproduced bytes, recheck main/branch/no-PR state, then use expected-SHA conditional cleanup only if authorized. Stop on uncertain ownership, any PR or a lease conflict; never create a human-owned mirror PR.`;
+  return `${reason}\nMirror recovery required: repository=${REPOSITORY}; branch=${BRANCH}; candidate=${head}; source=${source}; inputs=${inputs}; previous-branch=${expected || '(absent)'}; successful-push-this-run=${receipt}; push-status=${pushStatus ? JSON.stringify(pushStatus) : '(unproven)'}. Preserve the branch. Follow LLM_EXPORTS.md “Stranded candidate recovery”: authenticate the authorized successful-push run, verify the sole-parent/allowlisted Git delta and reproduced bytes, recheck main/branch/no-PR state, then use expected-SHA conditional cleanup only if authorized. Stop on uncertain ownership, any PR or a lease conflict; never create a human-owned mirror PR.`;
 }
 
 class RestartFromMain extends Error {
@@ -414,8 +435,21 @@ function update({
             'Committed candidate bytes differ from validated staging',
           );
         beforePush();
-        api.run(leaseArgs(expected, head));
-        pushed = { head, source, inputs, expected, receipt: true };
+        let pushStatus;
+        try {
+          pushStatus = parsePushStatus(
+            api.run(leaseArgs(expected, head)),
+            head,
+          );
+        } catch (error) {
+          throw new Error(
+            recoveryMessage(
+              { head, source, inputs, expected },
+              `Push ownership unproven: ${error.message}`,
+            ),
+          );
+        }
+        pushed = { head, source, inputs, expected, receipt: true, pushStatus };
         console.log(
           `LLMS successful push: ${JSON.stringify({ ...pushed, branch: BRANCH, run: process.env.GITHUB_RUN_ID || null })}`,
         );
@@ -428,7 +462,12 @@ function update({
       // Retry delivery at most once, only while this invocation holds evidence
       // of its own successful push. Every retry re-lists and verifies the PR.
       for (let delivery = 0; ; delivery++) {
-        assertFresh(source, api.main());
+        const deliveryMain = api.main();
+        if (pushed && source !== deliveryMain)
+          throw new Error(
+            `Main advanced after the proven push: source=${source}; current-main=${deliveryMain}`,
+          );
+        assertFresh(source, deliveryMain);
         if (api.branch() !== head)
           throw new Error('Mirror head changed before PR delivery');
         const open = list();
@@ -584,6 +623,7 @@ module.exports = {
   assertProvenance,
   assertFresh,
   leaseArgs,
+  parsePushStatus,
   sameOutputs,
   decision,
   parseDiff,
