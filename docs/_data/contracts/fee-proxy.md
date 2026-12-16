@@ -12,7 +12,7 @@ FeeProxy lets anyone who brings activity to Intuition earn a fee on it. A wallet
 | Network | FeeProxy address |
 | --- | --- |
 | Intuition mainnet, chain 1155 | `0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55` |
-| Intuition testnet, chain 13579 | `0x847801465DcB17811089107c0051c49E0135F6B8` |
+| Intuition testnet, chain 13579 | `0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79` |
 
 ## Become an affiliate
 

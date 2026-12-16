@@ -67,7 +67,7 @@ Native TRUST is the gas token on both Intuition networks. See [Networks](/docs/r
 
 ## Governance and administration addresses
 
-These addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](/docs/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
+The mainnet and Base addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. The testnet and Base Sepolia addresses belong to the public testnet deployment, whose Intuition testnet contracts were upgraded in place to v1.1.0 on December 15, 2026. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](/docs/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
 
 | Chain ID | Contract or role | Address |
 | --- | --- | --- |
@@ -80,9 +80,9 @@ These addresses are recorded in the [mainnet governance update](https://github.c
 | 1155 | Pauser multisig (2 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
 | 8453 | Upgrades TimelockController | `0x1E442BbB08c98100b18fa830a88E8A57b5dF9157` |
 | 8453 | Admin multisig (4 of 8) | `0xCa66d181c76eAE6439B90Fb5f73bF6252107AE4E` |
-| 13579 | Upgrades TimelockController | `0xc7721c865ba0bDf760073594922434Edc0C2d200` |
-| 13579 | Parameters TimelockController | `0x50B874C22e4D54db9ACeE181bF2D5a0663D2D70A` |
-| 84532 | Upgrades TimelockController | `0xE16E8e10664d399D36D2220fFA763e9367980507` |
+| 13579 | Upgrades TimelockController | `0x2c3Af9B924674096B61B72f2237B4Dc4239b7e50` |
+| 13579 | Parameters TimelockController | `0x8E1d09A611AfCcBF1EEd92Be66F518D4AEaDa649` |
+| 84532 | Upgrades TimelockController | `0x0987E76F5A7C148a686b519f3D626f60A55c8E74` |
 
 The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAO does not govern Base contracts. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
 
