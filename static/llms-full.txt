@@ -4034,7 +4034,7 @@ These Base contracts come from the [periphery repository's deployment list](http
 
 `MetaNativeSpoke` on chain 1155 is the TRUST spoke. It releases bridged TRUST as native gas.
 
-The `TrustSwapAndBridgeRouter` map is empty in this release. The package explains that the older Base router predates the deadline parameter in its ABI. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
+The `TrustSwapAndBridgeRouter` map is empty in this release. The previous Base router lacks features and fixes in the current version, so its address is not listed. The new router's address will be added once it is redeployed. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
 
 ## Match the implementation
 
