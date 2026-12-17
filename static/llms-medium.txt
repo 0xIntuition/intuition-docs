@@ -1100,7 +1100,7 @@ Use the chain ID and contract name together when selecting an address. For an as
 | --- | --- | --- | --- |
 | 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
 | 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | `https://mainnet.base.org` | [basescan.org](https://basescan.org/) |
 
 [... see full docs for complete content]
 

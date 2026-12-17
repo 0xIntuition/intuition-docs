@@ -13,8 +13,8 @@ Use the chain ID and contract name together when selecting an address. For an as
 | --- | --- | --- | --- |
 | 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
 | 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
-| 84532 | Base Sepolia, for associated testnet contracts | — | — |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | `https://mainnet.base.org` | [basescan.org](https://basescan.org/) |
+| 84532 | Base Sepolia, for associated testnet contracts | `https://sepolia.base.org` | [sepolia.basescan.org](https://sepolia.basescan.org/) |
 
 Native TRUST is the gas token on both Intuition networks. See [Networks](/docs/reference/networks) for WebSocket endpoints and wallet settings.
 
@@ -77,14 +77,17 @@ The mainnet and Base addresses are recorded in the [mainnet governance update](h
 | 1155 | Upgrades TimelockController | `0x321e5d4b20158648dFd1f360A79CAFc97190bAd1` |
 | 1155 | Parameters TimelockController | `0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA` |
 | 1155 | Admin multisig (4 of 8) | `0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb` |
-| 1155 | Pauser multisig (2 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
+| 1155 | Pauser multisig (3 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
 | 8453 | Upgrades TimelockController | `0x1E442BbB08c98100b18fa830a88E8A57b5dF9157` |
 | 8453 | Admin multisig (4 of 8) | `0xCa66d181c76eAE6439B90Fb5f73bF6252107AE4E` |
+| 13579 | DAO (governance) | `0xaED37E88f3F4A95942180F13c0Ea4f02cd8A4AEf` |
+| 13579 | OptimisticTokenVotingPlugin | `0x234f9b9B4b8e765d2a8A98C819c52b7804ABebbA` |
+| 13579 | VeTrustVotesAdapter | `0x99D7d9568f68ABa01d43d19052CaAde08B27A0ba` |
 | 13579 | Upgrades TimelockController | `0x2c3Af9B924674096B61B72f2237B4Dc4239b7e50` |
 | 13579 | Parameters TimelockController | `0x8E1d09A611AfCcBF1EEd92Be66F518D4AEaDa649` |
 | 84532 | Upgrades TimelockController | `0x0987E76F5A7C148a686b519f3D626f60A55c8E74` |
 
-The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAO does not govern Base contracts. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
+The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAOs do not govern Base contracts. The testnet DAO votes with veTRUST from the testnet TrustBonding. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
 
 ## Base periphery
 
