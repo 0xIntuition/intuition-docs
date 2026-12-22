@@ -112,7 +112,8 @@
     "Björk",
     "STRAẞE",
     "strasse",
-    "Ｍｅｔａ"
+    "Ｍｅｔａ",
+    "basescan"
   ],
   "ignorePaths": ["_data_versioned_docs/**"]
 }

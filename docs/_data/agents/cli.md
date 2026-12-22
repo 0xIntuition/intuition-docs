@@ -14,7 +14,7 @@ Turn a proposed testnet deposit into calldata and a serializable `AgentActionEnv
 Use a Node 22.18+ ESM project. Install the executable and the packages imported by the example. It runs with synthetic read context and requires no wallet or RPC.
 
 ```sh
-npm install --save-exact @0xintuition/cli@0.1.1 @0xintuition/sdk@4.1.0 @0xintuition/ids@0.1.1 @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/cli@0.1.1 @0xintuition/sdk@4.1.0 @0xintuition/ids@0.1.1 @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 ## Steps

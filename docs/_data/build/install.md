@@ -74,13 +74,13 @@ npm install --save-exact @0xintuition/atom-parser@0.1.1 @0xintuition/atom-classi
 **Prepare contract operations and action envelopes:**
 
 ```sh
-npm install --save-exact @0xintuition/sdk@4.1.0 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/sdk@4.1.0 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 **Use React integration:**
 
 ```sh
-npm install --save-exact @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
+npm install --save-exact @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
 ```
 
 Install packages that your code imports directly, even if another dependency currently installs them transitively. Keep React and its renderer on matching versions. Use each package's published entry points; internal `src` paths are not public imports.

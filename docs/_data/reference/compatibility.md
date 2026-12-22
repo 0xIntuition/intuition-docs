@@ -22,7 +22,7 @@ Use exact package versions and public entry points listed in the [manifest](/int
 | `@0xintuition/classifications` | `0.1.1` |
 | `@0xintuition/cli` | `0.1.1` |
 | `@0xintuition/curves` | `0.1.1` |
-| `@0xintuition/deployments` | `0.1.1` |
+| `@0xintuition/deployments` | `0.1.2` |
 | `@0xintuition/ids` | `0.1.1` |
 | `@0xintuition/iid` | `0.1.1` |
 | `@0xintuition/iid-ladder` | `0.1.1` |

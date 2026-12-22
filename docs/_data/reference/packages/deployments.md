@@ -18,7 +18,7 @@ Use it when you need metadata without the protocol wrapper layer. Use [protocol]
 ## Install
 
 ```sh
-npm install @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible browser. See [module-format compatibility](/docs/reference/compatibility#runtime-requirements).

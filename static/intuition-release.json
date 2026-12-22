@@ -296,7 +296,7 @@
     },
     {
       "name": "@0xintuition/deployments",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "entrypoints": [
         ".",
         "./bytecode",
@@ -310,16 +310,16 @@
       },
       "source": "https://github.com/0xIntuition/packages/tree/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments",
       "registry": {
-        "url": "https://registry.npmjs.org/@0xintuition%2fdeployments/0.1.1",
-        "npm": "https://www.npmjs.com/package/@0xintuition/deployments/v/0.1.1",
-        "publishedAt": "2026-12-02T21:20:44.943Z",
+        "url": "https://registry.npmjs.org/@0xintuition%2fdeployments/0.1.2",
+        "npm": "https://www.npmjs.com/package/@0xintuition/deployments/v/0.1.2",
+        "publishedAt": "2026-12-22T22:17:35.710Z",
         "distTags": {
           "alpha": "0.1.0-alpha.1",
-          "latest": "0.1.1"
+          "latest": "0.1.2"
         },
-        "gitHead": "ccae0f0d0277cddd8490b72c49d3771866e7ffea",
-        "integrity": "sha512-07qz3lmBQdZAOM3sRe+tPWZLtYQukp0h/eKknWrZU4TiBRzp8Bw1q7emDjvkZkSh5CSJNV6QQhhs7zjP1GBxiw==",
-        "tarball": "https://registry.npmjs.org/@0xintuition/deployments/-/deployments-0.1.1.tgz"
+        "gitHead": "6b2328a6470ad5380daf163565ae58fb54263fc1",
+        "integrity": "sha512-/2JW9dC7d9drkhS9l7cYMqLV8OdSjPn2rxyOj0tt8UH/y/gGtBpO/QNtdKyLwe8jTNWn/UsphV/aH1U8+3JbVg==",
+        "tarball": "https://registry.npmjs.org/@0xintuition/deployments/-/deployments-0.1.2.tgz"
       }
     },
     {

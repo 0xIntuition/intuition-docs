@@ -19,7 +19,7 @@ Turn a proposed testnet deposit into calldata and a serializable `AgentActionEnv
 Use a Node 22.18+ ESM project. Install the executable and the packages imported by the example. It runs with synthetic read context and requires no wallet or RPC.
 
 ```sh
-npm install --save-exact @0xintuition/cli@0.1.1 @0xintuition/sdk@4.1.0 @0xintuition/ids@0.1.1 @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/cli@0.1.1 @0xintuition/sdk@4.1.0 @0xintuition/ids@0.1.1 @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 ## Steps
@@ -872,7 +872,7 @@ The CLI prints `chainId`, `multiVault` and a decimal string named `atomCostWei`.
 
 [Protocol writes](https://www.docs.intuition.systems/docs/concepts/protocol-writes) explains what changes when you introduce a signer. To read indexed atoms and triples, [query your own Core node](https://www.docs.intuition.systems/docs/build/query-core).
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0
+Applies to V2 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/protocol` 4.1.0
 
 # Create atoms
 
@@ -958,7 +958,7 @@ A duplicate atom, oversized payload, exceeded URI count or byte length, insuffic
 
 [Create triples](https://www.docs.intuition.systems/docs/build/create-triples) · [Deposit and redeem](https://www.docs.intuition.systems/docs/build/deposit-redeem) · [URI creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts)
 
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/deployments` 0.1.2
 
 # Create triples
 
@@ -1606,13 +1606,13 @@ npm install --save-exact @0xintuition/atom-parser@0.1.1 @0xintuition/atom-classi
 **Prepare contract operations and action envelopes:**
 
 ```sh
-npm install --save-exact @0xintuition/sdk@4.1.0 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/sdk@4.1.0 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 **Use React integration:**
 
 ```sh
-npm install --save-exact @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
+npm install --save-exact @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
 ```
 
 Install packages that your code imports directly, even if another dependency currently installs them transitively. Keep React and its renderer on matching versions. Use each package's published entry points; internal `src` paths are not public imports.
@@ -1663,7 +1663,7 @@ Both commands print `int:isrc:USRC17607839`. They do not contact an RPC or submi
 
 [Build a music catalog](https://www.docs.intuition.systems/docs/examples/music-catalog), [creation profiles](https://www.docs.intuition.systems/docs/build/creation-profiles), and [action envelopes](https://www.docs.intuition.systems/docs/build/action-plans) use these pins. Source: [release policy](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/release.md).
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Link identities with sameAs
 
@@ -2163,7 +2163,7 @@ If the cost is unavailable, retry the contract read and keep submission disabled
 
 [Build the React app](https://www.docs.intuition.systems/docs/examples/react-app) · [React package reference](https://www.docs.intuition.systems/docs/reference/packages/react) · [Query indexed data on your Core node](https://www.docs.intuition.systems/docs/build/query-core)
 
-Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.2
 
 # The SDK read client
 
@@ -2393,7 +2393,7 @@ atom_id=$(printf '%s\n' "$page" | jq -er '.data[0].id | strings | select(test("^
 
 [Query a Core node](https://www.docs.intuition.systems/docs/build/query-core) covers host ports, read policies and graph operations. The pinned [local devnet guide](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/local-devnet.md) describes Anvil state persistence.
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2
 
 # Contribute to the docs
 
@@ -3397,7 +3397,7 @@ The caller must handle an existing atom and current creation costs. The same nam
 
 Sources: [Action-plan ownership](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/docs/action-plans.md), [MultiVault actions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/multivault.ts), [FeeProxy execution](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/sdk/src/actions/fee-proxy.ts).
 
-Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/cli` 0.1.1
+Applies to V2 · `@0xintuition/sdk` 4.1.0 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/cli` 0.1.1
 
 # Representation profiles
 
@@ -3950,8 +3950,8 @@ Use the chain ID and contract name together when selecting an address. For an as
 | --- | --- | --- | --- |
 | 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
 | 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
-| 84532 | Base Sepolia, for associated testnet contracts | — | — |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | `https://mainnet.base.org` | [basescan.org](https://basescan.org/) |
+| 84532 | Base Sepolia, for associated testnet contracts | `https://sepolia.base.org` | [sepolia.basescan.org](https://sepolia.basescan.org/) |
 
 Native TRUST is the gas token on both Intuition networks. See [Networks](https://www.docs.intuition.systems/docs/reference/networks) for WebSocket endpoints and wallet settings.
 
@@ -3981,26 +3981,26 @@ Native TRUST is the gas token on both Intuition networks. See [Networks](https:/
 | 8453 | MetaERC20Hub | USDC | `0x7e41962bE9B2640e653BfA8c8713A905659FE157` |
 | 8453 | MetaERC20Hub | WETH | `0xFB4BAa05BF339AD6074047176F90757A6C87f944` |
 | 8453 | Trust | — | `0x6cd905dF2Ed214b22e0d48FF17CD4200C1C6d8A3` |
-| 13579 | AtomWalletBeacon | — | `0x16deCCF5484bE9FFb5c8a2d800E0fdf27b876012` |
-| 13579 | AtomWalletFactory | — | `0x900cff1007055c850FB48695a3CB121290d6f17b` |
-| 13579 | AtomWarden | — | `0xf3f875E0d390C9bA8Aa21881E983baDe91866A38` |
-| 13579 | BondingCurveRegistry | — | `0xb3bfd62d259E07d623844fC7bDB7D54F74Ff9052` |
-| 13579 | DynamicFeeFlatPriceCurve | — | `0x3Bd2D1335161f3F2FA9eaA35a537415F7b10156A` |
+| 13579 | AtomWalletBeacon | — | `0x4B0aC884843576dBA0B0fda925f202aB8b546E33` |
+| 13579 | AtomWalletFactory | — | `0xa4e96c6dB8Dd3314c64bF9d0E845A4905a8705d4` |
+| 13579 | AtomWarden | — | `0x040B7760EFDEd7e933CFf419224b57DFB9Eb4488` |
+| 13579 | BondingCurveRegistry | — | `0x2AFC4949Dd3664219AA2c20133771658E93892A1` |
+| 13579 | DynamicFeeFlatPriceCurve | — | `0x9428214CA6545e653CE420e96De9F09b62feFaFe` |
 | 13579 | EntryPoint | — | `0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108` |
-| 13579 | FeeProxy | — | `0x847801465DcB17811089107c0051c49E0135F6B8` |
-| 13579 | LinearCurve | — | `0x7499bFa918DBc73Ace4A05D6194a5Cd343AE32Dd` |
-| 13579 | MultiVault | — | `0xF76d6976DeBFbB012ebc53e925BC4AEFCaA7C6c6` |
-| 13579 | OffsetProgressiveCurve | — | `0x96bb9020ba4D027E42C29eCB3CEcc2471E505E6C` |
-| 13579 | SatelliteEmissionsController | — | `0x2f4ef00b05f5AA9976154125Cc46D47CAB75B1b7` |
-| 13579 | TrustBonding | — | `0x9E79446fE4B1683eF1678654554535a9c90B1C3D` |
+| 13579 | FeeProxy | — | `0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79` |
+| 13579 | LinearCurve | — | `0x6df5eecd9B14E31C98A027b8634876E4805F71B0` |
+| 13579 | MultiVault | — | `0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91` |
+| 13579 | OffsetProgressiveCurve | — | `0xE65EcaAF5964aC0d94459A66A59A8B9eBCE42CbB` |
+| 13579 | SatelliteEmissionsController | — | `0x21c20007879b560CCd3470C8F6E137B9fDf120F4` |
+| 13579 | TrustBonding | — | `0xFd318c71928a59D49F1FC6D08B925a656688aD4E` |
 | 13579 | WrappedTrust | — | `0xDE80b6EE63f7D809427CA350e30093F436A0fe35` |
 | 13579 | multicall3 | — | `0xcA11bde05977b3631167028862bE2a173976CA11` |
-| 84532 | BaseEmissionsController | — | `0x6B96fB3867b666A7957fa589866627ea902ec2C6` |
+| 84532 | BaseEmissionsController | — | `0x82592aF86cb8E7BF1167464c6aAE93B2f4447dC4` |
 | 84532 | Trust | — | `0xA54b4E6e356b963Ee00d1C947f478d9194a1a210` |
 
 ## Governance and administration addresses
 
-These addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](https://www.docs.intuition.systems/docs/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
+The mainnet and Base addresses are recorded in the [mainnet governance update](https://github.com/0xIntuition/intuition-docs/blob/f18d3110f42b52511c2082fa86fdb1700d012cca/docs/_data/intuition-smart-contracts/deployments.md), separately from the generated package maps above. The testnet and Base Sepolia addresses belong to the public testnet deployment, whose Intuition testnet contracts were upgraded in place to v1.1.0 on December 15, 2026. They are reference entries, not addresses exported by the pinned deployments package. See [Governance](https://www.docs.intuition.systems/docs/contracts/governance) for timelock delays, vetoes, and direct multisig powers.
 
 | Chain ID | Contract or role | Address |
 | --- | --- | --- |
@@ -4010,14 +4010,17 @@ These addresses are recorded in the [mainnet governance update](https://github.c
 | 1155 | Upgrades TimelockController | `0x321e5d4b20158648dFd1f360A79CAFc97190bAd1` |
 | 1155 | Parameters TimelockController | `0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA` |
 | 1155 | Admin multisig (4 of 8) | `0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb` |
-| 1155 | Pauser multisig (2 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
+| 1155 | Pauser multisig (3 of 8) | `0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577` |
 | 8453 | Upgrades TimelockController | `0x1E442BbB08c98100b18fa830a88E8A57b5dF9157` |
 | 8453 | Admin multisig (4 of 8) | `0xCa66d181c76eAE6439B90Fb5f73bF6252107AE4E` |
-| 13579 | Upgrades TimelockController | `0xc7721c865ba0bDf760073594922434Edc0C2d200` |
-| 13579 | Parameters TimelockController | `0x50B874C22e4D54db9ACeE181bF2D5a0663D2D70A` |
-| 84532 | Upgrades TimelockController | `0xE16E8e10664d399D36D2220fFA763e9367980507` |
+| 13579 | DAO (governance) | `0xaED37E88f3F4A95942180F13c0Ea4f02cd8A4AEf` |
+| 13579 | OptimisticTokenVotingPlugin | `0x234f9b9B4b8e765d2a8A98C819c52b7804ABebbA` |
+| 13579 | VeTrustVotesAdapter | `0x99D7d9568f68ABa01d43d19052CaAde08B27A0ba` |
+| 13579 | Upgrades TimelockController | `0x2c3Af9B924674096B61B72f2237B4Dc4239b7e50` |
+| 13579 | Parameters TimelockController | `0x8E1d09A611AfCcBF1EEd92Be66F518D4AEaDa649` |
+| 84532 | Upgrades TimelockController | `0x0987E76F5A7C148a686b519f3D626f60A55c8E74` |
 
-The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAO does not govern Base contracts. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
+The Base admin multisig holds roles on Trust and BaseEmissionsController and operates the Base upgrades timelock. The Intuition governance DAOs do not govern Base contracts. The testnet DAO votes with veTRUST from the testnet TrustBonding. On Intuition mainnet, the pauser multisig can pause MultiVault, TrustBonding, and FeeProxy; unpausing requires the admin multisig.
 
 ## Base periphery
 
@@ -4031,7 +4034,7 @@ These Base contracts come from the [periphery repository's deployment list](http
 
 `MetaNativeSpoke` on chain 1155 is the TRUST spoke. It releases bridged TRUST as native gas.
 
-The `TrustSwapAndBridgeRouter` map is empty in this release. The package explains that the older Base router predates the deadline parameter in its ABI. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
+The `TrustSwapAndBridgeRouter` map is empty in this release. The previous Base router lacks features and fixes in the current version, so its address is not listed. The new router's address will be added once it is redeployed. `DynamicFeeFlatPriceCurve` has an address only on Intuition testnet in this pin. Empty entries supply no target for an application.
 
 ## Match the implementation
 
@@ -4041,7 +4044,7 @@ Core lookup helpers accept `AddressOverrides` keyed by contract name and chain I
 
 [Core addresses](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/deployments.ts) · [Periphery and bridge addresses](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/periphery-deployments.ts) · [Address overrides](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/address-overrides.ts) · [Compatibility notes](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/README.md)
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2
 
 # Emissions
 
@@ -4171,7 +4174,7 @@ FeeProxy lets anyone who brings activity to Intuition earn a fee on it. A wallet
 | Network | FeeProxy address |
 | --- | --- |
 | Intuition mainnet, chain 1155 | `0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55` |
-| Intuition testnet, chain 13579 | `0x847801465DcB17811089107c0051c49E0135F6B8` |
+| Intuition testnet, chain 13579 | `0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79` |
 
 ## Become an affiliate
 
@@ -4390,7 +4393,7 @@ The veto settings can be changed only through a proposal that is not vetoed.
 These powers do not go through a proposal:
 
 - The admin multisig can execute timelocked changes directly, as described above.
-- Pausing is instant. On MultiVault, TrustBonding, AtomWarden and FeeProxy, the admin multisig can pause and unpause. A separate pauser multisig (2 of 8, the same signers) can pause MultiVault, TrustBonding and FeeProxy, so an emergency pause needs only two signatures. It cannot unpause: only the admin multisig can.
+- Pausing is instant. On MultiVault, TrustBonding, AtomWarden and FeeProxy, the admin multisig can pause and unpause. A separate pauser multisig (3 of 8, the same signers) can pause MultiVault, TrustBonding and FeeProxy, so an emergency pause needs only three signatures. It cannot unpause: only the admin multisig can.
 - The BondingCurveRegistry owner registers new bonding curves directly.
 - On TrustBonding, the admin multisig can end all locks at once, making every lock withdrawable, and it decides which contracts can lock.
 - The admin multisig holds admin roles with no delay on AtomWarden and SatelliteEmissionsController, and sets FeeProxy's fee caps and registration fee.
@@ -4487,7 +4490,7 @@ All on Intuition Mainnet (chain ID 1155) and verified on the [explorer](https://
 | Parameters TimelockController              | [`0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA`](https://explorer.intuition.systems/address/0x71b0F1ABebC2DaA0b7B5C3f9b72FAa1cd9F35FEA) |
 | TrustBonding (veTRUST)                     | [`0x635bBD1367B66E7B16a21D6E5A63C812fFC00617`](https://explorer.intuition.systems/address/0x635bBD1367B66E7B16a21D6E5A63C812fFC00617) |
 | Admin multisig (Safe, 4 of 8)              | [`0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb`](https://explorer.intuition.systems/address/0xbeA18ab4c83a12be25f8AA8A10D8747A07Cdc6eb) |
-| Pauser multisig (Safe, 2 of 8, pause only) | [`0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577`](https://explorer.intuition.systems/address/0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577) |
+| Pauser multisig (Safe, 3 of 8, pause only) | [`0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577`](https://explorer.intuition.systems/address/0x38F6bb834D1e6fd92D3E9C849d4E62faAfd6E577) |
 
 The DAO and the veto plugin are ERC-1967 proxies. VeTrustVotesAdapter is a small read-only contract that reports veTRUST balances from TrustBonding at past times in the votes interface the plugin reads.
 
@@ -4566,7 +4569,7 @@ On Base, the Base admin multisig and the Base upgrades timelock control Trust an
 
 The TypeScript packages wrap these ABIs. The protocol package encodes MultiVault and TrustBonding calls, the periphery package covers FeeProxy and the deployments package resolves addresses. Before you call a method, match the chain and address to an implementation that has it. [Contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md)
 
-Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.2
 
 # MultiVault
 
@@ -4734,7 +4737,7 @@ Intuition mainnet also runs standard utility contracts at their usual addresses:
 - [Deployments](https://www.docs.intuition.systems/docs/contracts/deployments) lists every address by chain.
 - [Audits](https://www.docs.intuition.systems/docs/contracts/audits) lists the review that covered the periphery repository.
 
-Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/deployments` 0.1.2
 
 # TrustBonding
 
@@ -4880,7 +4883,7 @@ The same bridge carries USDC and WETH through separate hubs and spokes, listed i
 - [TrustBonding](https://www.docs.intuition.systems/docs/contracts/trust-bonding) locks WTRUST for voting power and rewards.
 - [Networks](https://www.docs.intuition.systems/docs/reference/networks) lists RPC endpoints and chain IDs.
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2
 
 # Architecture
 
@@ -6829,7 +6832,7 @@ Open `http://127.0.0.1:4173`. You should see **Read and create an atom** and a f
 
 [Use React hooks in your own host](https://www.docs.intuition.systems/docs/build/react) · [Create atoms with URI context](https://www.docs.intuition.systems/docs/build/create-atoms) · [Interpret vault totals](https://www.docs.intuition.systems/docs/concepts/vaults)
 
-Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/react` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/deployments` 0.1.2
 
 # Choose your packages
 
@@ -6853,7 +6856,7 @@ Start with the operation your application needs. Install each package you import
 | Collect enrichment results from providers | `@0xintuition/atom-enrichment@0.1.1` | [Enrichment adapters](https://www.docs.intuition.systems/docs/reference/packages/atom-enrichment) |
 | Compose classification and enrichment in one service | `@0xintuition/atom-runtime@0.1.1` | [Runtime composition](https://www.docs.intuition.systems/docs/reference/packages/atom-runtime) |
 | Apply cancellation and host policies to provider requests | `@0xintuition/pipeline-runtime@0.1.1` | [Pipeline utilities](https://www.docs.intuition.systems/docs/reference/packages/pipeline-runtime) |
-| Find a network, contract address, or ABI | `@0xintuition/deployments@0.1.1` | [Deployment catalog](https://www.docs.intuition.systems/docs/reference/packages/deployments) |
+| Find a network, contract address, or ABI | `@0xintuition/deployments@0.1.2` | [Deployment catalog](https://www.docs.intuition.systems/docs/reference/packages/deployments) |
 | Read a vault or submit a protocol transaction | `@0xintuition/protocol@4.1.0` | [Contract wrappers](https://www.docs.intuition.systems/docs/reference/packages/protocol) |
 | Calculate shares and prices from local curve state | `@0xintuition/curves@0.1.1` | [Curve math](https://www.docs.intuition.systems/docs/reference/packages/curves) |
 | Work with periphery contracts and bridge calls | `@0xintuition/periphery@0.1.1` | [Periphery interfaces](https://www.docs.intuition.systems/docs/reference/packages/periphery) |
@@ -6865,7 +6868,7 @@ To read the **indexed graph**, run a Core node and use its Query API. For a firs
 
 Sources include the [package task guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md) and the [package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md).
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Quickstart: your first on-chain write
 
@@ -6894,7 +6897,7 @@ mkdir intuition-first-write
 cd intuition-first-write
 npm init -y
 npm pkg set type=module
-npm install --save-exact @0xintuition/deployments@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/primitives@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/deployments@0.1.2 @0xintuition/protocol@4.1.0 @0xintuition/primitives@0.1.1 viem@2.31.4
 ```
 
 Save the [complete first-write.ts script](https://github.com/0xIntuition/intuition-docs/blob/f181e57eca7eacb34212214d3befe8358470254a/examples/v2/first-write/src/first-write.ts) in this folder. The excerpts below show what it runs.
@@ -7028,7 +7031,7 @@ Position (shares): <your share balance>
 
 The [package getting-started guide](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/getting-started.md#move-from-offline-data-to-a-transaction), [URI-aware creation wrapper](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/protocol/src/core/multivault/create-atoms-with-uris.ts), and [MultiVault contract](https://github.com/0xIntuition/intuition-contracts-v2/blob/82cfcdb832c100fd2e53ee3f474289ae14cc6020/src/protocol/MultiVault.sol) define the calls used here.
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/primitives` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/primitives` 0.1.1
 
 # How the pieces fit
 
@@ -7520,7 +7523,7 @@ The documented package release is published and stable. Install the exact versio
 | `@0xintuition/classifications` | `0.1.1` |
 | `@0xintuition/cli` | `0.1.1` |
 | `@0xintuition/curves` | `0.1.1` |
-| `@0xintuition/deployments` | `0.1.1` |
+| `@0xintuition/deployments` | `0.1.2` |
 | `@0xintuition/ids` | `0.1.1` |
 | `@0xintuition/iid` | `0.1.1` |
 | `@0xintuition/iid-ladder` | `0.1.1` |
@@ -7559,7 +7562,7 @@ Use [Migrate from V1](https://www.docs.intuition.systems/docs/get-started/migrat
 
 Source: [Package release policy](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/release.md).
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Conformance and test vectors
 
@@ -8466,7 +8469,7 @@ Use exact package versions and public entry points listed in the [manifest](http
 | `@0xintuition/classifications` | `0.1.1` |
 | `@0xintuition/cli` | `0.1.1` |
 | `@0xintuition/curves` | `0.1.1` |
-| `@0xintuition/deployments` | `0.1.1` |
+| `@0xintuition/deployments` | `0.1.2` |
 | `@0xintuition/ids` | `0.1.1` |
 | `@0xintuition/iid` | `0.1.1` |
 | `@0xintuition/iid-ladder` | `0.1.1` |
@@ -8542,7 +8545,7 @@ The default stack starts Query API and processing services; it does not start ch
 - [Migrate from V1](https://www.docs.intuition.systems/docs/get-started/migrate-from-v1).
 - [Source workflow prerequisites](https://github.com/0xIntuition/intuition-core/blob/a402f880600f92969dc8fb013ca0f69fc9a02420/docs/run-your-own-node.md).
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # Core Query API
 
@@ -8797,7 +8800,7 @@ Use the explorer for the same chain as the transaction or address. Base (8453) a
 
 The [testnet faucet](https://www.docs.intuition.systems/docs/reference/networks/faucet) supplies the entry point for requesting test currency. For application queries against an indexed graph, use the [Query API on your own Core node](https://www.docs.intuition.systems/docs/build/query-core). [Pinned network definitions](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/networks.ts)
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2
 
 # @0xintuition/atom-classification
 
@@ -9465,7 +9468,7 @@ Use it when you need metadata without the protocol wrapper layer. Use [protocol]
 ## Install
 
 ```sh
-npm install @0xintuition/deployments@0.1.1 viem@2.31.4
+npm install @0xintuition/deployments@0.1.2 viem@2.31.4
 ```
 
 Use ESM `import` or CommonJS `require()` on Node 20+, or ESM in a compatible browser. See [module-format compatibility](https://www.docs.intuition.systems/docs/reference/compatibility#runtime-requirements).
@@ -9514,7 +9517,7 @@ ABIs and bytecode have distinct uses. Metalayer `MetaERC20Hub`, `MetaERC20Spoke`
 
 [Package README](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/README.md), [lookup helpers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/packages/deployments/src/helpers.ts), and [contract artifact provenance](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/contract-artifacts.md).
 
-Applies to V2 · `@0xintuition/deployments` 0.1.1
+Applies to V2 · `@0xintuition/deployments` 0.1.2
 
 # @0xintuition/ids
 
@@ -9984,7 +9987,7 @@ graph TD
 
 [Package layers](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/README.md#package-layers) · [Package map](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/package-map.md) · [Runtime dependency graph](https://github.com/0xIntuition/packages/blob/ccae0f0d0277cddd8490b72c49d3771866e7ffea/docs/architecture/dependency-graph.md).
 
-Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.1 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
+Applies to V2 · `@0xintuition/atom-classification` 0.1.1 · `@0xintuition/atom-enrichment` 0.1.1 · `@0xintuition/atom-parser` 0.1.1 · `@0xintuition/atom-runtime` 0.1.1 · `@0xintuition/classifications` 0.1.1 · `@0xintuition/cli` 0.1.1 · `@0xintuition/curves` 0.1.1 · `@0xintuition/deployments` 0.1.2 · `@0xintuition/ids` 0.1.1 · `@0xintuition/iid` 0.1.1 · `@0xintuition/iid-ladder` 0.1.1 · `@0xintuition/iid-registry` 0.1.1 · `@0xintuition/iid-spec` 0.1.0 · `@0xintuition/periphery` 0.1.1 · `@0xintuition/pipeline-runtime` 0.1.1 · `@0xintuition/predicates` 0.1.1 · `@0xintuition/primitives` 0.1.1 · `@0xintuition/protocol` 4.1.0 · `@0xintuition/react` 0.1.1 · `@0xintuition/schema-org` 0.1.1 · `@0xintuition/sdk` 4.1.0
 
 # @0xintuition/periphery
 
@@ -10423,7 +10426,7 @@ Use it inside an existing React application that needs atom, triple, vault, or p
 ## Install
 
 ```sh
-npm install @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
+npm install @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
 ```
 
 The package ships ESM and CommonJS builds. ESM works on Node 20+; `require()` needs Node 20.19+ / 22.12+ because the wagmi peer is ESM-only. This example uses ESM with the React 19, wagmi 2, and Query 5 combination. The host supplies its renderer; `react-dom` is not a peer declared by this library. See [runtime compatibility](https://www.docs.intuition.systems/docs/reference/compatibility#runtime-requirements).

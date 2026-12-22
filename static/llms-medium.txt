@@ -1100,7 +1100,7 @@ Use the chain ID and contract name together when selecting an address. For an as
 | --- | --- | --- | --- |
 | 1155 | Intuition mainnet | `https://rpc.intuition.systems` | [explorer.intuition.systems](https://explorer.intuition.systems/) |
 | 13579 | Intuition testnet | `https://testnet.rpc.intuition.systems` | [testnet.explorer.intuition.systems](https://testnet.explorer.intuition.systems/) |
-| 8453 | Base mainnet, for Base-side contracts and bridge assets | — | — |
+| 8453 | Base mainnet, for Base-side contracts and bridge assets | `https://mainnet.base.org` | [basescan.org](https://basescan.org/) |
 
 [... see full docs for complete content]
 
@@ -1157,7 +1157,7 @@ FeeProxy lets anyone who brings activity to Intuition earn a fee on it. A wallet
 | Network | FeeProxy address |
 | --- | --- |
 | Intuition mainnet, chain 1155 | `0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55` |
-| Intuition testnet, chain 13579 | `0x847801465DcB17811089107c0051c49E0135F6B8` |
+| Intuition testnet, chain 13579 | `0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79` |
 
 ## Become an affiliate
 
@@ -1944,7 +1944,7 @@ Use exact package versions and public entry points listed in the [manifest](http
 | `@0xintuition/classifications` | `0.1.1` |
 | `@0xintuition/cli` | `0.1.1` |
 | `@0xintuition/curves` | `0.1.1` |
-| `@0xintuition/deployments` | `0.1.1` |
+| `@0xintuition/deployments` | `0.1.2` |
 | `@0xintuition/ids` | `0.1.1` |
 | `@0xintuition/iid` | `0.1.1` |
 | `@0xintuition/iid-ladder` | `0.1.1` |
