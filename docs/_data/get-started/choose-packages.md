@@ -25,7 +25,7 @@ Start with the operation your application needs. Install each package you import
 | Collect enrichment results from providers | `@0xintuition/atom-enrichment@0.1.1` | [Enrichment adapters](/docs/reference/packages/atom-enrichment) |
 | Compose classification and enrichment in one service | `@0xintuition/atom-runtime@0.1.1` | [Runtime composition](/docs/reference/packages/atom-runtime) |
 | Apply cancellation and host policies to provider requests | `@0xintuition/pipeline-runtime@0.1.1` | [Pipeline utilities](/docs/reference/packages/pipeline-runtime) |
-| Find a network, contract address, or ABI | `@0xintuition/deployments@0.1.1` | [Deployment catalog](/docs/reference/packages/deployments) |
+| Find a network, contract address, or ABI | `@0xintuition/deployments@0.1.2` | [Deployment catalog](/docs/reference/packages/deployments) |
 | Read a vault or submit a protocol transaction | `@0xintuition/protocol@4.1.0` | [Contract wrappers](/docs/reference/packages/protocol) |
 | Calculate shares and prices from local curve state | `@0xintuition/curves@0.1.1` | [Curve math](/docs/reference/packages/curves) |
 | Work with periphery contracts and bridge calls | `@0xintuition/periphery@0.1.1` | [Periphery interfaces](/docs/reference/packages/periphery) |

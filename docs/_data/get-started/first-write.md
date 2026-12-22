@@ -30,7 +30,7 @@ mkdir intuition-first-write
 cd intuition-first-write
 npm init -y
 npm pkg set type=module
-npm install --save-exact @0xintuition/deployments@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/primitives@0.1.1 viem@2.31.4
+npm install --save-exact @0xintuition/deployments@0.1.2 @0xintuition/protocol@4.1.0 @0xintuition/primitives@0.1.1 viem@2.31.4
 ```
 
 Save the [complete first-write.ts script](https://github.com/0xIntuition/intuition-docs/blob/f181e57eca7eacb34212214d3befe8358470254a/examples/v2/first-write/src/first-write.ts) in this folder. The excerpts below show what it runs.

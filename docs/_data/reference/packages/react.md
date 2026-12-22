@@ -18,7 +18,7 @@ Use it inside an existing React application that needs atom, triple, vault, or p
 ## Install
 
 ```sh
-npm install @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.1 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
+npm install @0xintuition/react@0.1.1 @0xintuition/protocol@4.1.0 @0xintuition/deployments@0.1.2 react@19.1.0 react-dom@19.1.0 wagmi@2.15.4 @tanstack/react-query@5.90.2 viem@2.31.4
 ```
 
 The package ships ESM and CommonJS builds. ESM works on Node 20+; `require()` needs Node 20.19+ / 22.12+ because the wagmi peer is ESM-only. This example uses ESM with the React 19, wagmi 2, and Query 5 combination. The host supplies its renderer; `react-dom` is not a peer declared by this library. See [runtime compatibility](/docs/reference/compatibility#runtime-requirements).

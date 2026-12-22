@@ -77,7 +77,7 @@
     },
     {
       "name": "@0xintuition/deployments",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "dependencies": {}
     },
     {
@@ -114,7 +114,7 @@
       "name": "@0xintuition/periphery",
       "version": "0.1.1",
       "dependencies": {
-        "@0xintuition/deployments": "0.1.1"
+        "@0xintuition/deployments": "0.1.2"
       }
     },
     {
@@ -144,14 +144,14 @@
       "name": "@0xintuition/protocol",
       "version": "4.1.0",
       "dependencies": {
-        "@0xintuition/deployments": "0.1.1"
+        "@0xintuition/deployments": "0.1.2"
       }
     },
     {
       "name": "@0xintuition/react",
       "version": "0.1.1",
       "dependencies": {
-        "@0xintuition/deployments": "0.1.1",
+        "@0xintuition/deployments": "0.1.2",
         "@0xintuition/ids": "0.1.1",
         "@0xintuition/protocol": "4.1.0"
       }
@@ -166,7 +166,7 @@
       "version": "4.1.0",
       "dependencies": {
         "@0xintuition/curves": "0.1.1",
-        "@0xintuition/deployments": "0.1.1",
+        "@0xintuition/deployments": "0.1.2",
         "@0xintuition/ids": "0.1.1",
         "@0xintuition/periphery": "0.1.1",
         "@0xintuition/protocol": "4.1.0"
